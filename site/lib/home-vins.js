@@ -45,7 +45,7 @@ function domaines() {
     }
     const b = WINES.find((w) => w.domaine === d.slug && w.image);
     const v = d.logo || (b && b.image);
-    const img = v ? `<img class="${d.logo ? 'vd-logo' : 'vd-btl'}" src="${esc(v.src)}" width="${v.width}" height="${v.height}" alt="" loading="lazy" decoding="async">` : '';
+    const img = v ? `<img class="${d.logo ? `vd-logo vd-logo--${esc(d.slug)}` : 'vd-btl'}" src="${esc(v.src)}" width="${v.width}" height="${v.height}" alt="" loading="lazy" decoding="async">` : '';
     return `<li><a href="${d.page}"><span class="vd-img">${img}</span><span class="vd-nm">${esc(d.nom)}</span><span class="vd-reg">${esc(d.appellation)}</span></a></li>`;
   }).join('\n      ');
 }
@@ -64,7 +64,7 @@ function renderHomeVins(html) {
   </div>
   <div class="vd" role="navigation" aria-label="Nos domaines">
     <p class="sl centered"><span>Nos ${['', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six'][NB_DOMAINES] || NB_DOMAINES} domaines</span></p>
-    <ul style="--n:${NB_DOMAINES}">
+    <ul data-n="${NB_DOMAINES}">
       ${domaines()}
     </ul>
   </div>`;

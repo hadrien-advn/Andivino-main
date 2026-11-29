@@ -484,7 +484,7 @@ ${photos.length ? `
 ` : ''}${autres.length ? `
   <section class="dm-autres dm-wrap" aria-labelledby="dm-autres-t">
     <h2 id="dm-autres-t" class="dm-h2">Nos autres <em>domaines</em></h2>
-    <ul style="--n:${Math.min(autres.length, 3)}">
+    <ul data-n="${Math.min(autres.length, 3)}">
       ${autres.map((x) => `<li><a href="${x.page}">${vignette(x)}<span class="dm-autres-txt"><span class="dm-autres-nom">${esc(x.nom)}</span><span class="dm-autres-lieu">${esc(x.lieu)}</span></span>${fleche}</a></li>`).join('\n      ')}
     </ul>
   </section>

@@ -156,14 +156,22 @@ nav.scrolled{padding:1rem var(--gut);box-shadow:0 1px 0 rgba(196,164,74,.25)}
 .vc-px{font-family:var(--fd);font-size:1.5rem;line-height:1;color:var(--charbon);font-variant-numeric:lining-nums;white-space:nowrap}
 .vc-buy .btn-add{display:inline-flex;align-items:center;text-decoration:none}
 .vc-foot{margin-top:2.6rem;text-align:center}
-/* Les trois domaines, sous le carrousel : blason, nom, appellation ; chacun mène à sa page. */
+/* Les domaines, sous le carrousel : blason, nom, appellation ; chacun mène à sa page. Une seule rangée,
+   colonnes égales (data-n = nombre de domaines ; pas d'attribut style, que le CSP bloque en production),
+   séparées par un filet crème comme les colonnes d'une carte des vins. */
 .vd{max-width:1000px;margin:3.6rem auto 0;padding:2.8rem var(--gut) 0;border-top:1px solid var(--cream-d)}
-.vd ul{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));column-gap:2rem}
+.vd ul{--vd-gap:2rem;list-style:none;margin:1.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--vd-gap)}
+.vd ul[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vd ul[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.vd ul[data-n="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+.vd li+li a::before{content:'';position:absolute;left:calc(var(--vd-gap) / -2);top:8%;bottom:8%;width:1px;background:var(--cream-d)}
 /* Rangées partagées (subgrid) : visuels, noms et appellations alignés d'un domaine à l'autre. */
 .vd li{display:contents}
 .vd a{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;justify-items:center;row-gap:.45rem;text-align:center;text-decoration:none;color:var(--charbon)}
 .vd-img{display:flex;align-items:flex-end;justify-content:center;height:110px;margin-bottom:.8rem}
 .vd-logo{height:100%;width:auto;max-width:140px;object-fit:contain;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+/* Correction optique : le monogramme HC, plein et doré, pèse plus lourd que les blasons ajourés. */
+.vd-logo--humberto-canale{height:88%}
 .vd-btl{height:100%;width:auto;filter:drop-shadow(4px 4px 6px rgba(70,52,34,.18));transition:transform .6s cubic-bezier(.16,1,.3,1)}
 .vd-nm{font-family:var(--fd);font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.1;transition:color var(--e)}
 .vd-reg{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gris)}
@@ -176,8 +184,9 @@ nav.scrolled{padding:1rem var(--gut);box-shadow:0 1px 0 rgba(196,164,74,.25)}
 .vd a:focus-visible{outline:2px solid var(--bdx);outline-offset:6px}
 /* Ordinateur : les trois domaines s'étalent sur la largeur du carrousel, blasons un peu plus grands. */
 @media(min-width:961px){
-  .vd{max-width:min(1500px,100%)}
-  .vd ul{column-gap:clamp(3rem,8vw,9rem)}
+  .vd{max-width:min(1320px,100%)}
+  .vd ul{--vd-gap:clamp(3rem,8vw,9rem)}
+  .vd ul[data-n="4"],.vd ul[data-n="5"]{--vd-gap:clamp(2rem,4.5vw,5rem)}
   .vd-img{height:130px}
   .vd-logo{max-width:165px}
 }
@@ -188,9 +197,10 @@ nav.scrolled{padding:1rem var(--gut);box-shadow:0 1px 0 rgba(196,164,74,.25)}
   .vc-item{scroll-snap-align:center}
   .vc-bar{gap:1rem;margin-top:1.2rem}
   .vd{margin-top:2.8rem;padding-top:2.2rem}
-  .vd ul{column-gap:.8rem}
-  /* Quatre domaines et plus : deux par ligne sur téléphone. */
-  .vd ul[style*="--n:4"],.vd ul[style*="--n:5"],.vd ul[style*="--n:6"]{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.2rem}
+  .vd ul{--vd-gap:.8rem}
+  /* Quatre domaines et plus : deux par ligne sur téléphone, sans filet (il couperait la grille). */
+  .vd ul[data-n="4"],.vd ul[data-n="5"]{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.2rem}
+  .vd li+li a::before{display:none}
   .vd-img{height:72px;margin-bottom:.5rem}
   .vd-logo{max-width:84px}
   .vd-nm{font-size:1.15rem}
