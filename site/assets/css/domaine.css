@@ -117,9 +117,12 @@
 .dm-autres{padding-top:6.5rem;padding-bottom:7.5rem}
 .dm-autres ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:2.2rem;border-top:1px solid var(--cream-d);border-bottom:1px solid var(--cream-d)}
 .dm-autres li+li{border-left:1px solid var(--cream-d)}
-.dm-autres ul[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
-.dm-autres ul[data-n="3"] a{gap:1.2rem;padding-inline:1.6rem}
-.dm-autres ul[data-n="3"] li:first-child a{padding-left:0}
+/* Trois autres domaines : trois colonnes au-dessus de 860 px seulement (en dessous, la liste passe en une colonne). */
+@media(min-width:861px){
+  .dm-autres ul[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dm-autres ul[data-n="3"] a{gap:1.2rem;padding-inline:1.6rem}
+  .dm-autres ul[data-n="3"] li:first-child a{padding-left:0}
+}
 .dm-autres a{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:1.6rem;min-height:9rem;padding:1.6rem 2.2rem;color:var(--charbon);text-decoration:none;transition:background var(--e)}
 .dm-autres li:first-child a{padding-left:0}
 .dm-autres a:hover{background:rgba(242,234,224,.55)}

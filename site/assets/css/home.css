@@ -156,15 +156,13 @@ nav.scrolled{padding:1rem var(--gut);box-shadow:0 1px 0 rgba(196,164,74,.25)}
 .vc-px{font-family:var(--fd);font-size:1.5rem;line-height:1;color:var(--charbon);font-variant-numeric:lining-nums;white-space:nowrap}
 .vc-buy .btn-add{display:inline-flex;align-items:center;text-decoration:none}
 .vc-foot{margin-top:2.6rem;text-align:center}
-/* Les domaines, sous le carrousel : blason, nom, appellation ; chacun mène à sa page. Une seule rangée,
-   colonnes égales (data-n = nombre de domaines ; pas d'attribut style, que le CSP bloque en production),
-   séparées par un filet crème comme les colonnes d'une carte des vins. */
+/* Les domaines, sous le carrousel : blason, nom, appellation ; chacun mène à sa page. Une seule rangée de
+   colonnes égales, bien espacées (data-n = nombre de domaines ; pas d'attribut style, que le CSP bloque en production). */
 .vd{max-width:1000px;margin:3.6rem auto 0;padding:2.8rem var(--gut) 0;border-top:1px solid var(--cream-d)}
 .vd ul{--vd-gap:2rem;list-style:none;margin:1.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--vd-gap)}
 .vd ul[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .vd ul[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
 .vd ul[data-n="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
-.vd li+li a::before{content:'';position:absolute;left:calc(var(--vd-gap) / -2);top:8%;bottom:8%;width:1px;background:var(--cream-d)}
 /* Rangées partagées (subgrid) : visuels, noms et appellations alignés d'un domaine à l'autre. */
 .vd li{display:contents}
 .vd a{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;justify-items:center;row-gap:.45rem;text-align:center;text-decoration:none;color:var(--charbon)}
@@ -184,9 +182,9 @@ nav.scrolled{padding:1rem var(--gut);box-shadow:0 1px 0 rgba(196,164,74,.25)}
 .vd a:focus-visible{outline:2px solid var(--bdx);outline-offset:6px}
 /* Ordinateur : les trois domaines s'étalent sur la largeur du carrousel, blasons un peu plus grands. */
 @media(min-width:961px){
-  .vd{max-width:min(1320px,100%)}
+  .vd{max-width:min(1440px,100%)}
   .vd ul{--vd-gap:clamp(3rem,8vw,9rem)}
-  .vd ul[data-n="4"],.vd ul[data-n="5"]{--vd-gap:clamp(2rem,4.5vw,5rem)}
+  .vd ul[data-n="4"],.vd ul[data-n="5"]{--vd-gap:clamp(2.5rem,6vw,7.5rem)}
   .vd-img{height:130px}
   .vd-logo{max-width:165px}
 }
@@ -198,9 +196,8 @@ nav.scrolled{padding:1rem var(--gut);box-shadow:0 1px 0 rgba(196,164,74,.25)}
   .vc-bar{gap:1rem;margin-top:1.2rem}
   .vd{margin-top:2.8rem;padding-top:2.2rem}
   .vd ul{--vd-gap:.8rem}
-  /* Quatre domaines et plus : deux par ligne sur téléphone, sans filet (il couperait la grille). */
+  /* Quatre domaines et plus : deux par ligne sur téléphone. */
   .vd ul[data-n="4"],.vd ul[data-n="5"]{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.2rem}
-  .vd li+li a::before{display:none}
   .vd-img{height:72px;margin-bottom:.5rem}
   .vd-logo{max-width:84px}
   .vd-nm{font-size:1.15rem}

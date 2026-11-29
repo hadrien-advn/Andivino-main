@@ -193,15 +193,21 @@ const DOMAINES = {
     maj: '2026-11-29',
     selection: true,
     seo: {
-      title: 'Humberto Canale, pionnier du vin de Patagonie depuis 1909 | Andivino',
-      description: "Bodega Humberto Canale, fondée en 1909 dans le Haut-Valle du Río Negro (Patagonie) : 160 ha de vignes, Sémillon de 1942, Riesling de 1937. Bientôt chez Andivino."
+      title: 'Humberto Canale, la plus ancienne bodega de Patagonie | Andivino',
+      description: "Humberto Canale, fondée en 1909 dans le Haut-Valle du Río Negro : la première et la plus ancienne bodega de Patagonie. 160 ha, Riesling de 1937, Sémillon de 1942."
     },
-    accroche: 'Le vin de Patagonie depuis 1909',
-    leadHtml: "<strong>Humberto Canale</strong> est une bodega familiale fondée en 1909 près de General Roca, dans le Haut-Valle du Río Negro, en Patagonie argentine. Un vignoble de 160 hectares au climat désertique, irrigué par l'eau de fonte des Andes, avec des vignes de Riesling et de Sémillon plantées en 1937 et 1942. Ce sera le quatrième domaine importé par Andivino&nbsp;: nous choisissons en ce moment les cuvées qui viendront en France.",
+    accroche: 'La plus ancienne bodega de Patagonie, depuis 1909',
+    leadHtml: "<strong>Humberto Canale</strong> est la plus ancienne bodega de Patagonie&nbsp;: fondée en 1909 près de General Roca, dans le Haut-Valle du Río Negro, elle est la première à s'être implantée dans la région et en reste la maison la plus historique et la plus prestigieuse. Un vignoble de 160 hectares au climat désertique, irrigué par l'eau de fonte des Andes, avec des vignes de Riesling et de Sémillon plantées en 1937 et 1942. Ce sera le quatrième domaine importé par Andivino&nbsp;: nous choisissons en ce moment les cuvées qui viendront en France.",
     logo: { src: '/assets/images/logo-humberto-canale-300.webp', width: 300, height: 275, alt: 'Monogramme HC de la bodega Humberto Canale' },
+    // Photos d'attente tirées de la banque d'images (pas du domaine) : à remplacer par celles de la bodega.
+    galerie: [
+      { src: '/assets/images/banque/allee-vignes-panoramique-peupliers.webp', width: 2000, height: 1003, alt: "Allée entre deux rangs de vigne à l'aube, rideau de peupliers à l'horizon" },
+      { src: '/assets/images/banque/maison-finca-neige-eolienne.webp', width: 2000, height: 1333, alt: 'Maison de finca sous la neige, éolienne en fer et peupliers dénudés' },
+      { src: '/assets/images/banque/sarment-vigne-contre-jour-soleil.webp', width: 2000, height: 1336, alt: 'Sarment de vigne à contre-jour devant le soleil couchant' }
+    ],
     faits: [
       ['Lieu', 'À 8 km de General Roca, Río Negro'],
-      ['Fondation', '1909'],
+      ['Fondation', '1909, première bodega de Patagonie'],
       ['Latitude', '39° Sud'],
       ['Climat', 'Continental désertique, 180 à 200 mm de pluie par an'],
       ['Sols', 'Alluviaux, limoneux, veines calcaires'],
@@ -212,10 +218,10 @@ const DOMAINES = {
     ],
     sections: [
       {
-        titre: 'Une bodega pionnière',
+        titre: 'La première bodega de Patagonie',
         html: [
-          "Au début du XX<sup>e</sup>&nbsp;siècle, l'ingénieur Humberto Canale, arrivé de Gênes, prend part au grand chantier d'irrigation du Haut-Valle du Río Negro mené par l'ingénieur Luis A. Huergo. En 1909, il s'installe sur ces terres nouvellement irriguées, à quelques kilomètres de General Roca, et y plante vignes et arbres fruitiers.",
-          "Plus d'un siècle plus tard, la bodega est toujours familiale&nbsp;: elle est dirigée par la famille Barzi, avec Horacio Bibiloni comme œnologue. Le Sémillon, le Pinot Noir et le Merlot sont ses cépages emblématiques."
+          "Au début du XX<sup>e</sup>&nbsp;siècle, l'ingénieur Humberto Canale, arrivé de Gênes, prend part au grand chantier d'irrigation du Haut-Valle du Río Negro mené par l'ingénieur Luis A. Huergo. En 1909, il s'installe sur ces terres nouvellement irriguées, à quelques kilomètres de General Roca, et y plante vignes et arbres fruitiers&nbsp;: c'est la première bodega de Patagonie, et aujourd'hui la plus ancienne.",
+          "Plus d'un siècle plus tard, Humberto Canale reste la maison la plus historique et la plus prestigieuse de Patagonie, et toujours familiale&nbsp;: elle est dirigée par la famille Barzi, avec Horacio Bibiloni comme œnologue. Le Sémillon, le Pinot Noir et le Merlot sont ses cépages emblématiques."
         ]
       },
       {
