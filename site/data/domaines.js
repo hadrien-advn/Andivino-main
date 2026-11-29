@@ -1,6 +1,7 @@
 // Domaines importés : pages /vins/<domaine> (lib/product-page.js, renderDomainPage) et rattachement des cuvées.
 // Faits repris du catalogue Andivino 2026 et de la page d'accueil ; ne rien ajouter qui n'y figure pas.
 // Champs « html » : HTML de confiance, inséré tel quel. sections[].carte : image placée sous les paragraphes de la section. aVenir : cuvées annoncées dont la fiche n'existe pas encore.
+// selection : domaine annoncé dont les cuvées ne sont pas encore choisies (page du domaine, catalogue et page pros l'annoncent).
 
 const DOMAINES = {
   'bodega-poesia': {
@@ -176,6 +177,63 @@ const DOMAINES = {
       { nom: 'Altus Reserva Malbec', millesime: 2026, cepages: '100 % Malbec', prix: 1500 },
       { nom: 'Gran Chardonnay', millesime: 2024, cepages: '100 % Chardonnay', prix: 2400 }
     ]
+  },
+  // Prochain domaine : la sélection des cuvées est en cours (selection: true). Pas encore de vins ni d'aVenir ;
+  // la page du domaine, le catalogue et la page pros l'annoncent. Faits repris du site de la bodega
+  // (bodegahcanale.com : nosotros, terroir) et de Forbes Argentina (septembre 2024) pour les vieilles vignes.
+  'humberto-canale': {
+    slug: 'humberto-canale',
+    nom: 'Humberto Canale',
+    appellation: 'Patagonie',
+    region: 'Río Negro',
+    pays: 'AR',
+    lieu: 'General Roca, Río Negro, Patagonie',
+    schemaId: 'https://andivino.fr/#humberto-canale',
+    page: '/vins/humberto-canale',
+    maj: '2026-11-29',
+    selection: true,
+    seo: {
+      title: 'Humberto Canale, pionnier du vin de Patagonie depuis 1909 | Andivino',
+      description: "Bodega Humberto Canale, fondée en 1909 dans le Haut-Valle du Río Negro (Patagonie) : 160 ha de vignes, Sémillon de 1942, Riesling de 1937. Bientôt chez Andivino."
+    },
+    accroche: 'Le vin de Patagonie depuis 1909',
+    leadHtml: "<strong>Humberto Canale</strong> est une bodega familiale fondée en 1909 près de General Roca, dans le Haut-Valle du Río Negro, en Patagonie argentine. Un vignoble de 160 hectares au climat désertique, irrigué par l'eau de fonte des Andes, avec des vignes de Riesling et de Sémillon plantées en 1937 et 1942. Ce sera le quatrième domaine importé par Andivino&nbsp;: nous choisissons en ce moment les cuvées qui viendront en France.",
+    logo: { src: '/assets/images/logo-humberto-canale-300.webp', width: 300, height: 275, alt: 'Monogramme HC de la bodega Humberto Canale' },
+    faits: [
+      ['Lieu', 'À 8 km de General Roca, Río Negro'],
+      ['Fondation', '1909'],
+      ['Latitude', '39° Sud'],
+      ['Climat', 'Continental désertique, 180 à 200 mm de pluie par an'],
+      ['Sols', 'Alluviaux, limoneux, veines calcaires'],
+      ['Irrigation', 'Eau de fonte des Andes, par gravité'],
+      ['Vignoble', '160 ha'],
+      ['Vieilles vignes', 'Riesling 1937, Sémillon 1942'],
+      ['Œnologue', 'Horacio Bibiloni']
+    ],
+    sections: [
+      {
+        titre: 'Une bodega pionnière',
+        html: [
+          "Au début du XX<sup>e</sup>&nbsp;siècle, l'ingénieur Humberto Canale, arrivé de Gênes, prend part au grand chantier d'irrigation du Haut-Valle du Río Negro mené par l'ingénieur Luis A. Huergo. En 1909, il s'installe sur ces terres nouvellement irriguées, à quelques kilomètres de General Roca, et y plante vignes et arbres fruitiers.",
+          "Plus d'un siècle plus tard, la bodega est toujours familiale&nbsp;: elle est dirigée par la famille Barzi, avec Horacio Bibiloni comme œnologue. Le Sémillon, le Pinot Noir et le Merlot sont ses cépages emblématiques."
+        ]
+      },
+      {
+        titre: 'Le terroir du Río Negro',
+        html: [
+          "Le Haut-Valle du Río Negro se trouve en Patagonie, à 39° de latitude sud. Le climat y est continental et désertique&nbsp;: 180 à 200&nbsp;mm de pluie par an, des vents d'ouest secs, constants et frais, et de grands écarts de température entre le jour et la nuit, surtout dans les semaines qui précèdent les vendanges.",
+          "Les sols, alluviaux, se sont formés il y a environ cinq millions d'années&nbsp;: des limons mêlés d'argile et de sable, traversés de fines veines calcaires. La vigne est irriguée par gravité, par des canaux qui amènent l'eau de fonte des Andes portée par le Limay et le Neuquén, les deux rivières qui forment le Río Negro.",
+          "Pour situer la Patagonie parmi les régions viticoles d'Argentine, lisez <a href=\"/chroniques/vin-argentin-guide\">notre guide du vin argentin</a>."
+        ]
+      },
+      {
+        titre: 'Les vieilles vignes',
+        html: [
+          "Sur 160&nbsp;hectares de vignes poussent Pinot Noir, Merlot, Malbec, Cabernet Franc, Cabernet Sauvignon, Sémillon, Sauvignon Blanc et Riesling. Les plus anciennes parcelles datent de 1937 pour le Riesling et de 1942 pour le Sémillon&nbsp;; elles donnent la gamme Old Vineyard du domaine."
+        ]
+      }
+    ],
+    aVenir: []
   }
 };
 

@@ -47,8 +47,9 @@ function chapitres() {
   const fleche = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   return Object.values(DOMAINES).map((d, i) => {
     const vins = WINES.filter((w) => w.domaine === d.slug);
-    if (!vins.length) return '';
-    const aVenir = vins.every((w) => w.statut === 'a-venir');
+    if (!vins.length && !d.selection) return '';
+    const selection = !vins.length;
+    const aVenir = !selection && vins.every((w) => w.statut === 'a-venir');
     const nom = d.page ? `<a href="${d.page}">${esc(d.nom)}</a>` : esc(d.nom);
     const embleme = d.logo ? `<img class="ct-emb" src="${esc(d.logo.src)}" width="${d.logo.width}" height="${d.logo.height}" alt="" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async">` : '';
     const html = `<section class="ct-dom${i % 2 ? ' ct-dom--alt' : ''}" id="${esc(d.slug)}" aria-labelledby="ct-${esc(d.slug)}">
@@ -61,13 +62,14 @@ function chapitres() {
         </div>
         <div class="ct-dom-side">
           ${d.accroche ? `<p class="ct-dom-acc">${esc(d.accroche)}</p>` : ''}
+          ${selection ? `<p class="ct-dom-note">Prochain domaine&nbsp;: nous choisissons en ce moment les cuvées qui viendront en France. <a href="/newsletter">Être prévenu</a></p>` : ''}
           ${aVenir ? `<p class="ct-dom-note">Arrivée en France en ${esc(moisArrivee(vins[0].arrivee))}, en vente à l'arrivée. <a href="/newsletter">Être prévenu</a></p>` : ''}
           ${d.page ? `<a class="ct-dom-more" href="${d.page}">Le domaine ${fleche}</a>` : ''}
         </div>
       </header>
-      <ul class="ct-shelf">
+      ${vins.length ? `<ul class="ct-shelf">
         ${vins.map((w) => bouteille(w, rang++, aVenir)).join('\n        ')}
-      </ul>
+      </ul>` : ''}
     </div>
   </section>`;
     return html;
@@ -81,7 +83,7 @@ function jsonLd() {
     name: 'Vins argentins de Mendoza',
     url: `${SITE}/vins-argentins`,
     inLanguage: 'fr-FR',
-    description: `Les cuvées de ${Object.values(DOMAINES).map((d) => d.nom).join(', ').replace(/, ([^,]*)$/, ' et $1')} (Mendoza, Argentine) importées par Andivino.`,
+    description: `Les cuvées de ${Object.values(DOMAINES).filter((d) => WINES.some((w) => w.domaine === d.slug)).map((d) => d.nom).join(', ').replace(/, ([^,]*)$/, ' et $1')} (Mendoza, Argentine) importées par Andivino.`,
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: WINES.length,
@@ -117,9 +119,11 @@ function ligneCarte(w) {
 function carte() {
   return Object.values(DOMAINES).map((d) => {
     const vins = WINES.filter((w) => w.domaine === d.slug);
-    if (!vins.length) return '';
-    const aVenir = vins.every((w) => w.statut === 'a-venir');
-    const note = aVenir
+    if (!vins.length && !d.selection) return '';
+    const aVenir = vins.length && vins.every((w) => w.statut === 'a-venir');
+    const note = !vins.length
+      ? 'Prochain domaine&nbsp;: sélection des cuvées en cours. Pour être parmi les premiers à les proposer, dites-le-nous.'
+      : aVenir
       ? `Arrivée en France en ${esc(moisArrivee(vins[0].arrivee))}, en exclusivité. Pour être parmi les premiers à les proposer, dites-le-nous.`
       : (NOTES_PRO[d.slug] ? fine(NOTES_PRO[d.slug]) : '');
     const emb = d.logo ? `<img class="pc-emb" src="${esc(d.logo.src)}" width="${d.logo.width}" height="${d.logo.height}" alt="" loading="lazy" decoding="async">` : '';
@@ -129,9 +133,9 @@ function carte() {
           <h3 class="pc-dom-nm" id="pc-${esc(d.slug)}">${d.page ? `<a href="${d.page}">${esc(d.nom)}</a>` : esc(d.nom)}</h3>
           <p class="pc-dom-lieu">${esc(d.lieu)}</p>
         </header>
-        <ul class="pc-vins">
+        ${vins.length ? `<ul class="pc-vins">
         ${vins.map(ligneCarte).join('\n        ')}
-        </ul>
+        </ul>` : ''}
         ${note ? `<p class="pc-note">${note}</p>` : ''}
       </section>`;
   }).join('\n      ');

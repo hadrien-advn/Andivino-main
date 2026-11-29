@@ -50,6 +50,8 @@ function domaines() {
   }).join('\n      ');
 }
 
+const NB_DOMAINES = Object.values(DOMAINES).filter((d) => d.page).length;
+
 function renderHomeVins(html) {
   const bloc = `<div class="vc" role="region" aria-roledescription="carrousel" aria-label="Nos ${WINES.length} cuvées">
     <ul class="vc-track" id="vinsGrid" tabindex="0" aria-label="Cuvées, faire défiler à l'horizontale">
@@ -61,8 +63,8 @@ function renderHomeVins(html) {
     </div>
   </div>
   <div class="vd" role="navigation" aria-label="Nos domaines">
-    <p class="sl centered"><span>Nos trois domaines</span></p>
-    <ul>
+    <p class="sl centered"><span>Nos ${['', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six'][NB_DOMAINES] || NB_DOMAINES} domaines</span></p>
+    <ul style="--n:${NB_DOMAINES}">
       ${domaines()}
     </ul>
   </div>`;

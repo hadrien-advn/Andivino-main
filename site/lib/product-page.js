@@ -457,6 +457,7 @@ ${NAV}
       ${aVenir.map((c) => `<li><span class="dm-avenir-nom">${esc(c.nom)} <span>${esc(c.millesime)}</span></span><span class="dm-avenir-cep">${fine(c.cepages)}</span><span class="dm-avenir-prix">${fine(prixTexte(c.prix))}</span></li>`).join('\n      ')}
     </ul>
     <p class="dm-note">Arrivée en France prévue en janvier 2027. Pour être prévenu de l'ouverture des commandes, <a href="/newsletter">inscrivez-vous à la newsletter</a>.</p>` : ''}
+    ${!vins.length && !aVenir.length && d.selection ? `<p class="dm-sel">Nous choisissons en ce moment les cuvées que nous importerons en France. Pour être prévenu de leur arrivée, <a href="/newsletter">inscrivez-vous à la newsletter</a>.</p>` : ''}
     <p class="dm-all"><a href="/vins-argentins">Toutes nos cuvées ${fleche}</a></p>
   </section>
 
@@ -483,7 +484,7 @@ ${photos.length ? `
 ` : ''}${autres.length ? `
   <section class="dm-autres dm-wrap" aria-labelledby="dm-autres-t">
     <h2 id="dm-autres-t" class="dm-h2">Nos autres <em>domaines</em></h2>
-    <ul>
+    <ul style="--n:${Math.min(autres.length, 3)}">
       ${autres.map((x) => `<li><a href="${x.page}">${vignette(x)}<span class="dm-autres-txt"><span class="dm-autres-nom">${esc(x.nom)}</span><span class="dm-autres-lieu">${esc(x.lieu)}</span></span>${fleche}</a></li>`).join('\n      ')}
     </ul>
   </section>
