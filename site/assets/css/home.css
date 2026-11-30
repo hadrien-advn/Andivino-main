@@ -250,7 +250,9 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
 /* Dégustations : le texte à gauche, la photo de la table à droite (en alternance avec la section précédente),
    sans cadre. Titre, une phrase, trois lignes de programme, puis les soirées avec un filtre en simples mots. */
 .deg-menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(3rem,7vw,8rem);align-items:start;max-width:1200px;margin:0 auto}
-.deg-fig{margin:0;position:sticky;top:6.5rem;order:2}
+/* La photo est posée sur un passe-partout crème encadré d'un double filet d'or (le motif de la carte des vins de
+   /professionnels) : elle s'intègre au papier de la page au lieu d'y être collée. */
+.deg-fig{margin:0;position:sticky;top:6.5rem;order:2;padding:clamp(16px,2vw,28px);background:var(--cream);border:1px solid rgba(196,164,74,.5);outline:1px solid rgba(196,164,74,.28);outline-offset:-9px}
 .deg-fig img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
 .deg-hd h2{font-family:var(--fd);font-size:clamp(2.4rem,4.4vw,3.8rem);font-weight:300;font-style:italic;line-height:1.05;color:var(--charbon);margin-bottom:1.2rem}
 .deg-quote{font-size:.98rem;line-height:1.85;color:var(--gris);max-width:40ch;text-wrap:pretty}
@@ -419,6 +421,7 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
   /* VINS */
 
   /* DÉGUSTATIONS */
+  .deg-fig{padding:14px;outline-offset:-7px}
   .deg-courses{margin-top:2rem}
   .deg-dates{margin-top:2.6rem;padding-top:2rem}
   .ditem{grid-template-columns:64px minmax(0,1fr);gap:1rem}
