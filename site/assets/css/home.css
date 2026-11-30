@@ -116,20 +116,20 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
 @media(prefers-reduced-motion:reduce){.philo-img img{transform:none;transition:none}}
 /* ── NOTRE DÉMARCHE (sélection) ── */
 /* Même fond crème que le reste de la page ; la photo reste dans les marges pour ne pas couper la section en deux. */
-.s-sel{padding:0 0 7.5rem;background:var(--cream-l)}
-.sel-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(3rem,5.5vw,6rem);align-items:center;padding-top:5.5rem;border-top:1px solid rgba(196,164,74,.45)}
+/* Deux engagements à côté d'un portrait : la photo à gauche, puis deux affirmations courtes (titre Cormorant, une phrase),
+   séparées par un simple trait d'or. Le texte reste aligné à gauche, en contrepoint de la lettre centrée au-dessus. */
+.s-sel{padding:0 0 clamp(6rem,12vh,8.5rem);background:var(--cream-l)}
+.sel-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(3rem,7vw,8rem);align-items:center;max-width:1200px;margin:0 auto}
 /* Texte à gauche, photo à droite, calée sur la marge droite. */
-.sel-img{margin:0;max-width:540px;order:2;justify-self:end;width:100%}
+.sel-img{margin:0;max-width:500px;justify-self:end;width:100%}
 .sel-img img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 35%;border-radius:2px}
 .sel-img figcaption{margin-top:.9rem;font-family:var(--fd);font-style:italic;font-size:1rem;line-height:1.4;color:var(--gris)}
-.sel-pillars{display:flex;flex-direction:column;gap:3rem;max-width:52rem}
-.sel-pillars .pillar+.pillar{padding-top:3rem;border-top:1px solid rgba(196,164,74,.45)}
-.sel-pillars h3{font-family:var(--fd);font-size:clamp(1.5rem,2.1vw,2.1rem);font-weight:300;line-height:1.15;color:var(--charbon);margin-bottom:1rem;text-wrap:balance}
-.sel-pillars h3 em{font-style:italic;color:var(--bdx)}
-.sel-pillars p{font-size:.9rem;line-height:1.9;color:var(--gris);max-width:62ch;margin-bottom:1.3rem}
-.sel-pillars ul{list-style:none;display:flex;flex-direction:column;gap:.45rem}
-.sel-pillars li{display:flex;align-items:baseline;gap:.7rem;font-size:.88rem;line-height:1.5;color:var(--charbon)}
-.sel-pillars li::before{content:"";flex:none;width:14px;height:1px;background:var(--or);transform:translateY(-.3em)}
+.sel-pillars{display:flex;flex-direction:column;max-width:30rem}
+.sel-pillars .pillar+.pillar{margin-top:3.2rem;padding-top:3.2rem;position:relative}
+.sel-pillars .pillar+.pillar::before{content:'';position:absolute;top:0;left:0;width:28px;height:1px;background:var(--or)}
+.sel-pillars h3{font-family:var(--fd);font-size:clamp(1.9rem,2.7vw,2.6rem);font-weight:300;line-height:1.1;letter-spacing:-.008em;color:var(--charbon);margin-bottom:1rem;text-wrap:balance}
+.sel-pillars h3 em{display:block;font-style:italic;color:var(--bdx)}
+.sel-pillars p{font-size:.98rem;line-height:1.85;color:var(--gris);max-width:44ch}
 
 /* ── QUOTE BAND ── */
 
@@ -356,9 +356,9 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
   .si,.deg-in,.chron-in,.join-in{padding:0 1.5rem}
   .philo-img{aspect-ratio:3/2}
   .sel-g{grid-template-columns:1fr;gap:3rem}
-  .sel-img{max-width:none;order:0}
+  .sel-img{max-width:none;justify-self:stretch}
   .sel-img img{aspect-ratio:4/3;object-position:50% 32%}
-  .sel-pillars{max-width:none}
+  .sel-pillars{max-width:36rem}
   .carousel{height:60vh}
   .chron-g{grid-template-columns:1fr}
   .chron-hd{flex-direction:column;align-items:flex-start;gap:1rem}
@@ -401,10 +401,9 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
   /* Téléphone : la photo prend toute la largeur, au format 4/3 pour garder les trois visages. */
   .philo-img{width:calc(100% + 2.4rem);margin:2.6rem -1.2rem 0;aspect-ratio:4/3}
   .s-sel{padding-bottom:4.5rem}
-  .sel-g{padding-top:3.5rem}
-  .sel-pillars{gap:2.2rem}
+  .sel-g{padding-top:3.2rem}
   .carousel{height:52vh;min-height:320px}
-  .sel-pillars .pillar+.pillar{padding-top:2.2rem}
+  .sel-pillars .pillar+.pillar{margin-top:2.4rem;padding-top:2.4rem}
 
   /* BODEGA */
 
@@ -450,7 +449,6 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
 @media(max-width:600px){
   /* Texte courant lisible sans zoom : ~15 px au lieu de 13–14 px. */
   .philo-t p,.sel-pillars p,.deg-courses dd,.join-col p{font-size:.95rem}
-  .sel-pillars li{font-size:.92rem}
   .vc-cep{font-size:.84rem}
   .cres{font-size:.86rem}
   /* Le panier est masqué : le bouton Commander affiche le nombre de bouteilles. */
