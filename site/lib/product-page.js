@@ -469,7 +469,7 @@ ${plaque ? `
   <section class="dm-recit" aria-label="Le domaine ${esc(d.nom)}">
     <div class="dm-recit-g dm-wrap">
       <div class="dm-texte art-body">
-        ${(d.sections || []).map((sec) => `<h2>${esc(sec.titre)}</h2>\n        ${sec.html.map((p) => `<p>${p}</p>`).join('\n        ')}${sec.carte ? `\n        <figure class="dm-carte"><img src="${esc(sec.carte.src)}" width="${sec.carte.width}" height="${sec.carte.height}" alt="${esc(sec.carte.alt)}" loading="lazy" decoding="async">${sec.carte.legende ? `<figcaption>${esc(sec.carte.legende)}</figcaption>` : ''}</figure>` : ''}`).join('\n\n        ')}
+        ${(d.sections || []).map((sec) => `<h2>${esc(sec.titre)}</h2>\n        ${sec.html.map((p) => `<p>${p}</p>`).join('\n        ')}${sec.portrait ? `\n        <figure class="dm-portrait"><img src="${esc(sec.portrait.src)}"${srcset(sec.portrait.src, sec.portrait.width).replace('(max-width: 860px) 100vw, 33vw', '(max-width: 960px) 100vw, 640px')} width="${sec.portrait.width}" height="${sec.portrait.height}" alt="${esc(sec.portrait.alt)}" loading="lazy" decoding="async">${sec.portrait.legende ? `<figcaption>${esc(sec.portrait.legende)}</figcaption>` : ''}</figure>` : ''}${sec.carte ? `\n        <figure class="dm-carte"><img src="${esc(sec.carte.src)}" width="${sec.carte.width}" height="${sec.carte.height}" alt="${esc(sec.carte.alt)}" loading="lazy" decoding="async">${sec.carte.legende ? `<figcaption>${esc(sec.carte.legende)}</figcaption>` : ''}</figure>` : ''}`).join('\n\n        ')}
       </div>
       <aside class="dm-fiche" aria-labelledby="dm-fiche-t">
         ${d.logo ? `<img class="dm-seal" src="${esc(d.logo.src)}" width="${d.logo.width}" height="${d.logo.height}" alt="${esc(d.logo.alt)}" loading="lazy">` : ''}
