@@ -193,7 +193,12 @@
   .dm-sheet{padding:2.6rem 1.6rem 2.2rem}
   .dm-sheet dl>div{grid-template-columns:6.4rem minmax(0,1fr);gap:.8rem}
   .dm-seal{height:84px;right:-6px;top:-26px}
-  .dm-photos{padding-top:4.5rem;gap:.6rem}
+  .dm-photos{padding-top:3rem;gap:.6rem}
+  /* Deux photos : deux carrés de même taille, alignés, plutôt qu'une grande et une petite. */
+  .dm-photos--2{grid-template-columns:1fr 1fr;height:auto}
+  .dm-photos--2 figure{aspect-ratio:1/1}
+  /* Une seule photo : 4/3 plutôt qu'un bandeau trop fin. */
+  .dm-photos--1 figure{aspect-ratio:4/3}
   .dm-autres{padding-top:4.5rem;padding-bottom:5rem}
   .dm-autres a{grid-template-columns:56px minmax(0,1fr) auto;gap:1.1rem;min-height:0}
   .dm-autres img{max-width:56px}
