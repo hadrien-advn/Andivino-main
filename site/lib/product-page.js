@@ -479,7 +479,7 @@ ${NAV}
   </section>
 ${photos.length ? `
   <section class="dm-photos dm-wrap dm-photos--${Math.min(photos.length, 3)}" aria-label="Le domaine en images">
-    ${photos.slice(0, 3).map((g, i) => `<figure><img src="${esc(g.src)}"${srcset(g.src, g.width)} width="${g.width}" height="${g.height}" alt="${esc(g.alt)}" loading="lazy"></figure>`).join('\n    ')}
+    ${photos.slice(0, 3).map((g, i) => `<figure><img${g.cadrage ? ` class="dm-pos-${esc(g.cadrage)}"` : ''} src="${esc(g.src)}"${srcset(g.src, g.width)} width="${g.width}" height="${g.height}" alt="${esc(g.alt)}" loading="lazy"></figure>`).join('\n    ')}
   </section>
 ` : ''}${autres.length ? `
   <section class="dm-autres dm-wrap" aria-labelledby="dm-autres-t">
