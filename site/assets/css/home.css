@@ -67,7 +67,7 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
 @media(max-width:700px){.hero-bg{background-image:url('../images/andes-vignes-hero-mobile.webp');background-position:50% 50%}}
 /* Voile : le ciel est assombri juste assez pour que le crème s'y lise, les montagnes restent nettes, le bas
    des vignes se fonce sous le lien. */
-.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(24,20,30,.46) 0%,rgba(24,20,30,.26) 30%,rgba(20,16,12,0) 52%,rgba(20,16,12,.08) 72%,rgba(20,16,12,.55) 100%)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(24,20,30,.3) 0%,rgba(24,20,30,.3) 12%,rgba(24,20,30,.24) 30%,rgba(20,16,12,0) 52%,rgba(20,16,12,.08) 72%,rgba(20,16,12,.55) 100%)}
 .hero-t{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:1.25rem;color:var(--cream-l);font-weight:300}
 .hero-t-l{font-family:var(--fd);font-size:clamp(3.2rem,7.4vw,6rem);line-height:.98;letter-spacing:-.012em;text-shadow:0 2px 28px rgba(24,20,30,.28);animation:hero-pose 1.8s cubic-bezier(.16,1,.3,1) .7s both}
 .hero-t-l em{font-style:italic}
