@@ -161,7 +161,10 @@ function fmtDate(s){return new Date(s).toLocaleDateString('fr-FR',{day:'numeric'
 
 /* ── NAV + CART ── */
 const navEl=document.getElementById('nav');
-window.addEventListener('scroll',()=>{navEl.classList.toggle('scrolled',window.scrollY>50);},{passive:true});
+// En haut de page, le bandeau est transparent sur la photo du hero (home.css) ; dès qu'on descend, il redevient crème.
+const majNav=()=>navEl.classList.toggle('scrolled',window.scrollY>50);
+window.addEventListener('scroll',majNav,{passive:true});
+majNav();
 updateBadge();
 
 /* ── NAV : lien de la section en cours ── */
