@@ -63,7 +63,7 @@ function renderHomeVins(html) {
     </div>
   </div>
   <div class="vd" role="navigation" aria-label="Nos domaines">
-    <p class="sl centered"><span>Nos ${['', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six'][NB_DOMAINES] || NB_DOMAINES} domaines</span></p>
+    <h3 class="vd-t">Nos ${['', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six'][NB_DOMAINES] || NB_DOMAINES} domaines</h3>
     <ul data-n="${NB_DOMAINES}">
       ${domaines()}
     </ul>

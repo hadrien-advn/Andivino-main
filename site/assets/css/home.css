@@ -185,18 +185,21 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
 .vc-buy{display:flex;align-items:center;justify-content:center;gap:1.1rem;margin-top:auto;padding-top:1.1rem}
 .vc-px{font-family:var(--fd);font-size:1.5rem;line-height:1;color:var(--charbon);font-variant-numeric:lining-nums;white-space:nowrap}
 .vc-buy .btn-add{display:inline-flex;align-items:center;text-decoration:none}
-.vc-foot{margin-top:2.6rem;text-align:center}
+.vc-foot{margin-top:clamp(4rem,9vh,6rem);text-align:center}
 /* Les domaines, sous le carrousel : blason, nom, appellation ; chacun mène à sa page. Une seule rangée de
    colonnes égales, bien espacées (data-n = nombre de domaines ; pas d'attribut style, que le CSP bloque en production). */
-.vd{max-width:1000px;margin:3.6rem auto 0;padding:2.8rem var(--gut) 0;border-top:1px solid var(--cream-d)}
-.vd ul{--vd-gap:2rem;list-style:none;margin:1.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--vd-gap)}
+/* Respiration : pas de filet ni d'étiquette, un vrai titre, et de grands blancs entre le carrousel, le titre, les
+   blasons et le lien du bas. */
+.vd{max-width:1000px;margin:clamp(5.5rem,11vh,8rem) auto 0;padding:0 var(--gut)}
+.vd-t{font-family:var(--fd);font-size:clamp(1.9rem,2.8vw,2.5rem);font-weight:300;line-height:1.1;color:var(--charbon);text-align:center}
+.vd ul{--vd-gap:2rem;list-style:none;margin:clamp(2.8rem,6vh,4rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--vd-gap)}
 .vd ul[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .vd ul[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
 .vd ul[data-n="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
 /* Rangées partagées (subgrid) : visuels, noms et appellations alignés d'un domaine à l'autre. */
 .vd li{display:contents}
-.vd a{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;justify-items:center;row-gap:.45rem;text-align:center;text-decoration:none;color:var(--charbon)}
-.vd-img{display:flex;align-items:flex-end;justify-content:center;height:110px;margin-bottom:.8rem}
+.vd a{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;justify-items:center;row-gap:.65rem;text-align:center;text-decoration:none;color:var(--charbon)}
+.vd-img{display:flex;align-items:flex-end;justify-content:center;height:110px;margin-bottom:1.5rem}
 .vd-logo{height:100%;width:auto;max-width:140px;object-fit:contain;transition:transform .6s cubic-bezier(.16,1,.3,1)}
 /* Correction optique : le monogramme HC, plein et doré, pèse plus lourd que les blasons ajourés. */
 .vd-logo--humberto-canale{height:88%}
@@ -224,10 +227,14 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
   .vc-track{padding-inline:calc((100vw - var(--vc-w)) / 2);scroll-padding-inline:0}
   .vc-item{scroll-snap-align:center}
   .vc-bar{gap:1rem;margin-top:1.2rem}
-  .vd{margin-top:2.8rem;padding-top:2.2rem}
+  .vd{margin-top:4.5rem}
+  .vd-t{font-size:1.75rem}
+  .vd ul{margin-top:2.4rem}
+  .vd-img{margin-bottom:1rem}
+  .vc-foot{margin-top:3.2rem}
   .vd ul{--vd-gap:.8rem}
   /* Quatre domaines et plus : deux par ligne sur téléphone. */
-  .vd ul[data-n="4"],.vd ul[data-n="5"]{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.2rem}
+  .vd ul[data-n="4"],.vd ul[data-n="5"]{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:3rem}
   .vd-img{height:72px;margin-bottom:.5rem}
   .vd-logo{max-width:84px}
   .vd-nm{font-size:1.15rem}
