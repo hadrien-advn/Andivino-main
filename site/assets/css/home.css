@@ -22,14 +22,16 @@ nav.scrolled{padding:1rem var(--gut);box-shadow:0 1px 0 rgba(196,164,74,.25)}
    menu du téléphone s'ouvre. */
 nav{transition:padding var(--e),box-shadow var(--e),background-color .45s ease,backdrop-filter .45s ease}
 nav:not(.scrolled):not(:has(.burger.open)){background:transparent;backdrop-filter:none;box-shadow:none}
-nav:not(.scrolled):not(:has(.burger.open)) .nav-logo-text{filter:brightness(0) invert(1) sepia(.12)}
+/* Écusson et logotype en blanc cassé sur la photo (les rayons et la montagne de l'écusson sont ajourés, ils restent
+   lisibles) ; l'écusson reprend son rouge dès qu'on descend, en contraste avec le crème du site. */
+nav:not(.scrolled):not(:has(.burger.open)) .nav-logo-text,nav:not(.scrolled):not(:has(.burger.open)) .nav-logo-mark{filter:brightness(0) invert(1) sepia(.12)}
 nav:not(.scrolled):not(:has(.burger.open)) .nlinks a,nav:not(.scrolled):not(:has(.burger.open)) .btn-cart{color:var(--cream-l)}
 nav:not(.scrolled):not(:has(.burger.open)) .nlinks a::after{background:var(--cream-l)}
 nav:not(.scrolled):not(:has(.burger.open)) .burger span{background:var(--cream-l)}
 nav:not(.scrolled):not(:has(.burger.open)) .nav-cta{background:transparent;box-shadow:inset 0 0 0 1px rgba(250,246,241,.6)}
 nav:not(.scrolled):not(:has(.burger.open)) .nav-cta:hover{background:rgba(250,246,241,.14)}
 nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):not(:has(.burger.open)) button:focus-visible{outline-color:var(--cream-l)}
-.nlinks a,.btn-cart,.nav-cta,.nav-logo-text{transition:color .45s ease,background-color .45s ease,box-shadow .45s ease,filter .45s ease}
+.nlinks a,.btn-cart,.nav-cta,.nav-logo-text,.nav-logo-mark{transition:color .45s ease,background-color .45s ease,box-shadow .45s ease,filter .45s ease}
 .nl{display:flex;align-items:center;gap:1.25rem;text-decoration:none}
 .nav-logo-mark{height:42px;width:auto;display:block}
 .nav-logo-text{height:20px;width:auto;display:block}
@@ -58,9 +60,11 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
 .hero{--nav:74px;height:100vh;min-height:600px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--nav) + clamp(1.6rem,5.5vh,4.5rem)) var(--gut) calc(2.2rem + var(--cookie-h,0px));text-align:center}
 /* Sur téléphone, 100vh passe sous la barre du navigateur : 100svh garde titre et boutons visibles. */
 @supports(height:100svh){.hero{height:100svh}}
-.hero-bg{position:absolute;inset:0;background-image:url('../images/andes-vignes-hero-v2.webp');background-size:cover;background-position:center 26%;transform-origin:50% 30%;animation:hero-recul 3.6s cubic-bezier(.16,1,.3,1) both}
-/* Téléphone : la même image pleine définition (un écran de téléphone affiche 2 à 3 pixels par point), recadrée sur la droite. */
-@media(max-width:700px){.hero-bg{background-position:62% 50%}}
+.hero-bg{position:absolute;inset:0;background-image:url('../images/andes-vignes-hero-2560.webp');background-size:cover;background-position:center 26%;transform-origin:50% 30%;animation:hero-recul 3.6s cubic-bezier(.16,1,.3,1) both}
+/* Photo tirée de l'original (6162 px) : 2560 px par défaut, 3840 px pour les grands écrans et les écrans haute
+   densité, et sur téléphone un recadrage vertical de 2400 px de haut (centré là où était l'ancien cadrage, à 62 %). */
+@media(min-width:1700px), (min-width:1100px) and (min-resolution:1.5dppx){.hero-bg{background-image:url('../images/andes-vignes-hero-3840.webp')}}
+@media(max-width:700px){.hero-bg{background-image:url('../images/andes-vignes-hero-mobile.webp');background-position:50% 50%}}
 /* Voile : le ciel est assombri juste assez pour que le crème s'y lise, les montagnes restent nettes, le bas
    des vignes se fonce sous le lien. */
 .hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(24,20,30,.46) 0%,rgba(24,20,30,.26) 30%,rgba(20,16,12,0) 52%,rgba(20,16,12,.08) 72%,rgba(20,16,12,.55) 100%)}

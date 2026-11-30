@@ -28,7 +28,10 @@
 <link rel="stylesheet" href="/assets/css/home.css">
 <link rel="stylesheet" href="/assets/css/footer.css">
 <link rel="stylesheet" href="/assets/css/legal-banners.css">
-<link rel="preload" as="image" href="/assets/images/andes-vignes-hero-v2.webp" fetchpriority="high">
+<!-- Photo du hero : une version par taille d'écran (mêmes conditions que .hero-bg dans home.css). -->
+<link rel="preload" as="image" href="/assets/images/andes-vignes-hero-mobile.webp" media="(max-width: 700px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/images/andes-vignes-hero-2560.webp" media="(min-width: 701px) and (max-width: 1099px), (min-width: 1100px) and (max-width: 1699px) and (max-resolution: 1.49dppx)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/images/andes-vignes-hero-3840.webp" media="(min-width: 1700px), (min-width: 1100px) and (min-resolution: 1.5dppx)" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
