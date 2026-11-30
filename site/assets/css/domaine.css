@@ -22,6 +22,17 @@
 .dm-lead{max-width:34rem;font-size:.98rem;line-height:1.85;color:var(--gris);text-wrap:pretty}
 .dm-lead strong{font-weight:500;color:var(--charbon)}
 
+/* ── La photo du domaine, en grand sous le titre : elle se pose en se reculant, comme le hero de l'accueil ── */
+.dm-hero--plaque .dm-hero-g{border-bottom:0;padding-bottom:3rem}
+.dm-plaque{margin:0 auto}
+.dm-plaque-in{position:relative;aspect-ratio:21/9;overflow:hidden;background:var(--cream-d)}
+.dm-plaque img{display:block;width:100%;height:100%;object-fit:cover;animation:dm-recul 2.6s cubic-bezier(.16,1,.3,1) both}
+.dm-plaque img.dm-pos-gauche{object-position:18% 50%}
+@keyframes dm-recul{from{transform:scale(1.07)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.dm-plaque img{animation:none}}
+/* Domaine en sélection : l'annonce des vins, courte, après le récit. */
+.dm-cave--sel{padding-top:clamp(5rem,10vh,7rem);padding-bottom:0;text-align:center}
+
 /* ── La cave : une bouteille par feuille, comme sur la page dégustation ── */
 .dm-cave{padding-top:4.2rem;padding-bottom:6.5rem}
 .dm-shelf{--h:360px;--floor:1.5rem;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3rem clamp(1.5rem,3vw,3rem);margin-top:2.4rem}
@@ -160,6 +171,9 @@
   .dm-crumb{margin-bottom:1.8rem}
   .dm-title{font-size:clamp(2.7rem,12vw,3.4rem)}
   .dm-cave{padding-top:3.2rem;padding-bottom:4.5rem}
+  .dm-cave--sel{padding-top:4rem;padding-bottom:0}
+  .dm-plaque{padding-left:0;padding-right:0}
+  .dm-plaque-in{aspect-ratio:4/3}
   /* une bouteille par ligne : la feuille à gauche, la fiche à droite */
   .dm-shelf,.dm-shelf:has(>:nth-child(4)){--h:230px;--floor:1rem;grid-template-columns:1fr;gap:1.6rem;margin-top:1.6rem}
   .dm-item{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-rows:auto;column-gap:1.4rem;align-items:center;text-align:left;justify-items:start}

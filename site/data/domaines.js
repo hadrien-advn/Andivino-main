@@ -197,7 +197,7 @@ const DOMAINES = {
       description: "Humberto Canale, fondée en 1909 dans le Haut-Valle du Río Negro : la première et la plus ancienne bodega de Patagonie. 160 ha, Riesling de 1937, Sémillon de 1942."
     },
     accroche: 'La plus ancienne bodega de Patagonie, depuis 1909',
-    leadHtml: "<strong>Humberto Canale</strong> est la plus ancienne bodega de Patagonie&nbsp;: fondée en 1909 près de General Roca, dans le Haut-Valle du Río Negro, elle est la première à s'être implantée dans la région et en reste la maison la plus historique et la plus prestigieuse. Un vignoble de 160 hectares au climat désertique, irrigué par l'eau de fonte des Andes, avec des vignes de Riesling et de Sémillon plantées en 1937 et 1942. Ce sera le quatrième domaine importé par Andivino&nbsp;: nous choisissons en ce moment les cuvées qui viendront en France.",
+    leadHtml: "<strong>Humberto Canale</strong> est la plus ancienne bodega de Patagonie&nbsp;: fondée en 1909 près de General Roca, dans le Haut-Valle du Río Negro, la première à s'y être implantée et la plus prestigieuse. Ce sera le quatrième domaine importé par Andivino.",
     logo: { src: '/assets/images/logo-humberto-canale-300.webp', width: 300, height: 275, alt: 'Monogramme HC de la bodega Humberto Canale' },
     // Photo de la bodega (son site, page Terroir) : les vieilles vignes de Sémillon de 1942, Finca Milagros.
     image: { src: '/assets/images/banque/humberto-canale-vieilles-vignes-semillon-1942.webp', width: 2000, height: 855, cadrage: 'gauche', alt: "Vieilles vignes de Sémillon de Humberto Canale, panneau « Old Vines, Finca Milagros, Sémillon, 5,3 ha, 1942 », rideau de peupliers du Haut-Valle du Río Negro" },

@@ -399,7 +399,11 @@ function renderDomainPage(d) {
     const v = x.logo || (b && b.image);
     return v ? `<img class="${x.logo ? 'dm-v-logo' : 'dm-v-btl'}" src="${esc(v.src)}" width="${v.width}" height="${v.height}" alt="" loading="lazy">` : '<span></span>';
   };
-  const photos = [d.image, ...(d.galerie || [])].filter(Boolean);
+  // La photo principale du domaine se pose en grand sous le titre ; la galerie du bas reprend les autres.
+  const plaque = d.image || null;
+  const photos = (plaque ? (d.galerie || []) : [d.image, ...(d.galerie || [])]).filter(Boolean);
+  // Domaine dont les cuvées ne sont pas encore choisies : l'annonce passe après le récit, en bloc court.
+  const enSelection = !vins.length && !aVenir.length && d.selection;
   const nbMots = ['', 'Un vin', 'Deux vins', 'Trois vins', 'Quatre vins', 'Cinq vins', 'Six vins'];
   const titreCave = vins.length && nbMots[vins.length] ? `${nbMots[vins.length]} <em>du domaine</em>` : 'Les vins <em>du domaine</em>';
   const fleche = '<svg class="dm-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -436,7 +440,7 @@ ${ld}
 ${NAV}
 
 <main id="contenu" class="dm">
-  <header class="dm-hero dm-wrap">
+  <header class="dm-hero dm-wrap${plaque ? ' dm-hero--plaque' : ''}">
     <div class="breadcrumb dm-crumb"><a href="/">Accueil</a> / <a href="/vins-argentins">Les vins</a> / ${esc(d.nom)}</div>
     <div class="dm-hero-g">
       <div class="dm-id">
@@ -447,7 +451,9 @@ ${NAV}
       <p class="dm-lead">${d.leadHtml}</p>
     </div>
   </header>
-
+${plaque ? `
+  <figure class="dm-plaque dm-wrap"><div class="dm-plaque-in"><img${plaque.cadrage ? ` class="dm-pos-${esc(plaque.cadrage)}"` : ''} src="${esc(plaque.src)}"${srcset(plaque.src, plaque.width).replace('(max-width: 860px) 100vw, 33vw', '(max-width: 1260px) 100vw, 1160px')} width="${plaque.width}" height="${plaque.height}" alt="${esc(plaque.alt)}" fetchpriority="high"></div></figure>
+` : ''}${enSelection ? '' : `
   <section class="dm-cave dm-wrap" aria-labelledby="dm-cave-t">
     <h2 id="dm-cave-t" class="dm-h2">${titreCave}</h2>
     ${vins.length ? `<ul class="dm-shelf">
@@ -457,10 +463,9 @@ ${NAV}
       ${aVenir.map((c) => `<li><span class="dm-avenir-nom">${esc(c.nom)} <span>${esc(c.millesime)}</span></span><span class="dm-avenir-cep">${fine(c.cepages)}</span><span class="dm-avenir-prix">${fine(prixTexte(c.prix))}</span></li>`).join('\n      ')}
     </ul>
     <p class="dm-note">Arrivée en France prévue en janvier 2027. Pour être prévenu de l'ouverture des commandes, <a href="/newsletter">inscrivez-vous à la newsletter</a>.</p>` : ''}
-    ${!vins.length && !aVenir.length && d.selection ? `<p class="dm-sel">Nous choisissons en ce moment les cuvées que nous importerons en France. Pour être prévenu de leur arrivée, <a href="/newsletter">inscrivez-vous à la newsletter</a>.</p>` : ''}
     <p class="dm-all"><a href="/vins-argentins">Toutes nos cuvées ${fleche}</a></p>
   </section>
-
+`}
   <section class="dm-recit" aria-label="Le domaine ${esc(d.nom)}">
     <div class="dm-recit-g dm-wrap">
       <div class="dm-texte art-body">
@@ -477,7 +482,12 @@ ${NAV}
       </aside>
     </div>
   </section>
-${photos.length ? `
+${enSelection ? `
+  <section class="dm-cave dm-cave--sel dm-wrap" aria-labelledby="dm-cave-t">
+    <h2 id="dm-cave-t" class="dm-h2">Les vins <em>à venir</em></h2>
+    <p class="dm-sel">Nous choisissons en ce moment les cuvées que nous importerons en France. Pour être prévenu de leur arrivée, <a href="/newsletter">inscrivez-vous à la newsletter</a>.</p>
+  </section>
+` : ''}${photos.length ? `
   <section class="dm-photos dm-wrap dm-photos--${Math.min(photos.length, 3)}" aria-label="Le domaine en images">
     ${photos.slice(0, 3).map((g, i) => `<figure><img${g.cadrage ? ` class="dm-pos-${esc(g.cadrage)}"` : ''} src="${esc(g.src)}"${srcset(g.src, g.width)} width="${g.width}" height="${g.height}" alt="${esc(g.alt)}" loading="lazy"></figure>`).join('\n    ')}
   </section>
