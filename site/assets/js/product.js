@@ -57,7 +57,7 @@
     clientX = r.left + x;
     clientY = r.top + y;
     var d = lens.offsetWidth;
-    var z = touche ? 2.8 : 2.5;
+    var z = touche ? 2 : 1.7;
     lens.style.backgroundSize = (r.width * z) + 'px ' + (r.height * z) + 'px';
     lens.style.backgroundPosition = (d / 2 - x * z) + 'px ' + (d / 2 - y * z) + 'px';
     // Au doigt, la lentille monte au-dessus du doigt pour rester visible.
