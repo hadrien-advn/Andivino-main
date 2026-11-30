@@ -205,3 +205,8 @@
 /* L'accroche passe de une à deux lignes quand Cormorant italique arrive : on réserve les deux lignes
    sur téléphone pour que le texte dessous ne saute pas (CLS). */
 @media(max-width:600px){.dm-accroche{min-height:2.6em}}
+
+/* Le trait d'or avant le lieu se trace à l'ouverture de la page (même geste que sur l'accueil). */
+@keyframes trait{from{transform:scaleX(0)}to{transform:none}}
+.dm-lieu::before{transform-origin:left;animation:trait 1.2s cubic-bezier(.16,1,.3,1) .35s both}
+@media(prefers-reduced-motion:reduce){.dm-lieu::before{animation:none}}
