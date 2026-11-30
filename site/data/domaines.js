@@ -222,7 +222,13 @@ const DOMAINES = {
       {
         titre: 'La première bodega de Patagonie',
         html: [
-          "Au début du XX<sup>e</sup>&nbsp;siècle, l'ingénieur Humberto Canale, arrivé de Gênes, prend part au grand chantier d'irrigation du Haut-Valle du Río Negro mené par l'ingénieur Luis A. Huergo. En 1909, il s'installe sur ces terres nouvellement irriguées, à quelques kilomètres de General Roca, et y plante vignes et arbres fruitiers&nbsp;: c'est la première bodega de Patagonie, et aujourd'hui la plus ancienne.",
+          "Au début du XX<sup>e</sup>&nbsp;siècle, l'ingénieur Humberto Canale, arrivé de Gênes, prend part au grand chantier d'irrigation du Haut-Valle du Río Negro mené par l'ingénieur Luis A. Huergo. En 1909, il s'installe sur ces terres nouvellement irriguées, à quelques kilomètres de General Roca, et y plante vignes et arbres fruitiers&nbsp;: c'est la première bodega de Patagonie, et aujourd'hui la plus ancienne."
+        ],
+        portrait: { src: '/assets/images/banque/humberto-canale-archives-fondation.webp', width: 666, height: 444, alt: "Photographie d'archive sépia de trois hommes en costume et moustache, au temps de la fondation de la bodega Humberto Canale", legende: "Photographie d'archive de la bodega, au temps de sa fondation" }
+      },
+      {
+        titre: 'Une maison familiale',
+        html: [
           "Plus d'un siècle plus tard, Humberto Canale reste la maison la plus historique et la plus prestigieuse de Patagonie, et toujours familiale&nbsp;: elle est dirigée par Guillermo Barzi, propriétaire du domaine et petit-neveu du fondateur, avec Horacio Bibiloni comme œnologue. Le Sémillon, le Pinot Noir et le Merlot sont ses cépages emblématiques."
         ],
         portrait: { src: '/assets/images/banque/guillermo-barzi-humberto-canale-cave.webp', width: 1600, height: 1169, alt: 'Guillermo Barzi, propriétaire et directeur de Humberto Canale, hume un verre de vin rouge dans la cave à barriques du domaine', legende: 'Guillermo Barzi, propriétaire et directeur du domaine, petit-neveu de Humberto Canale' }
