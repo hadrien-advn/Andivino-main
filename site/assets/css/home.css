@@ -240,26 +240,28 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
 .s-deg{padding:7.5rem 0;background:var(--cream-l)}
 .deg-in{padding:0 var(--gut)}
 /* Carte de soirée : la photo verticale reste entière, la colonne se lit comme un menu. */
-.deg-menu{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:5.5rem;align-items:start}
-.deg-fig{margin:0;position:sticky;top:6.5rem;padding:12px;border:1px solid rgba(196,164,74,.55)}
+/* Dégustations : le texte à gauche, la photo de la table à droite (en alternance avec la section précédente),
+   sans cadre. Titre, une phrase, trois lignes de programme, puis les soirées avec un filtre en simples mots. */
+.deg-menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(3rem,7vw,8rem);align-items:start;max-width:1200px;margin:0 auto}
+.deg-fig{margin:0;position:sticky;top:6.5rem;order:2}
 .deg-fig img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
-.deg-hd h2{font-family:var(--fd);font-size:clamp(2.4rem,4.4vw,3.8rem);font-weight:300;font-style:italic;line-height:1.05;color:var(--charbon);margin-bottom:1.4rem}
-.deg-quote{font-family:var(--fd);font-style:italic;font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.5;color:var(--gris);max-width:34rem;text-wrap:pretty}
+.deg-hd h2{font-family:var(--fd);font-size:clamp(2.4rem,4.4vw,3.8rem);font-weight:300;font-style:italic;line-height:1.05;color:var(--charbon);margin-bottom:1.2rem}
+.deg-quote{font-size:.98rem;line-height:1.85;color:var(--gris);max-width:40ch;text-wrap:pretty}
 /* Titre de rubrique encadré de filets d'or, comme sur une carte. */
-.deg-rule{display:flex;align-items:center;gap:1.1rem;font-family:var(--fb);font-size:.7rem;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--charbon);white-space:nowrap}
-.deg-rule::before,.deg-rule::after{content:'';flex:1;height:1px;background:rgba(196,164,74,.6)}
-.deg-prog{margin-top:3.5rem}
-.deg-courses{margin-top:1.6rem}
-.deg-courses>div{padding:1.3rem 0;text-align:center}
-.deg-courses>div+div{border-top:1px solid var(--cream-d)}
-.deg-courses dt{font-family:var(--fd);font-style:italic;font-size:clamp(1.3rem,1.9vw,1.6rem);line-height:1.25;color:var(--charbon);margin-bottom:.45rem}
-.deg-courses dd{font-size:.86rem;line-height:1.75;color:var(--gris);max-width:40ch;margin:0 auto}
-.deg-dates{margin-top:3.5rem}
-.deg-dates-hd{display:flex;flex-direction:column;gap:1.4rem;align-items:center;margin-bottom:1.4rem}
-.deg-dates-hd .deg-rule{width:100%}
-.deg-tabs{display:inline-flex;border:1px solid var(--gris-l)}
-.dtab{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;padding:.65rem 1.4rem;min-height:44px;cursor:pointer;background:none;border:none;color:var(--gris);transition:all var(--e)}
-.dtab.active{background:var(--bdx);color:var(--cream-l)}
+.deg-courses{margin-top:2.6rem;display:flex;flex-direction:column;gap:1.25rem}
+.deg-courses dt{font-family:var(--fd);font-style:italic;font-size:clamp(1.3rem,1.8vw,1.55rem);line-height:1.25;color:var(--charbon)}
+.deg-courses dd{margin-top:.2rem;font-size:.9rem;line-height:1.7;color:var(--gris)}
+.deg-dates{margin-top:3.6rem;padding-top:2.6rem;position:relative}
+.deg-dates::before{content:'';position:absolute;top:0;left:0;width:28px;height:1px;background:var(--or)}
+.deg-dates-hd{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.1rem}
+.deg-dates-t{font-family:var(--fd);font-size:clamp(1.6rem,2.2vw,2rem);font-weight:300;line-height:1.1;color:var(--charbon)}
+.deg-tabs{display:inline-flex;gap:1.4rem}
+.dtab{position:relative;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;padding:.4rem 0;min-height:44px;cursor:pointer;background:none;border:none;color:var(--gris);transition:color var(--e)}
+.dtab::after{content:'';position:absolute;left:0;right:0;bottom:.55rem;height:1px;background:var(--bdx);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.dtab:hover{color:var(--charbon)}
+.dtab.active{color:var(--bdx)}
+.dtab.active::after{transform:none}
+.dtab:focus-visible{outline:2px solid var(--bdx);outline-offset:2px}
 .deg-list{display:flex;flex-direction:column}
 .ditem{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:1.4rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--cream-d)}
 .ditem:first-child{border-top:1px solid var(--cream-d)}
@@ -363,7 +365,7 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
   .chron-g{grid-template-columns:1fr}
   .chron-hd{flex-direction:column;align-items:flex-start;gap:1rem}
   .deg-menu{grid-template-columns:1fr;gap:3rem}
-  .deg-fig{position:static;max-width:520px;width:100%;margin:0 auto}
+  .deg-fig{position:static;max-width:520px;width:100%;margin:0 auto;order:0}
   .deg-fig img{aspect-ratio:4/3}
   .ditem > .btn-or{grid-column:2;justify-self:start}
   .join-g{grid-template-columns:1fr}
@@ -410,12 +412,11 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
   /* VINS */
 
   /* DÉGUSTATIONS */
-  .deg-fig{padding:8px}
-  .deg-prog,.deg-dates{margin-top:2.6rem}
+  .deg-courses{margin-top:2rem}
+  .deg-dates{margin-top:2.6rem;padding-top:2rem}
   .ditem{grid-template-columns:64px minmax(0,1fr);gap:1rem}
   .dday{font-size:1.8rem}
-  .deg-tabs{width:100%}
-  .dtab{flex:1;text-align:center;padding:.7rem .5rem;font-size:.7rem}
+  .deg-tabs{gap:1.1rem}
 
   /* CHRONIQUES */
   .chron-hd{margin-bottom:2rem}
