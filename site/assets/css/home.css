@@ -101,16 +101,19 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
 /* ── PHILOSOPHIE ── */
 /* Écran partagé : le texte à gauche, la photo occupe toute la moitié droite jusqu'au bord. */
 .s-philo{background:var(--cream-l)}
-.s-philo .si{padding:0}
-.philo-g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch;min-height:min(76vh,780px)}
-.philo-t{align-self:center;padding:6rem clamp(2.5rem,4.5vw,5.5rem) 6rem var(--gut);max-width:42rem}
-.philo-t h2{font-family:var(--fd);font-size:clamp(2rem,3.2vw,3.3rem);font-weight:300;line-height:1.12;margin-bottom:1.8rem;color:var(--charbon)}
-.philo-t h2 em{font-style:italic;color:var(--bdx)}
-.philo-t p{font-size:.9rem;max-width:58ch;line-height:1.9;color:var(--gris);margin-bottom:1.1rem}
-.philo-t p strong{color:var(--charbon);font-weight:500}
-.philo-img{position:relative;overflow:hidden;min-height:520px}
-.philo-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.philo-img:hover img{transform:scale(1.03)}
+/* Notre histoire : une lettre centrée (titre, quelques lignes, signature), puis la photo des fondateurs en grand.
+   La photo se pose en se reculant (1,07 → 1) quand elle entre à l'écran, comme le hero. */
+.s-philo .si{padding:clamp(5.5rem,11vh,8.5rem) var(--gut) clamp(5rem,10vh,8rem);display:flex;flex-direction:column;align-items:center}
+.philo-t{max-width:40rem;text-align:center}
+.philo-t h2{font-family:var(--fd);font-size:clamp(2.2rem,3.8vw,3.6rem);font-weight:300;line-height:1.08;letter-spacing:-.01em;color:var(--charbon);margin-bottom:1.6rem}
+.philo-t h2 em{display:block;font-style:italic;color:var(--bdx)}
+.philo-t p{max-width:46ch;margin:0 auto;font-size:.98rem;line-height:1.85;color:var(--gris)}
+.philo-t .philo-sign{display:flex;align-items:center;justify-content:center;gap:.9rem;margin-top:1.7rem;font-family:var(--fd);font-style:italic;font-size:1.35rem;line-height:1.3;color:var(--charbon)}
+.philo-sign::before,.philo-sign::after{content:'';width:28px;height:1px;background:var(--or);flex:none}
+.philo-img{position:relative;width:100%;max-width:1200px;margin:clamp(3rem,7vh,4.5rem) 0 0;aspect-ratio:16/9;overflow:hidden;background:var(--cream-d)}
+.philo-img img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform:scale(1.07);transition:transform 2.4s cubic-bezier(.16,1,.3,1)}
+.philo-img.show img{transform:none}
+@media(prefers-reduced-motion:reduce){.philo-img img{transform:none;transition:none}}
 /* ── NOTRE DÉMARCHE (sélection) ── */
 /* Même fond crème que le reste de la page ; la photo reste dans les marges pour ne pas couper la section en deux. */
 .s-sel{padding:0 0 7.5rem;background:var(--cream-l)}
@@ -351,10 +354,7 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
   .nlinks{display:none}
   .hero{padding-left:1.5rem;padding-right:1.5rem}
   .si,.deg-in,.chron-in,.join-in{padding:0 1.5rem}
-  .philo-g{grid-template-columns:1fr}
-  .philo-g{min-height:0}
-  .philo-t{padding:4.5rem 1.5rem 3rem;max-width:none}
-  .philo-img{min-height:0;aspect-ratio:3/2}
+  .philo-img{aspect-ratio:3/2}
   .sel-g{grid-template-columns:1fr;gap:3rem}
   .sel-img{max-width:none;order:0}
   .sel-img img{aspect-ratio:4/3;object-position:50% 32%}
@@ -395,7 +395,11 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
   .s-vins,.s-deg,.s-chron{padding:4.5rem 0}
 
   /* PHILOSOPHIE */
-  .philo-t{padding:4rem 1.2rem 2.5rem}
+  .s-philo .si{padding:4.2rem 1.2rem 0}
+  .philo-t h2{font-size:clamp(2rem,8.6vw,2.5rem);margin-bottom:1.2rem}
+  .philo-sign{font-size:1.2rem}
+  /* Téléphone : la photo prend toute la largeur, au format 4/3 pour garder les trois visages. */
+  .philo-img{width:calc(100% + 2.4rem);margin:2.6rem -1.2rem 0;aspect-ratio:4/3}
   .s-sel{padding-bottom:4.5rem}
   .sel-g{padding-top:3.5rem}
   .sel-pillars{gap:2.2rem}
