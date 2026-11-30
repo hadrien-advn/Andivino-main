@@ -153,7 +153,7 @@ Une palette de cave : papiers crème chauds, encre bordeaux, filet d'or. Aucun f
 **Character:** Un Garamond de caractère, fin et souvent italique, pour la voix du vin et du récit ; un sans géométrique et calme pour l'information. Le contraste entre les deux est la signature, comme le nom calligraphié et les mentions légales d'une étiquette.
 
 ### Hierarchy
-- **Display** (300, clamp(3rem, 6vw, 5.5rem), 1.04) : le titre du hero uniquement, sur photographie. Une ligne en italique, une ligne en graisse 500.
+- **Display** (300, clamp(3.2rem, 7.4vw, 6rem), 0.98) : le titre du hero uniquement, centré dans le ciel de la photo, au-dessus de la cordillère (« Au pied *des Andes* », fin en italique). Dessous, une ligne en capitales espacées entre deux traits d'or ; en bas, un seul lien souligné d'or. À l'arrivée, la photo se recule (1,12 → 1, 3,6 s, ralentissement exponentiel) puis le texte se pose ; rien de tout cela avec « réduire les animations ».
 - **Headline** (300, clamp(2rem, 3.8vw, 3.2rem), 1.12) : titres de section. Un fragment en italique bordeaux (« un terroir *à transmettre* »).
 - **Title** (300 italique, 1.5rem, 1.1) : noms de cuvée, noms des fondateurs, titres de chroniques (1.1–1.35rem, romain).
 - **Price** (Cormorant 400, 1.5rem, 1) : prix ; 2.2rem sur la fiche produit, 1.8rem pour le total du panier, chiffres tabulaires.
