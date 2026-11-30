@@ -82,13 +82,11 @@ function renderProducts(){
   list.innerHTML=ordered.map(w=>{
     const p=calcPrix(w);const hr=w.reduction>0;const qty=QTY[w.id]||0;
     return `<div class="prod-item${qty>0?' is-chosen':''}" id="pi-${w.id}">
-      <div class="prod-bottle">${bottleSVG(w.id,100)}</div>
+      <div class="prod-bottle">${bottleSVG(w.id,76)}</div>
       <div class="prod-info">
         <div class="pv">${w.millesime}${hr?`<span class="badge-promo">-${w.reduction}%</span>`:''}${w.statut==='precommande'&&w.arrivee?`<span class="badge-pre">Précommande · arrivée ${moisArrivee(w.arrivee)}</span>`:''}</div>
-        <div class="pn">${w.nom}</div>
+        <a class="pn" href="${WINE_PAGES[w.id]}">${w.nom}</a>
         <div class="pb">${w.bodega}</div>
-        <div class="pd">${w.description}</div>
-        <a class="pf-link" href="${WINE_PAGES[w.id]}" target="_blank" rel="noopener">Fiche du vin<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
       </div>
       <div class="prod-right">
         <div class="prod-px">

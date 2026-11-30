@@ -203,3 +203,45 @@ a.back-link:hover{color:var(--charbon)}
 }
 .badge-pre{border:1px solid var(--bdx);color:var(--bdx);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;padding:.18rem .55rem;display:inline-block;margin-left:.5rem;vertical-align:middle}
 .cart-preorder{margin:.9rem 0 0;padding:.8rem .9rem;border-left:2px solid var(--bdx);background:rgba(110,24,40,.05);font-size:.8rem;line-height:1.55;color:var(--charbon)}
+
+/* ── Commande épurée (décembre 2026) ──
+   Même direction que le reste du site : pas de cadres, des filets fins, une seule action. Le titre seul en tête ;
+   une ligne par cuvée ; les modes de livraison en lignes, le détail du mode choisi seulement ; un seul bouton
+   (« Préparer le paiement » en bas), le récapitulatif ne fait que résumer. */
+.page-header{background:transparent;border-bottom:0;padding-bottom:1rem}
+.page-header h1{margin-bottom:0}
+.page-body{padding-top:2rem}
+.prod-list{gap:0;border-top:1px solid var(--cream-d)}
+.prod-item,.prod-item:hover,.prod-item.is-chosen{background:transparent;border:0;border-bottom:1px solid var(--cream-d);box-shadow:none;padding:1.2rem 0;grid-template-columns:2.6rem minmax(0,1fr) auto}
+.prod-bottle img{height:76px}
+.prod-info .pn{display:block;text-decoration:none;transition:color var(--e)}
+.prod-info a.pn:hover{color:var(--bdx)}
+.prod-right{flex-direction:row;align-items:center;gap:1.6rem}
+.prod-more{margin-top:1.2rem}
+.qty-ctrl,.is-chosen .qty-ctrl{border-color:var(--cream-d)}
+.liv-options{gap:0;border-top:1px solid var(--cream-d)}
+.liv-opt,.liv-opt:hover,.liv-opt.selected{border:0;border-bottom:1px solid var(--cream-d);background:transparent;padding:1.1rem 5.5rem 1.1rem .2rem}
+.liv-opt:hover .liv-title{color:var(--bdx)}
+.liv-badge{top:1.05rem;right:.2rem}
+.liv-title{margin-bottom:0;transition:color var(--e)}
+/* Le détail n'apparaît que pour le mode choisi. */
+.liv-desc{display:none;margin-top:.3rem}
+.liv-opt.selected .liv-desc{display:block}
+.liv-note{background:transparent;padding:.9rem 0 0;margin-top:0}
+.stripe-block{background:transparent;border:0;border-top:1px solid var(--cream-d);padding:1.2rem 0 0;margin-bottom:1.4rem}
+.cart-box{background:var(--cream);border:0}
+.cart-box::before{display:none}
+.cart-box h2{font-family:var(--fd);font-size:1.6rem;font-weight:400;letter-spacing:0;text-transform:none;text-align:left;padding-bottom:.8rem}
+/* Une seule action : le récapitulatif ne porte plus de bouton. */
+.btn-next{display:none}
+@media(max-width:960px){
+  .prod-item,.prod-item:hover,.prod-item.is-chosen{grid-template-columns:2.6rem minmax(0,1fr);row-gap:.9rem}
+  .prod-right{grid-column:2;justify-content:space-between;padding-top:0;border-top:0}
+}
+@media(max-width:600px){
+  .page-header{padding-bottom:.4rem}
+  .page-body{padding-top:1.2rem}
+  .prod-item,.prod-item:hover,.prod-item.is-chosen{padding:1rem 0}
+  .liv-opt,.liv-opt:hover,.liv-opt.selected{padding:1rem 4.6rem 1rem 0}
+  .liv-badge{right:0}
+}
