@@ -28,7 +28,7 @@ const papier = (w) => `--papier:url('/assets/images/papier/${PAPIERS[Math.max(0,
 function statutDe(w) {
   const s = STATUTS[w.statut];
   const label = w.statut === 'precommande' ? `Précommande · arrivée prévue en ${moisArrivee(w.arrivee)}`
-    : w.statut === 'a-venir' ? `Arrivée prévue en ${moisArrivee(w.arrivee)}` : s.label;
+    : w.statut === 'a-venir' ? (w.arrivee ? `Arrivée prévue en ${moisArrivee(w.arrivee)}` : s.label) : s.label;
   return { ...s, label };
 }
 
@@ -88,7 +88,8 @@ function jsonLd(w, d) {
     countryOfOrigin: { '@type': 'Country', name: 'Argentine' },
     category: `Vin ${w.couleur.toLowerCase()} argentin`,
     additionalProperty: (w.proprietes || []).map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
-    offers: offer
+    // Sans prix (cuvée annoncée), pas d'offre : Google exige un prix dans une Offer.
+    ...(w.prix != null ? { offers: offer } : {})
   };
   if (w.scores && w.scores.length) product.award = w.scores.map((x) => `${x.source} ${x.note}/100`);
   const crumbs = [
@@ -121,7 +122,7 @@ function jsonLd(w, d) {
 
 function buyBlock(w, s) {
   if (w.statut === 'a-venir') {
-    return `<p class="pdp-out">Cette cuvée arrive en France en ${moisArrivee(w.arrivee)}. Elle n'est pas encore en vente&nbsp;: elle le sera à son arrivée.</p>
+    return `<p class="pdp-out">${w.arrivee ? `Cette cuvée arrive en France en ${moisArrivee(w.arrivee)}.` : 'Cette cuvée arrive bientôt en France.'} Elle n'est pas encore en vente&nbsp;: elle le sera à son arrivée.</p>
       <a href="/newsletter" class="pdp-cta pdp-cta--alt">Être prévenu de sa mise en vente</a>`;
   }
   if (!s.achetable) {
@@ -251,7 +252,7 @@ ${NAV}
       <h1 class="pdp-title" id="pdp-titre">${esc(w.nomComplet)}</h1>
       <p class="pdp-sub">${fine(sub)}</p>
       <div class="pdp-price-row">
-        <p class="pdp-price">${fine(prixTexte(w.prix))} <span>TTC · ${esc(w.format || 'la bouteille')}</span></p>
+        ${w.prix != null ? `<p class="pdp-price">${fine(prixTexte(w.prix))} <span>TTC · ${esc(w.format || 'la bouteille')}</span></p>` : `<p class="pdp-price pdp-price--avenir">${esc(w.format || '75 cl')}</p>`}
         <p class="pdp-status pdp-status--${statusClass}">${esc(s.label)}</p>
       </div>
       ${buyBlock(w, s)}
@@ -314,7 +315,7 @@ function winesDataJs() {
     id: w.id,
     nom: w.nom,
     millesime: w.millesime,
-    prix: w.prix / 100,
+    prix: w.prix == null ? null : w.prix / 100,
     reduction: 0,
     bodega: DOMAINES[w.domaine].nom,
     appellation: `${DOMAINES[w.domaine].appellation}, ${DOMAINES[w.domaine].region}`,

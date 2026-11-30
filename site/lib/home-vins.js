@@ -16,7 +16,7 @@ function item(w, i) {
   // Le domaine est écrit au-dessus : « Carmelo Patti Malbec » devient « Malbec ».
   const nom = w.nom.startsWith(d.nom + ' ') ? w.nom.slice(d.nom.length + 1) : w.nom;
   const flag = w.statut === 'precommande' ? `Précommande · ${moisArrivee(w.arrivee)}`
-    : w.statut === 'a-venir' ? `Arrivée prévue · ${moisArrivee(w.arrivee)}`
+    : w.statut === 'a-venir' ? (w.arrivee ? `Arrivée prévue · ${moisArrivee(w.arrivee)}` : s.label)
     : (w.statut === 'bientot-epuise' || w.statut === 'epuise') ? s.label : '';
   const img = w.image
     ? `<img src="${esc(w.image.src)}" width="${w.image.width}" height="${w.image.height}" alt="${esc(w.image.alt)}" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async">`
@@ -68,7 +68,13 @@ function renderHomeVins(html) {
       ${domaines()}
     </ul>
   </div>`;
-  return html.replace('<!--vins:carrousel-->', bloc);
+  // Les nombres du titre et du lien suivent les données : « Quatre domaines, onze cuvées ».
+  const MOTS = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze'];
+  const mot = (n) => MOTS[n] || String(n);
+  const nbDomaines = new Set(WINES.map((w) => w.domaine)).size;
+  return html.replace('<!--vins:carrousel-->', bloc)
+    .replace(/<!--vins:domaines-Mot-->/g, mot(nbDomaines).replace(/^./, (c) => c.toUpperCase()))
+    .replace(/<!--vins:cuvees-mot-->/g, mot(WINES.length));
 }
 
 module.exports = { renderHomeVins };

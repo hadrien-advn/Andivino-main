@@ -537,6 +537,105 @@ const WINES = [
     ],
     liens: [{ href: '/vins/gualtallary-wines', texte: "Gualtallary Wines, vins d'altitude de la Valle de Uco" }, { href: '/chroniques/torrontes-vin-blanc-argentin', texte: "Le Torrontés, le vin blanc de l'Argentine : goût, terroirs, accords" }]
   }
+,
+
+  // Humberto Canale (Patagonie) : les deux premières cuvées retenues. Prix, millésime et date d'arrivée à venir
+  // (prix: null, millesime: '', arrivee: null) ; faits repris de bodegahcanale.com (fiches des vins) et des étiquettes.
+  {
+    id: 'hc-old-vineyard-riesling',
+    slug: 'old-vineyard-riesling',
+    domaine: 'humberto-canale',
+    nom: 'Humberto Canale Old Vineyard Riesling',
+    millesime: '',
+    nomComplet: 'Humberto Canale Old Vineyard Riesling',
+    nomStripe: 'Humberto Canale Old Vineyard Riesling',
+    prix: null,
+    statut: 'a-venir',
+    arrivee: null,
+    couleur: 'Blanc',
+    format: '75 cl',
+    cepages: [{ nom: 'Riesling', part: 100 }],
+    garde: '4 ans',
+    scores: [],
+    image: { src: '/assets/images/bout-hc-old-vineyard-riesling.webp', width: 221, height: 753, alt: 'Bouteille de Humberto Canale Old Vineyard Riesling, vin blanc de Patagonie issu de vignes de 1937' },
+    og: '/assets/images/og/hc-old-vineyard-riesling.jpg',
+    maj: '2026-11-30',
+    seo: {
+      title: 'Old Vineyard Riesling, Humberto Canale (Patagonie) | Andivino',
+      description: "Humberto Canale Old Vineyard Riesling : 100 % Riesling de la Finca La Morita, plantée en 1937, la plus ancienne vigne de Riesling de Patagonie. Agrumes, pêche blanche, minéralité.",
+      ogTitle: 'Old Vineyard Riesling — Humberto Canale, Patagonie | Andivino',
+      ogDescription: 'Le plus vieux Riesling de Patagonie, sur des vignes de 1937 : frais, minéral, une acidité élégante.'
+    },
+    resume: "Un Riesling de vignes de 1937 : agrumes, pêche blanche et une pointe tropicale, une bouche fraîche, minérale, à l'acidité élégante.",
+    descriptionSchema: "Old Vineyard Riesling de Humberto Canale : 100 % Riesling de la Finca La Morita, plantée en 1937 à General Roca, dans le Haut-Valle du Río Negro (Patagonie, Argentine).",
+    proprietes: [
+      ['Cépages', '100 % Riesling'],
+      ['Parcelle', 'Finca La Morita, plantée en 1937'],
+      ['Garde', '4 ans']
+    ],
+    leadHtml: "<strong>Old Vineyard Riesling</strong> est un vin blanc de Humberto Canale, la plus ancienne bodega de Patagonie&nbsp;: 100&nbsp;% Riesling de la Finca La Morita, plantée en 1937 à General Roca, la plus vieille vigne de Riesling de Patagonie. Il se garde 4 ans. Bientôt disponible chez Andivino.",
+    notesHtml: "Robe jaune aux reflets verts et acier. Le nez mêle les agrumes, une touche tropicale et la pêche blanche, sur un fond minéral. La bouche, fraîche et fruitée, s'appuie sur une acidité élégante et une minéralité marquée.",
+    fiche: [
+      ['Origine', 'Humberto Canale, General Roca, Haut-Valle du Río Negro – Patagonie, Argentine', true],
+      ['Cépages', '100 % Riesling'],
+      ['Parcelle', 'Finca La Morita'],
+      ['Vignes', 'Plantées en 1937'],
+      ['Garde', '4 ans'],
+      ['Tirage', 'Bouteilles numérotées', true]
+    ],
+    terroirHtml: [
+      "Le Riesling vient de la Finca La Morita, plantée en 1937 à General Roca&nbsp;: la plus ancienne plantation de Riesling de Patagonie. Dans le Haut-Valle du Río Negro, le climat désertique, les vents frais de l'ouest et les grands écarts de température entre le jour et la nuit gardent au raisin sa fraîcheur et son acidité. Pour découvrir le domaine&nbsp;:"
+    ],
+    liens: [{ href: '/vins/humberto-canale', texte: 'Humberto Canale, la plus ancienne bodega de Patagonie' }]
+  },
+  {
+    id: 'hc-gran-reserva-pinot-noir',
+    slug: 'gran-reserva-pinot-noir',
+    domaine: 'humberto-canale',
+    nom: 'Humberto Canale Gran Reserva Pinot Noir',
+    millesime: '',
+    nomComplet: 'Humberto Canale Gran Reserva Pinot Noir',
+    nomStripe: 'Humberto Canale Gran Reserva Pinot Noir',
+    prix: null,
+    statut: 'a-venir',
+    arrivee: null,
+    couleur: 'Rouge',
+    format: '75 cl',
+    cepages: [{ nom: 'Pinot Noir', part: 100 }],
+    elevage: '12 mois en barriques neuves de chêne français et américain',
+    garde: '6 ans',
+    scores: [],
+    image: { src: '/assets/images/bout-hc-gran-reserva-pinot-noir.webp', width: 222, height: 772, alt: 'Bouteille de Humberto Canale Pinot Noir, vin rouge de Patagonie' },
+    og: '/assets/images/og/hc-gran-reserva-pinot-noir.jpg',
+    maj: '2026-11-30',
+    seo: {
+      title: 'Gran Reserva Pinot Noir, Humberto Canale (Patagonie) | Andivino',
+      description: "Humberto Canale Gran Reserva Pinot Noir : 100 % Pinot Noir de vignes de plus de 35 ans à General Roca, 12 mois en barriques neuves. Fruits, épices, vanille, tabac.",
+      ogTitle: 'Gran Reserva Pinot Noir — Humberto Canale, Patagonie | Andivino',
+      ogDescription: "Un Pinot Noir de Patagonie élevé 12 mois en barrique : velouté, épicé, une longue finale."
+    },
+    resume: "Un Pinot Noir de Patagonie élevé en barrique : robe rubis, nez fruité et épicé, bouche veloutée aux notes de vanille, de tabac et de noix.",
+    descriptionSchema: "Gran Reserva Pinot Noir de Humberto Canale : 100 % Pinot Noir de vignes de plus de 35 ans à General Roca, élevé 12 mois en barriques neuves de chêne français et américain. Haut-Valle du Río Negro, Patagonie, Argentine.",
+    proprietes: [
+      ['Cépages', '100 % Pinot Noir'],
+      ['Vignes', 'Plus de 35 ans'],
+      ['Élevage', '12 mois en barriques neuves de chêne français et américain'],
+      ['Garde', '6 ans']
+    ],
+    leadHtml: "<strong>Gran Reserva Pinot Noir</strong> est un vin rouge de Humberto Canale, la plus ancienne bodega de Patagonie&nbsp;: 100&nbsp;% Pinot Noir de vignes de plus de 35 ans à General Roca, élevé 12 mois en barriques neuves de chêne français et américain. Il se garde 6 ans. Bientôt disponible chez Andivino.",
+    notesHtml: "Robe rubis intense. Le nez est fruité et épicé. En bouche, un corps moyen et une texture veloutée, des notes de vanille, de tabac et de noix, et une longue finale.",
+    fiche: [
+      ['Origine', 'Humberto Canale, General Roca, Haut-Valle du Río Negro – Patagonie, Argentine', true],
+      ['Cépages', '100 % Pinot Noir'],
+      ['Vignes', 'Plus de 35 ans'],
+      ['Élevage', '12 mois en barriques neuves, chêne français et américain', true],
+      ['Garde', '6 ans']
+    ],
+    terroirHtml: [
+      "Le Pinot Noir est l'un des cépages emblématiques de Humberto Canale, qui fut en 1999 la première bodega de Patagonie à l'élever en barrique. Les raisins viennent des vignes du domaine à General Roca, âgées de plus de 35 ans, dans le climat sec et venteux du Haut-Valle du Río Negro. Pour découvrir le domaine&nbsp;:"
+    ],
+    liens: [{ href: '/vins/humberto-canale', texte: 'Humberto Canale, la plus ancienne bodega de Patagonie' }]
+  }
 
 ];
 
@@ -553,18 +652,23 @@ const SITE = 'https://andivino.fr';
 const wineUrl = (w) => `/vins/${w.domaine}/${w.slug}`;
 const cepagesTexte = (w) => w.cepages.map((c) => (c.part === 100 ? `100 % ${c.nom}` : `${c.part} % ${c.nom}`)).join(', ');
 // Prix ronds affichés sans centimes (22 €), sinon avec (22,50 €).
-const prixTexte = (cents) => (cents % 100 === 0 ? `${cents / 100} €` : `${(cents / 100).toFixed(2).replace('.', ',')} €`);
+// Prix facultatif pour une cuvée annoncée (« a-venir ») : rien n'est affiché tant qu'il n'est pas fixé.
+const prixTexte = (cents) => (cents == null ? '' : cents % 100 === 0 ? `${cents / 100} €` : `${(cents / 100).toFixed(2).replace('.', ',')} €`);
 
 // Validation au chargement : une erreur de saisie plante le démarrage plutôt que de produire une fiche cassée.
 for (const w of WINES) {
   // image : facultative (null tant que la photo de la bouteille manque ; la fiche montre alors le domaine).
+  // Une cuvée « a-venir » peut attendre son prix, son millésime et sa date d'arrivée (prix: null, millesime: '', arrivee: null) :
+  // elle s'affiche alors « Bientôt disponible », sans prix, et reste hors des flux Google Merchant et Wine-Searcher.
+  const facultatifs = w.statut === 'a-venir' ? ['prix', 'millesime'] : [];
   for (const k of ['id', 'slug', 'domaine', 'nom', 'millesime', 'nomComplet', 'nomStripe', 'prix', 'statut', 'og', 'seo', 'leadHtml', 'notesHtml', 'fiche']) {
+    if (facultatifs.includes(k)) continue;
     if (w[k] === undefined || w[k] === null || w[k] === '') throw new Error(`data/wines.js : ${w.id || '?'} sans « ${k} »`);
   }
   if (!DOMAINES[w.domaine]) throw new Error(`data/wines.js : domaine inconnu « ${w.domaine} » pour ${w.id}`);
   if (!STATUTS[w.statut]) throw new Error(`data/wines.js : statut inconnu « ${w.statut} » pour ${w.id}`);
-  if ((w.statut === 'precommande' || w.statut === 'a-venir') && !/^\d{4}-\d{2}-\d{2}$/.test(w.arrivee || '')) throw new Error(`data/wines.js : ${w.id} (${w.statut}) sans date d'arrivée (arrivee: 'AAAA-MM-JJ')`);
-  if (!Number.isInteger(w.prix) || w.prix <= 0) throw new Error(`data/wines.js : prix invalide pour ${w.id} (en centimes)`);
+  if ((w.statut === 'precommande' || (w.statut === 'a-venir' && w.arrivee)) && !/^\d{4}-\d{2}-\d{2}$/.test(w.arrivee || '')) throw new Error(`data/wines.js : ${w.id} (${w.statut}) sans date d'arrivée (arrivee: 'AAAA-MM-JJ')`);
+  if (!(w.statut === 'a-venir' && w.prix == null) && (!Number.isInteger(w.prix) || w.prix <= 0)) throw new Error(`data/wines.js : prix invalide pour ${w.id} (en centimes)`);
 }
 if (new Set(WINES.map((w) => w.id)).size !== WINES.length) throw new Error('data/wines.js : id en double');
 

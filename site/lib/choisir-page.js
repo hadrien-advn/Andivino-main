@@ -23,13 +23,13 @@ function vin(id) {
 const moisArrivee = (w) => new Date(`${w.arrivee}T12:00:00Z`).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 function dispo(w) {
-  if (w.statut === 'a-venir' || w.statut === 'precommande') return `Arrivée en ${moisArrivee(w)}`;
+  if ((w.statut === 'a-venir' || w.statut === 'precommande') && w.arrivee) return `Arrivée en ${moisArrivee(w)}`;
   return STATUTS[w.statut].label;
 }
 
 function dispoTexte(w) {
   switch (w.statut) {
-    case 'a-venir': return `attendu en ${moisArrivee(w)}`;
+    case 'a-venir': return w.arrivee ? `attendu en ${moisArrivee(w)}` : 'bientôt disponible';
     case 'precommande': return `en précommande, arrivée prévue en ${moisArrivee(w)}`;
     case 'bientot-epuise': return 'disponible en quantité limitée';
     case 'epuise': return 'épuisé';
@@ -39,7 +39,7 @@ function dispoTexte(w) {
 
 function tableau() {
   const lignes = [...WINES]
-    .sort((a, b) => a.prix - b.prix || a.nomComplet.localeCompare(b.nomComplet, 'fr'))
+    .sort((a, b) => (a.prix ?? Infinity) - (b.prix ?? Infinity) || a.nomComplet.localeCompare(b.nomComplet, 'fr'))
     .map((w) => {
       const style = `${w.couleur}, ${cepagesTexte(w)}`;
       const notes = w.scores.length ? w.scores.map((s) => `${s.note} ${s.source}`).join(', ') : '—';
@@ -48,7 +48,7 @@ function tableau() {
         + `<td data-label="Garde">${nbsp(esc(w.garde || '—'))}</td>`
         + `<td data-label="Critique">${esc(notes)}</td>`
         + `<td data-label="Disponibilité">${esc(dispo(w))}</td>`
-        + `<td data-label="Prix">${nbsp(prixTexte(w.prix))}</td></tr>`;
+        + `<td data-label="Prix">${nbsp(prixTexte(w.prix) || '—')}</td></tr>`;
     });
   return `<div class="vins-table-wrap">
 <table class="vins-table" aria-label="Les vins argentins d'Andivino, du moins cher au plus cher">

@@ -17,7 +17,7 @@ const nomCourt = (w) => {
 
 function flag(w) {
   if (w.statut === 'precommande') return `Précommande · ${moisArrivee(w.arrivee)}`;
-  if (w.statut === 'a-venir') return `Arrivée prévue · ${moisArrivee(w.arrivee)}`;
+  if (w.statut === 'a-venir') return w.arrivee ? `Arrivée prévue · ${moisArrivee(w.arrivee)}` : STATUTS[w.statut].label;
   if (w.statut === 'bientot-epuise' || w.statut === 'epuise') return STATUTS[w.statut].label;
   return '';
 }
@@ -63,7 +63,7 @@ function chapitres() {
         <div class="ct-dom-side">
           ${d.accroche ? `<p class="ct-dom-acc">${esc(d.accroche)}</p>` : ''}
           ${selection ? `<p class="ct-dom-note">Prochain domaine&nbsp;: nous choisissons en ce moment les cuvées qui viendront en France. <a href="/newsletter">Être prévenu</a></p>` : ''}
-          ${aVenir ? `<p class="ct-dom-note">Arrivée en France en ${esc(moisArrivee(vins[0].arrivee))}, en vente à l'arrivée. <a href="/newsletter">Être prévenu</a></p>` : ''}
+          ${aVenir ? `<p class="ct-dom-note">${vins[0].arrivee ? `Arrivée en France en ${esc(moisArrivee(vins[0].arrivee))}` : 'Bientôt en France'}, en vente à l'arrivée. <a href="/newsletter">Être prévenu</a></p>` : ''}
           ${d.page ? `<a class="ct-dom-more" href="${d.page}">Le domaine ${fleche}</a>` : ''}
         </div>
       </header>
@@ -124,7 +124,7 @@ function carte() {
     const note = !vins.length
       ? 'Prochain domaine&nbsp;: sélection des cuvées en cours. Pour être parmi les premiers à les proposer, dites-le-nous.'
       : aVenir
-      ? `Arrivée en France en ${esc(moisArrivee(vins[0].arrivee))}, en exclusivité. Pour être parmi les premiers à les proposer, dites-le-nous.`
+      ? `${vins[0].arrivee ? `Arrivée en France en ${esc(moisArrivee(vins[0].arrivee))}, en exclusivité` : 'Bientôt en France'}. Pour être parmi les premiers à les proposer, dites-le-nous.`
       : (NOTES_PRO[d.slug] ? fine(NOTES_PRO[d.slug]) : '');
     const emb = d.logo ? `<img class="pc-emb" src="${esc(d.logo.src)}" width="${d.logo.width}" height="${d.logo.height}" alt="" loading="lazy" decoding="async">` : '';
     return `<section class="pc-dom" aria-labelledby="pc-${esc(d.slug)}">
