@@ -635,6 +635,52 @@ const WINES = [
       "Le Pinot Noir est l'un des cépages emblématiques de Humberto Canale, qui fut en 1999 la première bodega de Patagonie à l'élever en barrique. Les raisins viennent des vignes du domaine à General Roca, âgées de plus de 35 ans, dans le climat sec et venteux du Haut-Valle du Río Negro. Pour découvrir le domaine&nbsp;:"
     ],
     liens: [{ href: '/vins/humberto-canale', texte: 'Humberto Canale, la plus ancienne bodega de Patagonie' }]
+  },
+  {
+    id: 'hc-estate-1909-sauvignon-blanc',
+    slug: 'estate-1909-sauvignon-blanc',
+    domaine: 'humberto-canale',
+    nom: 'Humberto Canale Estate 1909 Sauvignon Blanc',
+    millesime: '',
+    nomComplet: 'Humberto Canale Estate 1909 Sauvignon Blanc',
+    nomStripe: 'Humberto Canale Estate 1909 Sauvignon Blanc',
+    prix: null,
+    statut: 'a-venir',
+    arrivee: null,
+    couleur: 'Blanc',
+    format: '75 cl',
+    cepages: [{ nom: 'Sauvignon Blanc', part: 100 }],
+    garde: '3 ans',
+    scores: [],
+    image: { src: '/assets/images/bout-hc-estate-1909-sauvignon-blanc.webp', width: 198, height: 772, alt: 'Bouteille de Humberto Canale Estate 1909 Sauvignon Blanc, vin blanc de Patagonie' },
+    og: '/assets/images/og/hc-estate-1909-sauvignon-blanc.jpg',
+    maj: '2026-11-30',
+    seo: {
+      title: 'Estate 1909 Sauvignon Blanc, Humberto Canale (Patagonie) | Andivino',
+      description: "Humberto Canale Estate 1909 Sauvignon Blanc : 100 % Sauvignon Blanc des vignes du domaine à General Roca, Haut-Valle du Río Negro. Agrumes, ananas, mangue, fruit de la passion.",
+      ogTitle: 'Estate 1909 Sauvignon Blanc — Humberto Canale, Patagonie | Andivino',
+      ogDescription: "Un Sauvignon Blanc de Patagonie, sec, rond et frais, aux notes d'agrumes et de fruits tropicaux."
+    },
+    resume: "Un Sauvignon Blanc de Patagonie : agrumes, ananas, mangue et fruit de la passion, une bouche sèche, souple et ronde.",
+    descriptionSchema: "Estate 1909 Sauvignon Blanc de Humberto Canale : 100 % Sauvignon Blanc des vignes du domaine à General Roca, dans le Haut-Valle du Río Negro (Patagonie, Argentine).",
+    proprietes: [
+      ['Cépages', '100 % Sauvignon Blanc'],
+      ['Vignes', 'Vignes du domaine, General Roca'],
+      ['Garde', '3 ans']
+    ],
+    leadHtml: "<strong>Estate 1909 Sauvignon Blanc</strong> est un vin blanc de Humberto Canale, la plus ancienne bodega de Patagonie&nbsp;: 100&nbsp;% Sauvignon Blanc des vignes du domaine à General Roca, dans la gamme Estate 1909 qui rend hommage au fondateur, pionnier de la Patagonie. Il se garde 3 ans. Bientôt disponible chez Andivino.",
+    notesHtml: "Robe jaune pâle aux reflets verts. Le nez s'ouvre sur les agrumes, puis de légères notes d'ananas, de mangue et de fruit de la passion. La bouche, sèche, souple et ronde, s'appuie sur une acidité équilibrée et une longue finale.",
+    fiche: [
+      ['Origine', 'Humberto Canale, General Roca, Haut-Valle du Río Negro – Patagonie, Argentine', true],
+      ['Cépages', '100 % Sauvignon Blanc'],
+      ['Vignes', 'Vignes du domaine'],
+      ['Gamme', 'Estate 1909'],
+      ['Garde', '3 ans']
+    ],
+    terroirHtml: [
+      "La gamme Estate 1909 rend hommage à Humberto Canale, pionnier de la Patagonie, installé dans le Haut-Valle du Río Negro depuis 1909. Ce Sauvignon Blanc vient des vignes du domaine à General Roca, où le climat désertique, les vents frais de l'ouest et les grands écarts de température entre le jour et la nuit préservent la fraîcheur du raisin. Pour découvrir le domaine&nbsp;:"
+    ],
+    liens: [{ href: '/vins/humberto-canale', texte: 'Humberto Canale, la plus ancienne bodega de Patagonie' }]
   }
 
 ];

@@ -441,7 +441,7 @@ ${ld}
 ${NAV}
 
 <main id="contenu" class="dm">
-  <header class="dm-hero dm-wrap${plaque ? ' dm-hero--plaque' : ''}">
+  <header class="dm-hero dm-wrap">
     <div class="breadcrumb dm-crumb"><a href="/">Accueil</a> / <a href="/vins-argentins">Les vins</a> / ${esc(d.nom)}</div>
     <div class="dm-hero-g">
       <div class="dm-id">
@@ -452,9 +452,7 @@ ${NAV}
       <p class="dm-lead">${d.leadHtml}</p>
     </div>
   </header>
-${plaque ? `
-  <figure class="dm-plaque dm-wrap"><div class="dm-plaque-in"><img${plaque.cadrage ? ` class="dm-pos-${esc(plaque.cadrage)}"` : ''} src="${esc(plaque.src)}"${srcset(plaque.src, plaque.width).replace('(max-width: 860px) 100vw, 33vw', '(max-width: 1260px) 100vw, 1160px')} width="${plaque.width}" height="${plaque.height}" alt="${esc(plaque.alt)}" fetchpriority="high"></div></figure>
-` : ''}${enSelection ? '' : `
+${enSelection ? '' : `
   <section class="dm-cave dm-wrap" aria-labelledby="dm-cave-t">
     <h2 id="dm-cave-t" class="dm-h2">${titreCave}</h2>
     ${vins.length ? `<ul class="dm-shelf">
@@ -467,6 +465,10 @@ ${plaque ? `
     <p class="dm-all"><a href="/vins-argentins">Toutes nos cuvées ${fleche}</a></p>
   </section>
 `}
+  <!-- Les cuvées d'abord, juste sous le titre ; la grande photo du domaine vient ensuite, avant le récit. -->
+${plaque ? `
+  <figure class="dm-plaque dm-wrap"><div class="dm-plaque-in"><img${plaque.cadrage ? ` class="dm-pos-${esc(plaque.cadrage)}"` : ''} src="${esc(plaque.src)}"${srcset(plaque.src, plaque.width).replace('(max-width: 860px) 100vw, 33vw', '(max-width: 1260px) 100vw, 1160px')} width="${plaque.width}" height="${plaque.height}" alt="${esc(plaque.alt)}" loading="lazy" decoding="async"></div></figure>
+` : ''}
   <section class="dm-recit" aria-label="Le domaine ${esc(d.nom)}">
     <div class="dm-recit-g dm-wrap">
       <div class="dm-texte art-body">
