@@ -225,8 +225,8 @@ const WINES = [
       { note: 93, source: 'Wine Advocate' },
       { note: 95, source: 'Descorchados' }
     ],
-    image: { src: '/assets/images/bout-carmelo-patti-malbec-2019-v6-900.webp', width: 227, height: 900, alt: 'Bouteille de Carmelo Patti Malbec 2019, vin argentin de Luján de Cuyo' },
-    zoom: { src: '/assets/images/bout-carmelo-patti-malbec-2019-v6.webp', width: 504, height: 2000 },
+    image: { src: '/assets/images/bout-carmelo-patti-malbec-2019-900.webp', width: 227, height: 900, alt: 'Bouteille de Carmelo Patti Malbec 2019, vin argentin de Luján de Cuyo' },
+    zoom: { src: '/assets/images/bout-carmelo-patti-malbec-2019-v5.webp', width: 504, height: 2000 },
     og: '/assets/images/og/carmelo-patti-malbec-2019.jpg',
     maj: '2026-11-23',
     seo: {
@@ -283,8 +283,8 @@ const WINES = [
       { note: 95, source: 'Wine Advocate' },
       { note: 94, source: 'Descorchados' }
     ],
-    image: { src: '/assets/images/bout-carmelo-patti-cabernet-sauvignon-2018-v6-900.webp', width: 226, height: 900, alt: 'Bouteille de Carmelo Patti Cabernet Sauvignon 2018, vin argentin de Luján de Cuyo' },
-    zoom: { src: '/assets/images/bout-carmelo-patti-cabernet-sauvignon-2018-v6.webp', width: 502, height: 2000 },
+    image: { src: '/assets/images/bout-carmelo-patti-cabernet-sauvignon-2018-900.webp', width: 226, height: 900, alt: 'Bouteille de Carmelo Patti Cabernet Sauvignon 2018, vin argentin de Luján de Cuyo' },
+    zoom: { src: '/assets/images/bout-carmelo-patti-cabernet-sauvignon-2018-v4.webp', width: 502, height: 2000 },
     og: '/assets/images/og/carmelo-patti-cabernet-sauvignon-2018.jpg',
     maj: '2026-11-23',
     seo: {
