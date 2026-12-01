@@ -300,7 +300,27 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
 .chron-hd h2{font-family:var(--fd);font-size:clamp(2rem,3.2vw,3.3rem);font-weight:300;font-style:italic;color:var(--charbon)}
 .lall{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--bdx);text-decoration:none;display:flex;align-items:center;gap:.4rem;transition:gap var(--e)}
 .lall:hover{gap:.8rem}
-.chron-g{display:grid;grid-template-columns:1.65fr 1fr;gap:clamp(2.5rem,3.5vw,4rem);max-width:1500px}
+.chron-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,6rem);align-items:start;max-width:1400px}
+/* La chronique à la une : grande photo, titre en Cormorant, résumé. */
+.ccard--une .cimg{aspect-ratio:3/2;margin-bottom:1.4rem}
+.ccard--une .ctit{font-size:clamp(1.6rem,2.3vw,2.2rem);line-height:1.15;font-weight:400;margin-bottom:.7rem}
+.ccard--une:hover .ctit{color:var(--bdx)}
+.ccard--une .cres{font-size:.95rem;max-width:52ch}
+.ccard--une .ctit{transition:color var(--e)}
+/* Les trois suivantes : une liste à filets, petite photo à gauche. */
+.chron-liste{list-style:none;margin:0;padding:0;border-top:1px solid var(--cream-d)}
+.cl{display:grid;grid-template-columns:clamp(96px,10vw,150px) minmax(0,1fr);gap:clamp(1.1rem,2vw,1.8rem);align-items:center;padding:clamp(1.2rem,2.2vw,1.8rem) 0;border-bottom:1px solid var(--cream-d);text-decoration:none;color:inherit}
+.cl-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--cream-d)}
+.cl-img-in{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.cl-img-in.focus-low{object-position:50% 68%}
+.cl-img-in.focus-top{object-position:50% 14%}
+.cl:hover .cl-img-in{transform:scale(1.05)}
+.cl-txt{display:flex;flex-direction:column;min-width:0}
+.cl .ccat{margin-bottom:.35rem}
+.cl-tit{font-family:var(--fd);font-size:clamp(1.15rem,1.4vw,1.35rem);line-height:1.25;color:var(--charbon);text-wrap:balance;transition:color var(--e)}
+.cl:hover .cl-tit{color:var(--bdx)}
+.cl .cdat{margin-top:.5rem}
+.cl:focus-visible,.ccard--une:focus-visible{outline:2px solid var(--bdx);outline-offset:4px}
 .chron-coming{padding:3rem 0;text-align:center;color:var(--gris);font-family:var(--fd);font-style:italic;font-size:1.15rem;letter-spacing:.01em;border-top:1px solid var(--cream-d)}
 .ccard{text-decoration:none;color:inherit;display:block}
 .cimg{aspect-ratio:16/9;background:var(--cream-d);overflow:hidden;margin-bottom:1.1rem;position:relative;display:flex;align-items:center;justify-content:center}
@@ -312,7 +332,6 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
 .cimg-inner.focus-low{object-position:50% 68%}
 .ccat{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bdx);margin-bottom:.4rem}
 .ctit{font-family:var(--fd);font-size:1.15rem;line-height:1.3;color:var(--charbon);margin-bottom:.4rem}
-.ccard:first-child .ctit{font-size:clamp(1.35rem,1.6vw,1.6rem)}
 .cres{font-size:.78rem;line-height:1.75;color:var(--gris)}
 .cdat{font-size:.7rem;color:var(--gris);margin-top:.8rem}
 
@@ -506,3 +525,11 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
 
 /* Téléphone : feuilles de papier en 400 px au lieu de 800 (la feuille y fait 170 à 250 px de large). */
 @media(max-width:600px){.vc-visual::after{background-image:var(--papier-s,var(--papier))}}
+
+/* Chroniques sur téléphone : la une en pleine largeur, puis la liste. */
+@media(max-width:600px){
+  .ccard--une .cimg{aspect-ratio:4/3}
+  .ccard--une .ctit{font-size:1.55rem}
+  .cl{grid-template-columns:92px minmax(0,1fr);padding:1.1rem 0}
+  .cl-tit{font-size:1.12rem}
+}

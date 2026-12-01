@@ -15,6 +15,7 @@ const { renderParis } = require('./lib/paris-page');
 const { renderChoisir } = require('./lib/choisir-page');
 const { renderChronicle } = require('./lib/chronicle-page');
 const { renderHomeVins } = require('./lib/home-vins');
+const { renderHomeChroniques } = require('./lib/home-chroniques');
 const { merchantFeedXml } = require('./lib/merchant-feed');
 const { wineSearcherTxt } = require('./lib/wine-searcher-feed');
 const { DEGUSTATIONS, upcomingDegustations, deliveryNoteHtml } = require('./assets/js/degustations.js');
@@ -262,7 +263,7 @@ async function getHtmlWithVersion(fileName) {
   if (fileName.startsWith('vin:')) html = renderProductPage(WINES.find((w) => w.id === fileName.slice(4)));
   else if (fileName.startsWith('domaine:')) html = renderDomainPage(DOMAINES[fileName.slice(8)]);
   else html = await fs.readFile(page(fileName), 'utf8');
-  if (fileName === 'home.html') html = renderHomeVins(renderHomeDegustations(html));
+  if (fileName === 'home.html') html = renderHomeChroniques(renderHomeVins(renderHomeDegustations(html)));
   if (fileName === 'vins-argentins.html') html = renderCatalogue(html);
   if (fileName === 'professionnels.html') html = renderPros(html);
   if (fileName === 'vin-argentin-paris.html') html = renderParis(html);
