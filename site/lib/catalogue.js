@@ -93,10 +93,20 @@ function jsonLd() {
   return `<script type="application/ld+json">\n${JSON.stringify(page, null, 2).replace(/<\//g, '<\\/')}\n</script>`;
 }
 
+// Repère « Nos Malbec » (ancre #malbec) : les cuvées 100 % Malbec, de la moins chère à la plus chère.
+// C'est la cible des liens « nos Malbec » des chroniques ; il suit data/wines.js.
+function malbecs() {
+  const vins = WINES.filter((w) => w.cepages.length === 1 && w.cepages[0].nom === 'Malbec').sort((a, b) => a.prix - b.prix);
+  if (!vins.length) return '';
+  const liens = vins.map((w) => `<a href="${wineUrl(w)}">${esc(w.nomComplet)}</a>&nbsp;<span>${fine(prixTexte(w.prix))}</span>`).join('<span class="ct-sep" aria-hidden="true"> · </span>');
+  return `<p class="ct-repere" id="malbec"><span class="ct-repere-t">Nos Malbec</span> ${liens}</p>`;
+}
+
 function renderCatalogue(html) {
   return html
     .replace('<!--vins:jsonld-->', jsonLd())
     .replace('<!--vins:chapitres-->', chapitres())
+    .replace('<!--vins:malbec-->', malbecs())
     .replace(/<!--vins:nombre-->/g, String(WINES.length))
     .replace(/<!--vins:nombre-mot-->/g, ['Une', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six', 'Sept', 'Huit', 'Neuf', 'Dix', 'Onze', 'Douze'][WINES.length - 1] || String(WINES.length));
 }

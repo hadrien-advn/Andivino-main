@@ -105,3 +105,10 @@
 
 /* Téléphone : feuilles de papier en 400 px au lieu de 800 (la feuille y fait 170 à 250 px de large). */
 @media(max-width:600px){.ct-visual::after{background-image:var(--papier-s,var(--papier))}}
+
+/* Repère « Nos Malbec » sous l'accroche (ancre #malbec, cible des liens des chroniques). */
+.ct-repere{max-width:34rem;margin-top:1.1rem;font-size:.86rem;line-height:1.8;color:var(--gris);scroll-margin-top:calc(var(--nav) + 1.5rem)}
+.ct-repere-t{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gris)}
+.ct-repere a{color:var(--bdx);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap}
+.ct-repere a:hover{color:var(--bdx-d)}
+.ct-repere a:focus-visible{outline:2px solid var(--bdx);outline-offset:3px}
