@@ -458,6 +458,7 @@ app.get(['/chroniques/vin-argentin-guide', '/chroniques/vin-argentin-guide/'], s
 app.get(['/chroniques/torrontes-vin-blanc-argentin', '/chroniques/torrontes-vin-blanc-argentin/'], sendPage('chronique-torrontes-vin-blanc-argentin.html'));
 app.get(['/chroniques/malbec-argentin-garde-vieillissement', '/chroniques/malbec-argentin-garde-vieillissement/'], sendPage('chronique-malbec-argentin-garde-vieillissement.html'));
 app.get(['/chroniques/vin-de-mendoza', '/chroniques/vin-de-mendoza/'], sendPage('chronique-vin-de-mendoza.html'));
+app.get(['/chroniques/vin-de-patagonie', '/chroniques/vin-de-patagonie/'], sendPage('chronique-vin-de-patagonie.html'));
 // Fiches produits : une route par cuvée de data/wines.js, même gabarit (lib/product-page.js).
 for (const w of WINES) app.get(wineUrl(w), sendPage(`vin:${w.id}`));
 // Pages domaine (data/domaines.js) ; un domaine sans page renvoie au catalogue.

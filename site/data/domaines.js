@@ -238,7 +238,7 @@ const DOMAINES = {
         html: [
           "Le Haut-Valle du Río Negro se trouve en Patagonie, à 39° de latitude sud. Le climat y est continental et désertique&nbsp;: 180 à 200&nbsp;mm de pluie par an, des vents d'ouest secs, constants et frais, et de grands écarts de température entre le jour et la nuit, surtout dans les semaines qui précèdent les vendanges.",
           "Les sols, alluviaux, se sont formés il y a environ cinq millions d'années&nbsp;: des limons mêlés d'argile et de sable, traversés de fines veines calcaires. La vigne est irriguée par gravité, par des canaux qui amènent l'eau de fonte des Andes portée par le Limay et le Neuquén, les deux rivières qui forment le Río Negro.",
-          "Pour situer la Patagonie parmi les régions viticoles d'Argentine, lisez <a href=\"/chroniques/vin-argentin-guide\">notre guide du vin argentin</a>."
+          "Pour tout savoir sur ce vignoble, lisez <a href=\"/chroniques/vin-de-patagonie\">notre chronique sur le vin de Patagonie</a>, et pour situer la Patagonie parmi les régions d'Argentine, <a href=\"/chroniques/vin-argentin-guide\">notre guide du vin argentin</a>."
         ]
       },
       {
