@@ -173,7 +173,7 @@ function footer() {
         <img src="/assets/images/logo-ecusson.webp" alt="Andivino" width="116" height="150" class="ft-logo-mark">
         <img src="/assets/images/logotype-andivino.webp" alt="" width="530" height="80" class="ft-logo-text">
       </div>
-      <p>Importateur de vins argentins de Mendoza, en exclusivité en France : Bodega Poesía, Carmelo Patti et Gualtallary Wines.</p>
+      <p>Importateur de vins argentins de Mendoza et de Patagonie, en exclusivité en France : Bodega Poesía, Carmelo Patti, Gualtallary Wines et Humberto Canale.</p>
     </div>
     <div class="ft-col"><h4>Navigation</h4><a href="/#philosophie">Notre histoire</a><a href="/vins-argentins">Les vins</a><a href="/degustation">Dégustations</a><a href="/chroniques">Chroniques</a></div>
     <div class="ft-col"><h4>Commander</h4>${vins}<a href="/vins-argentins">Particuliers (B2C)</a><a href="/vin-argentin-paris">Livraison à Paris</a><a href="/professionnels">Professionnels (B2B)</a><a href="/legal/cgv">Livraison &amp; CGV</a></div>
