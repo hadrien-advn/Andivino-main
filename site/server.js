@@ -8,6 +8,7 @@ require('dotenv').config();
 
 const { PRODUCTS, buildOrder } = require('./data/catalog');
 const { WINES, DOMAINES, SITE, wineUrl } = require('./data/wines');
+const indexnow = require('./lib/indexnow');
 const { renderProductPage, renderDomainPage, winesDataJs } = require('./lib/product-page');
 const { renderCatalogue, renderPros } = require('./lib/catalogue');
 const { renderParis } = require('./lib/paris-page');
@@ -479,15 +480,22 @@ app.get(['/legal/cgv', '/legal/cgv/'], sendPage('legal-cgv.html'));
 app.get(['/legal/mentions-legales', '/legal/mentions-legales/'], sendPage('legal-mentions-legales.html'));
 
 app.get('/robots.txt', (req, res) => res.sendFile(path.join(rootDir, 'robots.txt')));
+// Clé IndexNow (lib/indexnow.js) : les moteurs vérifient ce fichier avant d'accepter nos envois.
+app.get(`/${indexnow.INDEXNOW_KEY}.txt`, (req, res) => res.type('text/plain').send(indexnow.INDEXNOW_KEY));
 // sitemap.xml + une entrée par cuvée de data/wines.js (insérée à la place de <!-- vins -->).
+// Sitemap : pages fixes (sitemap.xml) + domaines et vins générés depuis les données. Sert aussi à IndexNow.
+async function sitemapXml() {
+  const xml = await fs.readFile(path.join(rootDir, 'sitemap.xml'), 'utf8');
+  const vins = [
+    ...Object.values(DOMAINES).filter((d) => d.page).map((d) => `  <url><loc>${SITE}${d.page}</loc><lastmod>${d.maj}</lastmod></url>`),
+    ...WINES.map((w) => `  <url><loc>${SITE}${wineUrl(w)}</loc><lastmod>${w.maj}</lastmod></url>`)
+  ].join('\n');
+  return xml.replace('  <!-- vins -->', vins);
+}
+
 app.get('/sitemap.xml', async (req, res) => {
   try {
-    const xml = await fs.readFile(path.join(rootDir, 'sitemap.xml'), 'utf8');
-    const vins = [
-      ...Object.values(DOMAINES).filter((d) => d.page).map((d) => `  <url><loc>${SITE}${d.page}</loc><lastmod>${d.maj}</lastmod></url>`),
-      ...WINES.map((w) => `  <url><loc>${SITE}${wineUrl(w)}</loc><lastmod>${w.maj}</lastmod></url>`)
-    ].join('\n');
-    res.type('application/xml').send(xml.replace('  <!-- vins -->', vins));
+    res.type('application/xml').send(await sitemapXml());
   } catch (e) {
     res.status(500).send('Erreur serveur');
   }
@@ -987,4 +995,15 @@ app.use((req, res) => {
 
 app.listen(port, () => {
   console.log(`Andivino pret sur http://localhost:${port}`);
+  // En production, à chaque déploiement : on signale à IndexNow les pages dont le lastmod date de moins de 3 jours.
+  if (process.env.RAILWAY_ENVIRONMENT) {
+    setTimeout(async () => {
+      try {
+        const res = await indexnow.soumettre(indexnow.urlsRecentes(await sitemapXml()));
+        console.log('IndexNow :', JSON.stringify(res));
+      } catch (e) {
+        console.error('IndexNow : envoi impossible', e.message);
+      }
+    }, 30000);
+  }
 });
