@@ -512,6 +512,16 @@ app.get('/api/stripe-config', (req, res) => {
   return res.json({ publishableKey: stripePublishableKey });
 });
 
+// « Commande Andivino : 1 × Clos des Andes 2017, 2 × Poesía 2014 », plus la date de remise s'il y a
+// une précommande. Les bouteilles restent aussi dans metadata.cart (lu par le webhook pour le CRM).
+function paymentIntentDescription(order) {
+  const wines = order.lineItems.map((item) => `${item.qty} × ${PRODUCTS[item.id].label}`).join(', ');
+  const preorder = order.preorder
+    ? ` (précommande : remise à l'arrivée des bouteilles en France, prévue le ${order.preorder.arrivee.split('-').reverse().join('/')})`
+    : '';
+  return `Commande Andivino : ${wines}${preorder}`.slice(0, 1000);
+}
+
 // Coordonnees portees par le PaymentIntent : a la creation, puis si le client corrige un champ apres
 // avoir saisi sa carte (sans remonter le formulaire Stripe).
 function paymentIntentCustomerFields(order, customer) {
@@ -548,10 +558,8 @@ function paymentIntentCustomerFields(order, customer) {
       preorder: order.preorder ? 'oui' : '',
       preorder_arrival: order.preorder ? order.preorder.arrivee : ''
     },
-    // Reprise sur le reçu Stripe envoyé au client.
-    description: order.preorder
-      ? `Commande Andivino avec précommande : remise à l'arrivée des bouteilles en France, prévue le ${order.preorder.arrivee.split('-').reverse().join('/')}`
-      : 'Commande Andivino'
+    // Reprise dans la liste des paiements du Dashboard et sur le reçu Stripe envoyé au client.
+    description: paymentIntentDescription(order)
   };
 }
 

@@ -5,6 +5,8 @@ const PRODUCTS = Object.freeze(Object.fromEntries(WINES
   .map((w) => [w.id, Object.freeze({
     id: w.id,
     name: w.nomStripe,
+    // Nom lisible (accents compris) repris dans la description du paiement Stripe et sur le reçu.
+    label: w.nomComplet,
     unitAmount: w.prix,
     // Précommande : payée à la commande, remise à l'arrivée des bouteilles (arrivee, AAAA-MM-JJ).
     preorder: w.statut === 'precommande',
