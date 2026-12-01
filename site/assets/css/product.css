@@ -155,3 +155,6 @@
 @media(hover:hover) and (pointer:fine){.pdp-zoom-hint-m{display:none}.pdp-zoom-hint-d{display:inline}}
 @media(max-width:600px){.pdp-lens{--d:150px}.pdp-zoom-hint{margin-top:.5rem;font-size:.62rem;letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){.pdp-lens{transition:opacity .12s linear;transform:none}}
+
+/* Téléphone : feuilles de papier en 400 px au lieu de 800 (la feuille y fait 170 à 250 px de large). */
+@media(max-width:600px){.pdp-card-visual::after{background-image:var(--papier-s,var(--papier))}}

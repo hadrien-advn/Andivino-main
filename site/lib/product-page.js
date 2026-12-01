@@ -23,7 +23,11 @@ const prixSchema = (cents) => (cents / 100).toFixed(2);
 // Feuille de papier froissé (visuels de la page dégustation) propre à chaque cuvée : la même sur la page
 // domaine et sur la fiche, et deux cuvées voisines dans data/wines.js n'ont jamais la même.
 const PAPIERS = ['feuille-1.webp', 'feuille-2.webp', 'feuille-3.webp', 'feuille-4.webp'];
-const papier = (w) => `--papier:url('/assets/images/papier/${PAPIERS[Math.max(0, WINES.indexOf(w)) % PAPIERS.length]}')`;
+// --papier-s : la même feuille en 400 px, pour les étagères sur téléphone (feuille de 170 à 250 px).
+const papier = (w) => {
+  const f = PAPIERS[Math.max(0, WINES.indexOf(w)) % PAPIERS.length];
+  return `--papier:url('/assets/images/papier/${f}');--papier-s:url('/assets/images/papier/${f.replace('.webp', '-400.webp')}')`;
+};
 
 function statutDe(w) {
   const s = STATUTS[w.statut];

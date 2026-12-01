@@ -503,3 +503,6 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
   .s-chron{padding-top:2.5rem}
   .vins-hd{margin-bottom:2.6rem}
 }
+
+/* Téléphone : feuilles de papier en 400 px au lieu de 800 (la feuille y fait 170 à 250 px de large). */
+@media(max-width:600px){.vc-visual::after{background-image:var(--papier-s,var(--papier))}}

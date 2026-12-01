@@ -102,3 +102,6 @@
 @keyframes trait{from{transform:scaleX(0)}to{transform:none}}
 .ct-lieu::before{transform-origin:left;animation:trait 1.2s cubic-bezier(.16,1,.3,1) .35s both}
 @media(prefers-reduced-motion:reduce){.ct-lieu::before{animation:none}}
+
+/* Téléphone : feuilles de papier en 400 px au lieu de 800 (la feuille y fait 170 à 250 px de large). */
+@media(max-width:600px){.ct-visual::after{background-image:var(--papier-s,var(--papier))}}
