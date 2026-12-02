@@ -1,0 +1,83 @@
+/* /vin-de-noel : le coffret de Noël 2026 (data/coffret.js) et une page « vin de Noël » pour la recherche.
+   Charge après chronicles.css (jetons, nav, pied, .art-body). Même monde que les pages domaine : crème, Cormorant,
+   un seul accent bordeaux pour l'action. Quand l'offre est close (classe noel-clos sur <html>, coffret.js), les
+   boutons disparaissent et un mot renvoie vers les bouteilles à l'unité. */
+.nlp{--gut:4rem;--nav:74px}
+.nlp ::selection{background:rgba(110,24,40,.16);color:var(--charbon)}
+.nlp a:focus-visible{outline:2px solid var(--bdx);outline-offset:3px}
+.nl-wrap{max-width:calc(1160px + 2 * var(--gut));margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
+.nl-h2{font-family:var(--fd);font-weight:300;font-size:clamp(2rem,3.4vw,2.9rem);line-height:1.1;color:var(--charbon);text-wrap:balance}
+.nl-h2 em,.nl-titre em{font-style:italic;color:var(--bdx)}
+.noel-clos .noel-promo{display:none}
+.nl-fin{display:none}
+.noel-clos .nl-fin{display:block}
+
+/* ── Le coffret ── */
+.nl-hero{padding-top:calc(var(--nav) + 2rem);padding-bottom:clamp(4rem,9vh,6.5rem)}
+.nl-crumb{max-width:none;margin:0 0 2.2rem;padding:0}
+.nl-hero-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2.5rem,5vw,5.5rem);align-items:center}
+.nl-fig{margin:0;padding:clamp(14px,1.6vw,22px);background:var(--cream);box-shadow:inset 0 0 0 1px rgba(196,164,74,.5)}
+.nl-fig img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.nl-titre{font-family:var(--fd);font-weight:300;font-size:clamp(2.6rem,4.6vw,4.2rem);line-height:1.02;letter-spacing:-.012em;color:var(--charbon);text-wrap:balance}
+.nl-titre em{display:block}
+.nl-lead{margin-top:1.4rem;max-width:36ch;font-size:1rem;line-height:1.8;color:var(--gris);text-wrap:pretty}
+.nl-prix{display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem 1rem;margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid var(--cream-d)}
+.nl-prix strong{font-family:var(--fd);font-weight:400;font-size:2.6rem;line-height:1;color:var(--charbon);font-variant-numeric:lining-nums}
+.nl-prix span{font-size:.86rem;color:var(--gris)}
+.nl-acts{margin-top:1.6rem}
+.nl-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 2.2rem;background:var(--bdx);color:var(--cream-l);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background .3s ease}
+.nl-btn:hover{background:var(--bdx-d)}
+.nl-note{margin-top:.9rem;font-family:var(--fd);font-style:italic;font-size:1.1rem;color:var(--bdx)}
+.nl-fin{margin-top:1.6rem;font-size:.95rem;line-height:1.7;color:var(--charbon)}
+.nl-fin a{color:var(--bdx)}
+
+/* ── Les trois vins ── */
+.nl-vins{padding-bottom:clamp(5rem,10vh,7rem)}
+.nl-vins .nl-h2{text-align:center}
+.nl-trio{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2rem,5vw,5rem);margin:clamp(2.6rem,6vh,4rem) 0 0;padding:0}
+.nl-trio li{display:flex;flex-direction:column;align-items:center;text-align:center}
+.nl-btl{position:relative;display:flex;align-items:flex-end;justify-content:center;height:300px;margin-bottom:1.6rem}
+.nl-btl::after{content:'';position:absolute;left:50%;bottom:-6px;width:110px;height:14px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(40,28,18,.35),rgba(40,28,18,0));filter:blur(1.5px)}
+.nl-btl img{position:relative;z-index:1;height:100%;width:auto;filter:drop-shadow(8px 8px 10px rgba(70,52,34,.16));transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.nl-trio li:hover .nl-btl img{transform:translateY(-6px)}
+.nl-role{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gris)}
+.nl-role--offert{color:var(--bdx)}
+.nl-nom{margin-top:.45rem;font-family:var(--fd);font-weight:400;font-style:italic;font-size:1.75rem;line-height:1.1}
+.nl-nom a{color:var(--charbon);text-decoration:none;transition:color .3s ease}
+.nl-nom a:hover{color:var(--bdx)}
+.nl-nom span{font-style:normal;font-size:1.25rem;color:var(--gris)}
+.nl-det{margin-top:.5rem;max-width:30ch;font-size:.82rem;line-height:1.6;color:var(--gris)}
+.nl-acc{margin-top:.8rem;max-width:30ch;font-family:var(--fd);font-style:italic;font-size:1.12rem;line-height:1.45;color:var(--charbon);text-wrap:balance}
+
+/* ── Noël à Mendoza ── */
+.nl-recit{padding:clamp(5rem,10vh,7rem) 0;background:var(--cream)}
+.nl-recit-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2.5rem,6vw,6rem)}
+.nl-recit-g .nl-h2{margin-bottom:1.2rem}
+.nl-recit-g p{max-width:58ch}
+
+/* ── Questions ── */
+.nl-faq{padding-top:clamp(5rem,10vh,7rem);padding-bottom:clamp(5rem,10vh,7rem)}
+.nl-faq-l{margin-top:2rem;max-width:860px;border-top:1px solid var(--cream-d)}
+.nl-faq-i{border-bottom:1px solid var(--cream-d)}
+.nl-faq-i summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:56px;padding:1rem 0;cursor:pointer;list-style:none;font-family:var(--fd);font-size:1.3rem;line-height:1.3;color:var(--charbon)}
+.nl-faq-i summary::-webkit-details-marker{display:none}
+.nl-faq-i summary::after{content:'+';font-family:var(--fb);font-size:1.2rem;color:var(--bdx);transition:transform .3s ease}
+.nl-faq-i[open] summary::after{transform:rotate(45deg)}
+.nl-faq-i p{padding:0 0 1.2rem;max-width:70ch;font-size:.95rem;line-height:1.8;color:var(--gris)}
+.nl-fin-cta{margin-top:2.6rem}
+.nl-legal{margin-top:2.6rem;font-size:.78rem;color:var(--gris)}
+
+@media(max-width:960px){
+  .nlp{--gut:1.5rem}
+  .nl-hero-g,.nl-recit-g{grid-template-columns:1fr}
+  .nl-trio{grid-template-columns:1fr;gap:3rem}
+}
+@media(max-width:600px){
+  .nlp{--gut:1.2rem}
+  .nl-hero{padding-top:calc(var(--nav) + 1.2rem)}
+  .nl-fig{padding:10px}
+  .nl-titre{font-size:clamp(2.3rem,10vw,2.9rem)}
+  .nl-btn{width:100%}
+  .nl-btl{height:240px}
+  .nl-faq-i summary{font-size:1.15rem}
+}

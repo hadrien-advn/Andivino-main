@@ -535,3 +535,22 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
   .cl{grid-template-columns:92px minmax(0,1fr);padding:1.1rem 0}
   .cl-tit{font-size:1.12rem}
 }
+
+/* ── Coffret de Noël : un ruban bordeaux sous le hero, masqué quand l'offre est close ── */
+.noel-clos .noel-promo{display:none}
+.noel-band{background:var(--bdx);color:var(--cream-l)}
+.noel-band-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(1.2rem,3vw,2.6rem);max-width:1200px;margin:0 auto;padding:1.1rem var(--gut);text-decoration:none;color:inherit}
+.noel-band-img{width:76px;height:76px;object-fit:cover;box-shadow:0 0 0 1px rgba(196,164,74,.55)}
+.noel-band-txt{display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.noel-band-t{font-family:var(--fd);font-style:italic;font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.1;color:#E6CF8E}
+.noel-band-p{font-size:.86rem;line-height:1.55;color:rgba(250,246,241,.9);text-wrap:pretty}
+.noel-band-go{position:relative;white-space:nowrap;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-l);padding:.4rem 0}
+.noel-band-go::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(230,207,142,.8);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.noel-band-in:hover .noel-band-go::after{transform:scaleX(.4)}
+.noel-band-in:focus-visible{outline:2px solid #E6CF8E;outline-offset:-4px}
+@media(max-width:600px){
+  .noel-band-in{grid-template-columns:auto minmax(0,1fr);gap:.9rem 1rem;padding:1rem 1.2rem}
+  .noel-band-img{width:64px;height:64px;grid-row:span 2}
+  .noel-band-go{grid-column:2;justify-self:start;padding:.2rem 0}
+  .noel-band-p{font-size:.82rem}
+}

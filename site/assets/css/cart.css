@@ -83,3 +83,12 @@
   .cd-pied{padding:1.1rem 1.3rem calc(1rem + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){.cd-voile,.cd-panneau{transition:none}}
+
+/* ── Mot de Noël du panier (assets/js/coffret.js) : un ruban bordeaux, titre or en Cormorant italique ── */
+.noel{margin:1.3rem 0 .3rem;padding:1.15rem 1.3rem 1.2rem;background:var(--bdx);color:var(--cream-l);box-shadow:inset 0 0 0 1px rgba(196,164,74,.45)}
+.noel[hidden]{display:none}
+.noel-t{font-family:var(--fd);font-style:italic;font-size:1.35rem;line-height:1.15;color:#E6CF8E}
+.noel-p{margin-top:.35rem;font-size:.84rem;line-height:1.6;color:rgba(250,246,241,.92);text-wrap:pretty}
+.noel-btn{margin-top:.85rem;min-height:40px;padding:0 1.1rem;border:1px solid rgba(250,246,241,.55);background:none;color:var(--cream-l);font-family:var(--fb);font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:background .3s ease,color .3s ease}
+.noel-btn:hover{background:var(--cream-l);color:var(--bdx)}
+.noel-btn:focus-visible{outline:2px solid #E6CF8E;outline-offset:2px}

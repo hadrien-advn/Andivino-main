@@ -31,7 +31,9 @@
     if (!liste.length) return cart;
     return cart.filter(function (l) { var w = vin(l.id); return w && w.achetable !== false && l.qty > 0; });
   }
-  function nombre() { return lignes().reduce(function (s, l) { return s + l.qty; }, 0); }
+  // Un coffret de Noël compte pour ses trois bouteilles.
+  function bouteilles(l) { var w = vin(l.id); return l.qty * ((w && w.bouteilles) || 1); }
+  function nombre() { return lignes().reduce(function (s, l) { return s + bouteilles(l); }, 0); }
   function prix(w) { return w.reduction ? Math.round(w.prix * (1 - w.reduction / 100) * 100) / 100 : w.prix; }
   function euros(n) { return n.toFixed(2).replace('.', ',').replace(',00', '') + ' €'; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -113,7 +115,7 @@
         '<p class="cd-nb" aria-live="polite"></p>' +
         '<button type="button" class="cd-x" data-cd-fermer aria-label="Fermer le panier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>' +
       '</header>' +
-      '<div class="cd-corps" data-lenis-prevent><ul class="cd-liste"></ul>' +
+      '<div class="cd-corps" data-lenis-prevent><div class="cd-noel noel" hidden></div><ul class="cd-liste"></ul>' +
         '<div class="cd-vide"><p>Votre panier est vide.</p><a href="/vins-argentins" class="cd-lien">Découvrir nos vins</a></div>' +
       '</div>' +
       '<footer class="cd-pied">' +
@@ -129,9 +131,19 @@
   var ouvert = false;
   var avant = null;
 
+  var noel = volet.querySelector('.cd-noel');
   function rendre() {
+    // Coffret de Noël (coffret.js) : une Poesía 2014 et une Cuvée Hélène 2016 deviennent un coffret, et le mot de
+    // Noël suit le contenu du panier.
+    if (window.AndivinoCoffret) {
+      var r = window.AndivinoCoffret.normaliser(lire());
+      if (r.change) ecrire(r.panier);
+      var m = window.AndivinoCoffret.message(lire());
+      noel.innerHTML = window.AndivinoCoffret.html(m);
+      noel.hidden = !m;
+    }
     var ls = lignes();
-    var n = ls.reduce(function (s, l) { return s + l.qty; }, 0);
+    var n = ls.reduce(function (s, l) { return s + bouteilles(l); }, 0);
     var total = 0;
     liste.innerHTML = ls.map(function (l) {
       var w = vin(l.id);
@@ -214,6 +226,8 @@
   });
   volet.addEventListener('click', function (e) {
     if (e.target.closest('[data-cd-fermer]')) { fermer(); return; }
+    var noelAjout = e.target.closest('[data-noel-ajout]');
+    if (noelAjout) { ajouter(noelAjout.getAttribute('data-noel-ajout'), 1); rendre(); return; }
     var ligne = e.target.closest('.cd-ligne');
     if (!ligne) return;
     var id = ligne.getAttribute('data-id');
@@ -238,6 +252,7 @@
   });
   // Un autre onglet (ou la page commande) a changé le panier
   window.addEventListener('storage', function (e) { if (e.key === STORE) rendre(); });
+  window.addEventListener('andivino:coffret', function () { rendre(); });
   window.addEventListener('andivino:panier', function (e) { if (e.detail === 'paris') rendre(); });
   // Retour arrière depuis /commande : la page sort du cache du navigateur avec un panier peut-être changé
   window.addEventListener('pageshow', function (e) { if (e.persisted) rendre(); });

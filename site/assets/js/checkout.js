@@ -51,8 +51,21 @@ function bottleSVG(id,h){
 // quantities (per-product, separate from persistent cart)
 const QTY = {};
 
+// Coffret de Noël (coffret.js) : une Poesía 2014 et une Cuvée Hélène 2016 deviennent un coffret (ou l'inverse si
+// l'offre est close). Renvoie vrai si le panier a changé.
+function normaliserPanier(){
+  if(!window.AndivinoCoffret)return false;
+  const r=window.AndivinoCoffret.normaliser(getCart());
+  if(!r.change)return false;
+  saveCart(r.panier);
+  Object.keys(QTY).forEach(k=>{delete QTY[k];});
+  r.panier.forEach(ci=>{QTY[ci.id]=ci.qty;});
+  return true;
+}
+
 function renderProducts(){
   const {wines}=getData();
+  normaliserPanier();
   const cart=getCart();
   // init QTY from cart
   cart.forEach(ci=>{QTY[ci.id]=ci.qty;});
@@ -92,7 +105,7 @@ function renderProducts(){
         <div class="prod-px">
           ${hr?`<span class="prod-px-old">${fmtPrix(w.prix)} €</span>`:''}
           <div class="prod-px-val">${fmtPrix(p)} €</div>
-          <span class="prod-px-lbl">TTC / btl</span>
+          <span class="prod-px-lbl">${w.coffret?'TTC le coffret':'TTC / btl'}</span>
         </div>
         <div class="qty-ctrl">
           <button type="button" class="qty-btn" data-wine-id="${w.id}" data-delta="-1" aria-label="Retirer une bouteille de ${w.nom}">−</button>
@@ -118,7 +131,9 @@ function changeQty(id,delta){
   const {wines}=getData();
   wines.forEach(w=>{if(QTY[w.id]>0)c.push({id:w.id,qty:QTY[w.id]});});
   saveCart(c);
-  updateCart();
+  // Les deux cuvées du coffret réunies (ou séparées) : la liste est redessinée.
+  if(normaliserPanier())renderProducts();
+  else updateCart();
   resetPaymentElement();
 }
 
@@ -138,9 +153,11 @@ function updateCart(){
   lines.innerHTML=c.map(ci=>{
     const w=wines.find(x=>x.id===ci.id);if(!w)return'';
     const p=calcPrix(w);const sub=parseFloat((p*ci.qty).toFixed(2));total+=sub;
-    return `<div class="cart-line"><span class="cb">${bottleSVG(w.id,52)}</span><span class="ci"><span class="cn">${w.nom}</span><span class="cm">${w.millesime} · ${ci.qty} ${ci.qty>1?'bouteilles':'bouteille'}</span></span><span class="cpx">${fmtPrix(sub)} €</span></div>`;
+    return `<div class="cart-line"><span class="cb">${bottleSVG(w.id,52)}</span><span class="ci"><span class="cn">${w.nom}</span><span class="cm">${w.coffret?`${ci.qty} coffret${ci.qty>1?'s':''} · ${ci.qty*3} bouteilles`:`${w.millesime} · ${ci.qty} ${ci.qty>1?'bouteilles':'bouteille'}`}</span></span><span class="cpx">${fmtPrix(sub)} €</span></div>`;
   }).join('');
   if(totalEl)totalEl.textContent=fmtPrix(total)+' €';
+  const noel=document.getElementById('cartNoel');
+  if(noel&&window.AndivinoCoffret){const m=window.AndivinoCoffret.message(c);noel.innerHTML=window.AndivinoCoffret.html(m);noel.hidden=!m;}
   updateShippingPrices();
   updateGrandTotal();
   checkForm();
@@ -198,8 +215,10 @@ function fmtShip(price) {
   return price === 0 ? 'Offerte' : (price % 1 === 0 ? String(price) : price.toFixed(2).replace('.',',')) + ' €';
 }
 
+// Un coffret compte pour ses trois bouteilles (même grille que le serveur, data/catalog.js).
 function nbBottlesInCart() {
-  return getCart().reduce(function(s,i){ return s + i.qty; }, 0);
+  var wines = getData().wines;
+  return getCart().reduce(function(s,i){ var w = wines.find(function(x){ return x.id === i.id; }); return s + i.qty * ((w && w.bouteilles) || 1); }, 0);
 }
 
 function updateShippingPrices() {
@@ -603,3 +622,20 @@ document.getElementById('btnNext').addEventListener('click', function() {
   target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
   if (focus) focus.focus({ preventScroll: true });
 });
+
+// Mot de Noël du récapitulatif : « Ajouter la Cuvée Hélène 2016 » complète le coffret.
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-noel-ajout]');
+  var zone = document.getElementById('cartNoel');
+  if (!b || !zone || !zone.contains(b)) return;
+  var id = b.getAttribute('data-noel-ajout');
+  QTY[id] = (QTY[id] || 0) + 1;
+  var c = getCart().filter(function(x){ return x.id !== id; });
+  c.push({ id: id, qty: QTY[id] });
+  saveCart(c);
+  normaliserPanier();
+  renderProducts();
+  resetPaymentElement();
+});
+// L'état de l'offre arrive après le chargement : le panier est revu à ce moment-là.
+window.addEventListener('andivino:coffret', function(){ if (normaliserPanier()) { renderProducts(); resetPaymentElement(); } else updateCart(); });

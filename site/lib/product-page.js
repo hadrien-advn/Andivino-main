@@ -1,6 +1,7 @@
 // Gabarit des fiches produits (/vins/<domaine>/<cuvée>), rendu par le serveur depuis data/wines.js.
 // Une seule mise en page pour toutes les cuvées : modifier ce fichier modifie toutes les fiches.
 const { WINES, DOMAINES, STATUTS, SITE, wineUrl, cepagesTexte, prixTexte } = require('../data/wines');
+const { COFFRET } = require('../data/coffret');
 const { packshot } = require('./merchant-feed');
 const { SHIPPING_OPTIONS, EXCLUS } = require('./shipping-offers');
 // Variantes -800 / -1200 d'une photo (si présentes dans assets/images) : le téléphone charge la petite.
@@ -261,6 +262,7 @@ ${NAV}
         <p class="pdp-status pdp-status--${statusClass}">${esc(s.label)}</p>
       </div>
       ${buyBlock(w, s)}
+      ${COFFRET.achetes.includes(w.id) ? (() => { const autre = WINES.find((x) => x.id === COFFRET.achetes.find((id) => id !== w.id)); return `<p class="pdp-noel noel-promo"><span class="pdp-noel-t">Offert pour Noël</span> Avec ${autre.id === 'helene-2016' ? 'une Cuvée Hélène 2016' : 'une Poesía 2014'}, le Clos des Andes 2017 vous est offert, jusqu'au 12&nbsp;décembre. <a href="${COFFRET.page}">Le coffret de Noël</a></p>`; })() : ''}
 ${s.achetable ? `      <ul class="pdp-reassure">
         ${preorderNote}
         ${w.statut === 'precommande' ? `<li><strong>Livraison et retours</strong> Remise en main propre à <a href="/vin-argentin-paris">Paris et petite couronne</a>, ou expédition en France métropolitaine, dès l'arrivée des bouteilles. Retour possible sous 14 jours après la remise (bouteilles non ouvertes).</li>` : `<li><strong>Livraison et retours</strong> <span data-delivery-note>Remise en main propre sous 7 jours à <a href="/vin-argentin-paris">Paris et petite couronne</a>. Retour possible sous 14 jours (bouteilles non ouvertes). Pas d'expédition ailleurs pour l'instant : <a href="mailto:contact@andivino.fr">écrivez-nous</a>.</span></li>`}
@@ -332,6 +334,26 @@ function winesDataJs() {
     url: wineUrl(w),
     image: w.image ? w.image.src : null
   }));
+  // Coffret de Noël (data/coffret.js) : le panier le traite comme une cuvée ; assets/js/coffret.js regroupe une
+  // Poesía 2014 et une Cuvée Hélène 2016 en coffret et le défait si l'offre est close.
+  data.push({
+    id: COFFRET.id,
+    nom: COFFRET.nom,
+    millesime: '',
+    prix: COFFRET.prix / 100,
+    reduction: 0,
+    bodega: 'Poesía 2014 · Cuvée Hélène 2016 · Clos des Andes 2017 offert',
+    appellation: 'Luján de Cuyo, Mendoza',
+    cepages: '',
+    description: 'Une Poesía 2014 et une Cuvée Hélène 2016, le Clos des Andes 2017 offert.',
+    statut: 'en-stock',
+    arrivee: null,
+    achetable: true,
+    url: COFFRET.page,
+    image: '/assets/images/coffret-noel-2026-carre.webp',
+    bouteilles: COFFRET.bouteilles,
+    coffret: { achetes: COFFRET.achetes, offert: COFFRET.offert, fin: COFFRET.fin }
+  });
   return `// Généré par le serveur depuis data/wines.js.\nwindow.ANDIVINO_WINES = ${JSON.stringify(data).replace(/<\//g, '<\\/')};\n`;
 }
 

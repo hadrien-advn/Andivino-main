@@ -1,6 +1,7 @@
 // Prix et noms Stripe dérivés de data/wines.js (source unique des cuvées).
 const { WINES, STATUTS } = require('./wines');
-const PRODUCTS = Object.freeze(Object.fromEntries(WINES
+const { COFFRET, coffretOuvert } = require('./coffret');
+const PRODUCTS = Object.freeze(Object.fromEntries([...WINES
   .filter((w) => STATUTS[w.statut].achetable)
   .map((w) => [w.id, Object.freeze({
     id: w.id,
@@ -10,8 +11,20 @@ const PRODUCTS = Object.freeze(Object.fromEntries(WINES
     unitAmount: w.prix,
     // Précommande : payée à la commande, remise à l'arrivée des bouteilles (arrivee, AAAA-MM-JJ).
     preorder: w.statut === 'precommande',
-    arrivee: w.statut === 'precommande' ? w.arrivee : null
-  })])));
+    arrivee: w.statut === 'precommande' ? w.arrivee : null,
+    bottles: 1
+  })]),
+  // Coffret de Noël (data/coffret.js) : trois bouteilles pour le prix de deux, jusqu'à sa date de fin.
+  [COFFRET.id, Object.freeze({
+    id: COFFRET.id,
+    name: COFFRET.nomStripe,
+    label: COFFRET.label,
+    unitAmount: COFFRET.prix,
+    preorder: false,
+    arrivee: null,
+    bottles: COFFRET.bouteilles,
+    coffret: true
+  })]]));
 
 // Le retrait en degustation n'est plus propose (novembre 2026).
 const SHIPPING_MODES = Object.freeze({
@@ -76,6 +89,7 @@ function buildOrder(cart, shipping, customer = {}) {
     const qty = Number(item.qty);
 
     if (!product) throw new Error('Produit inconnu.');
+    if (product.coffret && !coffretOuvert()) throw new Error("Le coffret de Noël n'est plus disponible : il était proposé jusqu'au 12 décembre.");
     if (!Number.isInteger(qty) || qty < 1 || qty > 36) {
       throw new Error('Quantite invalide.');
     }
@@ -95,7 +109,9 @@ function buildOrder(cart, shipping, customer = {}) {
     ? { arrivee: preorderItems.map((item) => PRODUCTS[item.id].arrivee).sort().pop(), ids: preorderItems.map((item) => item.id) }
     : null;
 
-  const bottleCount = lineItems.reduce((sum, item) => sum + item.qty, 0);
+  // Un coffret compte pour ses trois bouteilles dans la grille d'expédition.
+  const bottleCount = lineItems.reduce((sum, item) => sum + item.qty * (PRODUCTS[item.id].bottles || 1), 0);
+  const coffrets = lineItems.filter((item) => PRODUCTS[item.id].coffret).reduce((sum, item) => sum + item.qty, 0);
   const subtotal = lineItems.reduce((sum, item) => sum + item.amount, 0);
   const shippingTotal = shippingAmount(shipping, bottleCount, customer.cp, subtotal);
   const amount = subtotal + shippingTotal;
@@ -112,6 +128,7 @@ function buildOrder(cart, shipping, customer = {}) {
     shippingMode: shipping,
     shippingLabel: SHIPPING_MODES[shipping],
     bottleCount,
+    coffrets,
     lineItems,
     preorder
   };

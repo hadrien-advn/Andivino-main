@@ -7,6 +7,7 @@ const Stripe = require('stripe');
 require('dotenv').config();
 
 const { PRODUCTS, buildOrder } = require('./data/catalog');
+const { COFFRET, coffretOuvert } = require('./data/coffret');
 const { WINES, DOMAINES, SITE, wineUrl } = require('./data/wines');
 const indexnow = require('./lib/indexnow');
 const { renderProductPage, renderDomainPage, winesDataJs } = require('./lib/product-page');
@@ -275,7 +276,7 @@ async function getHtmlWithVersion(fileName) {
   if (!['commande.html', 'payment-success.html', 'payment-cancel.html'].includes(fileName) && html.includes('class="nlinks"')) {
     html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/cart.css">\n</head>');
     const data = html.includes('/assets/js/wines-data.js') ? '' : '<script src="/assets/js/wines-data.js" defer></script>\n';
-    html = html.replace(/<\/body>(?![\s\S]*<\/body>)/, `${data}<script src="/assets/js/cart.js" defer></script>\n</body>`);
+    html = html.replace(/<\/body>(?![\s\S]*<\/body>)/, `${data}<script src="/assets/js/coffret.js" defer></script>\n<script src="/assets/js/cart.js" defer></script>\n</body>`);
   }
   html = html.replace(/(href|src)="(\/assets\/[^"]+\.(css|js))"/g, `$1="$2?v=${BUILD_VERSION}"`);
   htmlCache[fileName] = html;
@@ -363,7 +364,20 @@ function orderFromPaymentIntent(event) {
   const paymentIntent = event.data.object;
   const metadata = paymentIntent.metadata || {};
   const amountPaid = paymentIntent.amount_received || paymentIntent.amount;
-  const lines = parseMetadataCart(metadata.cart).map((item) => {
+  // Le CRM ne connaît que les vins : un coffret de Noël lui est transmis en ses trois bouteilles (la dernière à 0 €).
+  const panier = parseMetadataCart(metadata.cart).flatMap((item) => (item.id === COFFRET.id
+    ? COFFRET.composition.map((c) => ({ id: c.id, qty: item.qty, prix: c.prix, coffret: true }))
+    : [item]));
+  const lines = panier.map((item) => {
+    if (item.coffret) {
+      const vin = PRODUCTS[item.id];
+      return {
+        productId: item.id,
+        name: `${vin ? vin.name : item.id} (coffret de Noël${item.prix === 0 ? ', offert' : ''})`,
+        quantity: Number(item.qty) || 0,
+        unitAmount: item.prix
+      };
+    }
     const product = PRODUCTS[item.id];
     return {
       productId: String(item.id || ''),
@@ -451,6 +465,7 @@ app.get(['/commande', '/commande/'], sendPage('commande.html'));
 app.get('/vins-argentins', sendPage('vins-argentins.html'));
 app.get('/vin-argentin-paris', sendPage('vin-argentin-paris.html'));
 app.get('/professionnels', sendPage('professionnels.html'));
+app.get('/vin-de-noel', sendPage('vin-de-noel.html'));
 app.get(['/chroniques', '/chroniques/'], sendPage('chroniques.html'));
 app.get(['/chroniques/malbec-argentin-histoire-terroirs', '/chroniques/malbec-argentin-histoire-terroirs/'], sendPage('chronique-malbec-argentin-histoire-terroirs.html'));
 app.get(['/chroniques/accords-mets-vins-malbec-argentin', '/chroniques/accords-mets-vins-malbec-argentin/'], sendPage('chronique-accords-mets-vins-malbec-argentin.html'));
@@ -517,6 +532,35 @@ app.get('/wine-searcher.txt', (req, res) => {
   res.type('text/plain; charset=utf-8').send(wineSearcherTxt());
 });
 
+// ── Coffret de Noël ──
+// Coffrets vendus : paiements réussis depuis le 1er décembre 2026 dont la métadonnée « coffrets » est remplie.
+// null si Stripe n'est pas joignable (la vente reste ouverte, la date fait foi).
+let coffretsCache = null;
+async function coffretsRestants(fresh = false) {
+  if (!stripe) return null;
+  if (!fresh && coffretsCache && Date.now() - coffretsCache.at < 15000) return coffretsCache.restants;
+  try {
+    let vendus = 0;
+    for await (const pi of stripe.paymentIntents.list({ created: { gte: Math.floor(Date.parse('2026-12-01T00:00:00+01:00') / 1000) }, limit: 100 })) {
+      if (pi.status === 'succeeded') vendus += Number(pi.metadata?.coffrets) || 0;
+    }
+    const restants = Math.max(0, COFFRET.stock - vendus);
+    coffretsCache = { restants, at: Date.now() };
+    return restants;
+  } catch (error) {
+    console.error('[coffret] comptage impossible :', error.message);
+    return null;
+  }
+}
+
+// État de l'offre pour les pages (bandeau, panier, page Noël) : ouverte ou non, sans jamais donner le stock.
+app.get('/api/coffret', async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  if (!coffretOuvert()) return res.json({ ouvert: false });
+  const restants = await coffretsRestants();
+  return res.json({ ouvert: restants === null || restants > 0 });
+});
+
 app.get('/api/stripe-config', (req, res) => {
   if (!stripePublishableKey) {
     return res.status(503).json({ error: 'Configuration Stripe publique manquante.' });
@@ -566,6 +610,8 @@ function paymentIntentCustomerFields(order, customer) {
       bottle_count: String(order.bottleCount),
       order_total_cents: String(order.amount),
       cart: JSON.stringify(order.lineItems.map((item) => ({ id: item.id, qty: item.qty }))).slice(0, 450),
+      // Coffrets de Noël de la commande, comptés pour la limite de stock (chaîne vide = clé effacée).
+      coffrets: order.coffrets ? String(order.coffrets) : '',
       // Chaîne vide = clé effacée : une commande qui ne contient plus de précommande perd la mention.
       preorder: order.preorder ? 'oui' : '',
       preorder_arrival: order.preorder ? order.preorder.arrivee : ''
@@ -583,6 +629,14 @@ app.post('/api/create-payment-intent', paymentLimiter, async (req, res) => {
 
     const customer = normalizeCustomer(req.body.customer);
     const order = buildOrder(req.body.cart, req.body.shipping, customer);
+    if (order.coffrets) {
+      const restants = await coffretsRestants(true);
+      if (restants !== null && order.coffrets > restants) {
+        return res.status(409).json({ error: restants > 0
+          ? `Il ne reste que ${restants} coffret${restants > 1 ? 's' : ''} de Noël : ajustez la quantité.`
+          : 'Les coffrets de Noël sont tous partis. Vous pouvez toujours commander les bouteilles séparément.' });
+      }
+    }
 
     const paymentIntent = await stripe.paymentIntents.create({
       amount: order.amount,

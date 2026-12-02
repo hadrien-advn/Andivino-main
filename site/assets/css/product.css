@@ -158,3 +158,9 @@
 
 /* Téléphone : feuilles de papier en 400 px au lieu de 800 (la feuille y fait 170 à 250 px de large). */
 @media(max-width:600px){.pdp-card-visual::after{background-image:var(--papier-s,var(--papier))}}
+
+/* ── Coffret de Noël : la note des deux cuvées du coffret, masquée quand l'offre est close ── */
+.noel-clos .noel-promo{display:none}
+.pdp-noel{margin-top:1.1rem;padding:.95rem 1.1rem;background:var(--bdx);color:rgba(250,246,241,.92);font-size:.86rem;line-height:1.6;box-shadow:inset 0 0 0 1px rgba(196,164,74,.45)}
+.pdp-noel-t{display:block;font-family:var(--fd);font-style:italic;font-size:1.25rem;line-height:1.2;color:#E6CF8E;margin-bottom:.15rem}
+.pdp-noel a{color:var(--cream-l);text-decoration:underline;text-decoration-color:rgba(230,207,142,.8);text-underline-offset:3px;white-space:nowrap}
