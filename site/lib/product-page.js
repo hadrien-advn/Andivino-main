@@ -92,8 +92,7 @@ function jsonLd(w, d) {
     countryOfOrigin: { '@type': 'Country', name: 'Argentine' },
     category: `Vin ${w.couleur.toLowerCase()} argentin`,
     additionalProperty: (w.proprietes || []).map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
-    // Sans prix (cuvée annoncée), pas d'offre : Google exige un prix dans une Offer.
-    ...(w.prix != null ? { offers: offer } : {})
+    offers: offer
   };
   if (w.scores && w.scores.length) product.award = w.scores.map((x) => `${x.source} ${x.note}/100`);
   const crumbs = [
@@ -116,12 +115,14 @@ function jsonLd(w, d) {
     name: w.seo.title,
     inLanguage: 'fr-FR',
     isPartOf: { '@id': `${SITE}/#website` },
-    mainEntity: { '@id': `${url}#product` },
+    // Cuvée annoncée sans prix : pas de Product (Google le compterait comme élément produit invalide,
+    // faute d'offre), seulement la page qui en parle. Le Product revient dès que le prix est saisi.
+    ...(w.prix != null ? { mainEntity: { '@id': `${url}#product` } } : { about: { '@type': 'Thing', name: w.nomComplet, description: w.descriptionSchema } }),
     ...(w.maj ? { dateModified: w.maj } : {})
   };
   // « </ » ne doit jamais apparaître dans un <script>.
   const out = (o) => JSON.stringify(o, null, 2).replace(/<\//g, '<\\/');
-  return [product, page, breadcrumb].map((o) => `<script type="application/ld+json">\n${out(o)}\n</script>`).join('\n');
+  return [...(w.prix != null ? [product] : []), page, breadcrumb].map((o) => `<script type="application/ld+json">\n${out(o)}\n</script>`).join('\n');
 }
 
 function buyBlock(w, s) {

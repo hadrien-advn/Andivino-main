@@ -13,7 +13,7 @@ const DOMAINES = {
     lieu: 'Luján de Cuyo, Mendoza',
     schemaId: 'https://andivino.fr/#bodega-poesia',
     page: '/vins/bodega-poesia',
-    maj: '2026-11-23',
+    maj: '2026-12-02',
     degustationHtml: 'servi avec les deux autres cuvées de la Bodega Poesía lors de notre <a href="/degustation">dégustation de vins argentins à Paris</a>',
     seo: {
       title: 'Bodega Poesía, vins de Luján de Cuyo (Mendoza) | Andivino',
@@ -48,7 +48,7 @@ const DOMAINES = {
         carte: { src: '/assets/images/map-mendoza.webp', width: 866, height: 1000, alt: 'Carte de Mendoza : la Bodega Poesía entre Chacras de Coria et Luján de Cuyo, au pied de la cordillère des Andes', legende: 'La Bodega Poesía, au pied des Andes, entre Chacras de Coria et Luján de Cuyo' },
         html: [
           "Le Malbec et le Cabernet Sauvignon poussent sur un sol sablo-argileux posé sur un sous-sol de graves, qui assure un drainage optimal et donne de la profondeur au vin. Les vignes, plantées en 1935 en franc de pied, s'épanouissent face à l'Aconcagua et à ses neiges éternelles, entre des oliviers bicentenaires, avec les contrastes thermiques du piedmont andin.",
-      "Pour situer Luján de Cuyo parmi les régions viticoles d'Argentine, lisez <a href=\"/chroniques/vin-argentin-guide\">notre guide du vin argentin</a>."
+      "Pour situer Luján de Cuyo dans le vignoble de Mendoza, lisez <a href=\"/chroniques/vin-de-mendoza\">notre chronique sur le vin de Mendoza</a>, et pour les autres régions d'Argentine, <a href=\"/chroniques/vin-argentin-guide\">notre guide du vin argentin</a>."
         ]
       },
       {
@@ -72,7 +72,7 @@ const DOMAINES = {
     lieu: 'Perdriel, Luján de Cuyo, Mendoza',
     schemaId: 'https://andivino.fr/#carmelo-patti',
     page: '/vins/carmelo-patti',
-    maj: '2026-11-23',
+    maj: '2026-12-02',
     seo: {
       title: 'Bodega Carmelo Patti (Mendoza) en exclusivité | Andivino',
       description: 'Carmelo Patti, bodega de Perdriel (Luján de Cuyo) fondée en 1989 : levures indigènes, sans collage ni filtration. Malbec, Cabernet Sauvignon et Cabernet Franc.'
@@ -107,7 +107,7 @@ const DOMAINES = {
         titre: 'Le terroir',
         html: [
           "Les vignes poussent à 960 mètres d'altitude à Perdriel, au cœur de Luján de Cuyo, sur un sol sablo-argileux. Les vins qui en naissent sont faits pour durer&nbsp;: de 30 à 35 ans de garde selon les cuvées.",
-      "Pourquoi ces vins vieillissent si bien&nbsp;: lisez <a href=\"/chroniques/malbec-argentin-garde-vieillissement\">le Malbec argentin se garde-t-il&nbsp;?</a> Pour situer Luján de Cuyo parmi les régions d'Argentine, voyez <a href=\"/chroniques/vin-argentin-guide\">notre guide du vin argentin</a>."
+      "Pourquoi ces vins vieillissent si bien&nbsp;: lisez <a href=\"/chroniques/malbec-argentin-garde-vieillissement\">le Malbec argentin se garde-t-il&nbsp;?</a> Pour situer Luján de Cuyo dans le vignoble de Mendoza, voyez <a href=\"/chroniques/vin-de-mendoza\">notre chronique sur le vin de Mendoza</a>."
         ]
       }
     ],
@@ -127,7 +127,7 @@ const DOMAINES = {
     lieu: 'Tupungato, Valle de Uco, Mendoza',
     schemaId: 'https://andivino.fr/#gualtallary-wines',
     page: '/vins/gualtallary-wines',
-    maj: '2026-11-23',
+    maj: '2026-12-02',
     seo: {
       title: 'Gualtallary Wines, vins d\'altitude de la Valle de Uco | Andivino',
       description: 'Gualtallary Wines, à Tupungato (Valle de Uco) : vignes de 1250 à 1600 m sur sols calcaires, conseil Alberto Antonini. Torrontés, Malbec et Chardonnay.'
@@ -156,7 +156,7 @@ const DOMAINES = {
         html: [
           "Gualtallary est un secteur viticole de Tupungato, dans la Valle de Uco (province de Mendoza, Argentine), où les vignes s'étagent entre 1250 et 1600 mètres d'altitude sur des sols alluviaux riches en carbonate de calcium.",
           "Gualtallary incarne le front pionnier de la viticulture argentine, sur l'un des secteurs les plus prisés de Mendoza, juste en face des parcelles de Catena Zapata. L'altitude et les sols alluviaux, à forte teneur en carbonate de calcium, y donnent des vins tendus, salins, à l'acidité franche&nbsp;: un profil qui tranche avec le Malbec solaire auquel l'Argentine est souvent réduite.",
-      "Pour situer la Valle de Uco parmi les régions d'Argentine, lisez <a href=\"/chroniques/vin-argentin-guide\">notre guide du vin argentin</a>, et pour le grand blanc du domaine, <a href=\"/chroniques/torrontes-vin-blanc-argentin\">notre chronique sur le Torrontés</a>."
+      "Pour situer la Valle de Uco dans le vignoble de Mendoza, lisez <a href=\"/chroniques/vin-de-mendoza\">notre chronique sur le vin de Mendoza</a>, et pour le grand blanc du domaine, <a href=\"/chroniques/torrontes-vin-blanc-argentin\">notre chronique sur le Torrontés</a>."
         ]
       },
       {
@@ -190,11 +190,11 @@ const DOMAINES = {
     lieu: 'General Roca, Río Negro, Patagonie',
     schemaId: 'https://andivino.fr/#humberto-canale',
     page: '/vins/humberto-canale',
-    maj: '2026-11-29',
+    maj: '2026-12-02',
     selection: true,
     seo: {
-      title: 'Humberto Canale, la plus ancienne bodega de Patagonie | Andivino',
-      description: "Humberto Canale, fondée en 1909 dans le Haut-Valle du Río Negro : la première et la plus ancienne bodega de Patagonie. 160 ha, Riesling de 1937, Sémillon de 1942."
+      title: 'Humberto Canale, bodega de Patagonie depuis 1909 | Andivino',
+      description: "Humberto Canale, fondée en 1909 dans le Haut-Valle du Río Negro, la plus ancienne bodega de Patagonie : 160 ha, Riesling de 1937, Sémillon de 1942."
     },
     accroche: 'La plus ancienne bodega de Patagonie, depuis 1909',
     leadHtml: "<strong>Humberto Canale</strong> est la plus ancienne bodega de Patagonie&nbsp;: fondée en 1909 près de General Roca, dans le Haut-Valle du Río Negro, la première à s'y être implantée et la plus prestigieuse. Andivino en importera bientôt trois cuvées&nbsp;: l'Old Vineyard Riesling, issu de vignes de 1937, le Gran Reserva Pinot Noir et l'Estate 1909 Sauvignon Blanc.",

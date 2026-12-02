@@ -14,7 +14,8 @@ const { DOMAINES } = require('./domaines');
 const LIENS_MALBEC = [
   { href: '/chroniques/malbec-argentin-histoire-terroirs', texte: "Le Malbec argentin : histoire et terroirs d'un cépage venu de Cahors" },
   { href: '/chroniques/accords-mets-vins-malbec-argentin', texte: 'Accords mets-vins avec un Malbec argentin' },
-  { href: '/chroniques/malbec-argentin-garde-vieillissement', texte: 'Le Malbec argentin se garde-t-il ? Garde et apogée' }
+  { href: '/chroniques/malbec-argentin-garde-vieillissement', texte: 'Le Malbec argentin se garde-t-il ? Garde et apogée' },
+  { href: '/chroniques/malbec-cahors-ou-argentin', texte: 'Malbec de Cahors ou argentin : un cépage, deux vins' }
 ];
 
 const WINES = [
@@ -559,10 +560,10 @@ const WINES = [
     scores: [],
     image: { src: '/assets/images/bout-hc-old-vineyard-riesling.webp', width: 221, height: 753, alt: 'Bouteille de Humberto Canale Old Vineyard Riesling, vin blanc de Patagonie issu de vignes de 1937' },
     og: '/assets/images/og/hc-old-vineyard-riesling.jpg',
-    maj: '2026-11-30',
+    maj: '2026-12-02',
     seo: {
       title: 'Old Vineyard Riesling, Humberto Canale (Patagonie) | Andivino',
-      description: "Humberto Canale Old Vineyard Riesling : 100 % Riesling de la Finca La Morita, plantée en 1937, la plus ancienne vigne de Riesling de Patagonie. Agrumes, pêche blanche, minéralité.",
+      description: "Old Vineyard Riesling de Humberto Canale : Riesling de la Finca La Morita, plantée en 1937, la plus vieille de Patagonie. Agrumes, pêche blanche.",
       ogTitle: 'Old Vineyard Riesling — Humberto Canale, Patagonie | Andivino',
       ogDescription: 'Le plus vieux Riesling de Patagonie, sur des vignes de 1937 : frais, minéral, une acidité élégante.'
     },
@@ -607,10 +608,10 @@ const WINES = [
     scores: [],
     image: { src: '/assets/images/bout-hc-gran-reserva-pinot-noir.webp', width: 222, height: 772, alt: 'Bouteille de Humberto Canale Pinot Noir, vin rouge de Patagonie' },
     og: '/assets/images/og/hc-gran-reserva-pinot-noir.jpg',
-    maj: '2026-11-30',
+    maj: '2026-12-02',
     seo: {
-      title: 'Gran Reserva Pinot Noir, Humberto Canale (Patagonie) | Andivino',
-      description: "Humberto Canale Gran Reserva Pinot Noir : 100 % Pinot Noir de vignes de plus de 35 ans à General Roca, 12 mois en barriques neuves. Fruits, épices, vanille, tabac.",
+      title: 'Gran Reserva Pinot Noir, Humberto Canale | Andivino',
+      description: "Gran Reserva Pinot Noir de Humberto Canale : Pinot Noir de vignes de plus de 35 ans en Patagonie, 12 mois en barriques. Fruits, épices, vanille.",
       ogTitle: 'Gran Reserva Pinot Noir — Humberto Canale, Patagonie | Andivino',
       ogDescription: "Un Pinot Noir de Patagonie élevé 12 mois en barrique : velouté, épicé, une longue finale."
     },
@@ -654,10 +655,10 @@ const WINES = [
     scores: [],
     image: { src: '/assets/images/bout-hc-estate-1909-sauvignon-blanc.webp', width: 198, height: 772, alt: 'Bouteille de Humberto Canale Estate 1909 Sauvignon Blanc, vin blanc de Patagonie' },
     og: '/assets/images/og/hc-estate-1909-sauvignon-blanc.jpg',
-    maj: '2026-11-30',
+    maj: '2026-12-02',
     seo: {
-      title: 'Estate 1909 Sauvignon Blanc, Humberto Canale (Patagonie) | Andivino',
-      description: "Humberto Canale Estate 1909 Sauvignon Blanc : 100 % Sauvignon Blanc des vignes du domaine à General Roca, Haut-Valle du Río Negro. Agrumes, ananas, mangue, fruit de la passion.",
+      title: 'Estate 1909 Sauvignon Blanc, Humberto Canale | Andivino',
+      description: "Estate 1909 Sauvignon Blanc de Humberto Canale : Sauvignon Blanc du Haut-Valle du Río Negro, en Patagonie. Agrumes, ananas, fruit de la passion.",
       ogTitle: 'Estate 1909 Sauvignon Blanc — Humberto Canale, Patagonie | Andivino',
       ogDescription: "Un Sauvignon Blanc de Patagonie, sec, rond et frais, aux notes d'agrumes et de fruits tropicaux."
     },
