@@ -10,8 +10,7 @@ const EXCLUS = ['20', '97', '98'];
 
 const SHIPPING_OPTIONS = Object.freeze([
   { id: 'main-propre', service: 'Remise en main propre', price: 500, prefixes: PARIS, transit: [1, 7] },
-  { id: 'relais', service: 'Point relais', price: SHIPPING_TIERS.relais[0].amount, prefixes: null, transit: [3, 5] },
-  { id: 'domicile', service: 'Livraison à domicile', price: SHIPPING_TIERS.domicile[0].amount, prefixes: null, transit: [2, 5] }
+  { id: 'relais', service: 'Point relais', price: SHIPPING_TIERS.relais[0].amount, prefixes: null, transit: [3, 5] }
 ]);
 
 module.exports = { SHIPPING_OPTIONS, PARIS, EXCLUS };

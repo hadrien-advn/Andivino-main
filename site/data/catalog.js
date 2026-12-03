@@ -29,9 +29,10 @@ const PRODUCTS = Object.freeze(Object.fromEntries([...WINES
 // Le retrait en degustation n'est plus propose (novembre 2026).
 const SHIPPING_MODES = Object.freeze({
   'main-propre': 'Remise en main propre',
-  relais: 'Point relais',
-  domicile: 'Livraison a domicile'
+  relais: 'Point relais'
 });
+// La livraison a domicile est retiree le 3 decembre 2026 (choix d'Hadrien) : pas assez de donnees fiables sur son
+// cout. Point relais seulement, en plus de la remise en main propre.
 
 // Expedition en France metropolitaine (hors Corse), au depart de Paris. Tarifs TTC en centimes par
 // tranche de bouteilles. Expedition et remise en main propre sont offertes quand le panier (vins
@@ -39,8 +40,7 @@ const SHIPPING_MODES = Object.freeze({
 // Tranches calees sur les paliers de poids Mondial Relay pro (decembre 2026) : 1-2 bouteilles tiennent sous 4 kg,
 // 3-6 sous 10 kg, 7-12 sous 25 kg ; 13 et plus partent en deux colis. Meme frais de 3 a 6 bouteilles : la grille
 // pousse vers le carton de 6. Prix = tarif Mondial Relay pro HT (0-9 colis/mois) + TVA, arrondi aux 50 centimes,
-// sans marge ni emballage (choix d'Hadrien, 3 decembre 2026). Domicile : tranche la plus lourde (2 bt sous 5 kg,
-// 6 bt sous 10 kg, 12 bt sous 25 kg).
+// sans marge ni emballage (choix d'Hadrien, 3 decembre 2026).
 // Meme grille dans assets/js/checkout.js, pages/legal-cgv.html et la page /livraisons du pilotage (tranches).
 const SHIPPING_TIERS = Object.freeze({
   relais: [
@@ -48,12 +48,6 @@ const SHIPPING_TIERS = Object.freeze({
     { max: 6, amount: 1350 },
     { max: 12, amount: 2100 },
     { max: Infinity, amount: 4200 }
-  ],
-  domicile: [
-    { max: 2, amount: 1650 },
-    { max: 6, amount: 2500 },
-    { max: 12, amount: 4300 },
-    { max: Infinity, amount: 8600 }
   ]
 });
 const FREE_SHIPPING_ABOVE = 30000;

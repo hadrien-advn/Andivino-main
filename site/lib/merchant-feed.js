@@ -2,7 +2,7 @@
 // Généré depuis data/wines.js : ajouter ou modifier une cuvée met le flux à jour au redémarrage.
 // Spécification : https://support.google.com/merchants/answer/7052112
 // Les frais et délais reprennent ceux du balisage Product (lib/product-page.js) et de data/catalog.js :
-// main propre à Paris et petite couronne, point relais et domicile en France métropolitaine (lib/shipping-offers.js).
+// main propre à Paris et petite couronne, point relais en France métropolitaine (lib/shipping-offers.js).
 const fs = require('fs');
 const path = require('path');
 const { WINES, DOMAINES, SITE, wineUrl, cepagesTexte } = require('../data/wines');

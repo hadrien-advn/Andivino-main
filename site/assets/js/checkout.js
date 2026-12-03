@@ -186,8 +186,7 @@ function updatePreorderUI(){
 var selectedLiv = null;
 // Meme grille que SHIPPING_TIERS et FREE_SHIPPING_ABOVE dans data/catalog.js (euros TTC).
 var SHIPPING_TIERS = {
-  'relais':   [{max:2,price:7},{max:6,price:13.5},{max:12,price:21},{max:Infinity,price:42}],
-  'domicile': [{max:2,price:16.5},{max:6,price:25},{max:12,price:43},{max:Infinity,price:86}]
+  'relais':   [{max:2,price:7},{max:6,price:13.5},{max:12,price:21},{max:Infinity,price:42}]
 };
 var FREE_SHIPPING_ABOVE = 300;
 
@@ -223,7 +222,7 @@ function nbBottlesInCart() {
 
 function updateShippingPrices() {
   var nb = nbBottlesInCart();
-  var ids = { 'main-propre': 'priceMainPropre', relais: 'priceRelais', domicile: 'priceDomicile' };
+  var ids = { 'main-propre': 'priceMainPropre', relais: 'priceRelais' };
   Object.keys(ids).forEach(function(mode) {
     var el = document.getElementById(ids[mode]);
     if (!el) return;
@@ -311,7 +310,7 @@ function cpProblem() {
   var cp = document.getElementById('f-cp').value.trim();
   if (cp.length < 5) return '';
   if (!/^\d{5}$/.test(cp)) return 'Le code postal compte 5 chiffres.';
-  if ((selectedLiv === 'relais' || selectedLiv === 'domicile') && /^(20|97|98)/.test(cp)) {
+  if (selectedLiv === 'relais' && /^(20|97|98)/.test(cp)) {
     return 'Nous expédions en France métropolitaine, hors Corse. Pour une autre destination, écrivez-nous à <a href="mailto:contact@andivino.fr">contact@andivino.fr</a>.';
   }
   if (selectedLiv === 'main-propre' && !IDF_CP.test(cp)) {
