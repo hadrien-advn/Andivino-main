@@ -26,7 +26,7 @@
   // Conditions de livraison réelles, affichées partout où l'on peut commander (grille dans data/catalog.js).
   function deliveryNoteHtml() {
     var contact = '<a href="mailto:contact@andivino.fr">écrivez-nous</a>';
-    return 'Remise en main propre sous 7 jours à <a href="/vin-argentin-paris">Paris et petite couronne</a> (5 €). Expédition en France métropolitaine : point relais dès 9 €. Livraison offerte au-delà de 300 € d\'achat. Retour possible sous 14 jours (bouteilles non ouvertes). Une question : ' + contact + '.';
+    return 'Remise en main propre sous 7 jours à <a href="/vin-argentin-paris">Paris et petite couronne</a> (5 €). Expédition en France métropolitaine : point relais dès 10 €. Livraison offerte au-delà de 300 € d\'achat. Retour possible sous 14 jours (bouteilles non ouvertes). Une question : ' + contact + '.';
   }
 
   if (typeof module === 'object' && module.exports) {
