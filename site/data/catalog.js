@@ -38,20 +38,22 @@ const SHIPPING_MODES = Object.freeze({
 // seuls) depasse FREE_SHIPPING_ABOVE.
 // Tranches calees sur les paliers de poids Mondial Relay pro (decembre 2026) : 1-2 bouteilles tiennent sous 4 kg,
 // 3-6 sous 10 kg, 7-12 sous 25 kg ; 13 et plus partent en deux colis. Meme frais de 3 a 6 bouteilles : la grille
-// pousse vers le carton de 6.
+// pousse vers le carton de 6. Prix = tarif Mondial Relay pro HT (0-9 colis/mois) + TVA, arrondi aux 50 centimes,
+// sans marge ni emballage (choix d'Hadrien, 3 decembre 2026). Domicile : tranche la plus lourde (2 bt sous 5 kg,
+// 6 bt sous 10 kg, 12 bt sous 25 kg).
 // Meme grille dans assets/js/checkout.js, pages/legal-cgv.html et la page /livraisons du pilotage (tranches).
 const SHIPPING_TIERS = Object.freeze({
   relais: [
-    { max: 2, amount: 900 },
-    { max: 6, amount: 1600 },
-    { max: 12, amount: 2400 },
-    { max: Infinity, amount: 3600 }
+    { max: 2, amount: 700 },
+    { max: 6, amount: 1350 },
+    { max: 12, amount: 2100 },
+    { max: Infinity, amount: 4200 }
   ],
   domicile: [
-    { max: 2, amount: 1600 },
-    { max: 6, amount: 2600 },
-    { max: 12, amount: 3800 },
-    { max: Infinity, amount: 5600 }
+    { max: 2, amount: 1650 },
+    { max: 6, amount: 2500 },
+    { max: 12, amount: 4300 },
+    { max: Infinity, amount: 8600 }
   ]
 });
 const FREE_SHIPPING_ABOVE = 30000;
