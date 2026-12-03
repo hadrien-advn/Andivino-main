@@ -83,8 +83,8 @@ function renderProducts(){
   // Une cuvée retirée de la vente (ou inconnue) ne reste pas dans le panier.
   const vendues=getCart().filter(ci=>wines.some(w=>w.id===ci.id));
   if(vendues.length!==getCart().length){saveCart(vendues);Object.keys(QTY).forEach(id=>{if(!vendues.some(ci=>ci.id===id))delete QTY[id];});}
-  // Seules les cuvées du panier sont affichées, dans l'ordre où elles y ont été mises. Une ligne ramenée
-  // à 0 reste visible jusqu'au prochain chargement, pour pouvoir la remonter.
+  // Seules les cuvées du panier sont affichées, dans l'ordre où elles y ont été mises. Une ligne ne descend pas
+  // à 0 : à 1, « − » propose de retirer l'article (confirmQuitter), puis la ligne disparaît.
   const ordered=vendues.map(ci=>wines.find(w=>w.id===ci.id));
   const autres='<a class="prod-more" href="/vins-argentins">'+(ordered.length?'Ajouter une autre cuvée':'Choisir nos vins')+'<span aria-hidden="true"> →</span></a>';
   if(!ordered.length){
@@ -108,7 +108,7 @@ function renderProducts(){
           <span class="prod-px-lbl">${w.coffret?'TTC le coffret':'TTC / btl'}</span>
         </div>
         <div class="qty-ctrl">
-          <button type="button" class="qty-btn" data-wine-id="${w.id}" data-delta="-1" aria-label="Retirer une bouteille de ${w.nom}">−</button>
+          <button type="button" class="qty-btn" data-wine-id="${w.id}" data-delta="-1" aria-label="${qty<=1?`Retirer ${w.nom} du panier`:`Une de moins : ${w.nom}`}">−</button>
           <span class="qty-val" id="qv-${w.id}" aria-live="polite">${qty}</span>
           <button type="button" class="qty-btn" data-wine-id="${w.id}" data-delta="1" aria-label="Ajouter une bouteille de ${w.nom}">+</button>
         </div>
@@ -121,10 +121,36 @@ function renderProducts(){
   updateCart();
 }
 
+// À 1, « − » ne met pas la ligne à 0 : le compteur laisse place à « Retirer l'article » et « Annuler ».
+function confirmQuitter(id){
+  const item=document.getElementById('pi-'+id);if(!item)return;
+  const ctrl=item.querySelector('.qty-ctrl');if(!ctrl||item.querySelector('.qty-confirm'))return;
+  const {wines}=getData();const w=wines.find(x=>x.id===id);
+  const box=document.createElement('div');
+  box.className='qty-confirm';box.setAttribute('role','group');box.setAttribute('aria-label','Retirer '+(w?w.nom:'cet article')+' du panier ?');
+  box.innerHTML='<button type="button" class="qc-oui">Retirer</button><button type="button" class="qc-non">Annuler</button>';
+  ctrl.hidden=true;ctrl.after(box);
+  const fermer=()=>{box.remove();ctrl.hidden=false;ctrl.querySelector('[data-delta="-1"]').focus();};
+  box.querySelector('.qc-non').addEventListener('click',fermer);
+  box.addEventListener('keydown',e=>{if(e.key==='Escape')fermer();});
+  box.querySelector('.qc-oui').addEventListener('click',()=>retirer(id));
+  box.querySelector('.qc-oui').focus();
+}
+function retirer(id){
+  delete QTY[id];
+  const {wines}=getData();const c=[];
+  wines.forEach(w=>{if(QTY[w.id]>0)c.push({id:w.id,qty:QTY[w.id]});});
+  saveCart(c);normaliserPanier();renderProducts();resetPaymentElement();
+  const t=document.querySelector('#prodList .qty-btn, #prodList .prod-more');if(t)t.focus();
+}
+
 function changeQty(id,delta){
+  if(delta<0&&(QTY[id]||0)<=1){confirmQuitter(id);return;}
   QTY[id]=(QTY[id]||0)+delta;
   if(QTY[id]<0)QTY[id]=0;
   document.getElementById('qv-'+id).textContent=QTY[id];
+  const moins=document.querySelector('#pi-'+id+' [data-delta="-1"]');
+  if(moins){const n=(getData().wines.find(x=>x.id===id)||{}).nom||'';moins.setAttribute('aria-label',QTY[id]<=1?'Retirer '+n+' du panier':'Une de moins : '+n);}
   document.getElementById('pi-'+id).classList.toggle('is-chosen',QTY[id]>0);
   // save to cart
   const c=[];

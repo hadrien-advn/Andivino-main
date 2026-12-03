@@ -264,3 +264,16 @@ a.back-link:hover{color:var(--charbon)}
 .livr-barre{display:block;height:2px;margin-top:.55rem;background:var(--cream-d);overflow:hidden}
 .livr-barre span{display:block;height:100%;background:var(--bdx);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.16,1,.3,1)}
 @media(prefers-reduced-motion:reduce){.livr-barre span{transition:none}}
+
+/* Retrait d'un article : à 1, « − » remplace le compteur par deux choix, au même endroit et à la même hauteur. */
+.qty-ctrl[hidden]{display:none}
+.qty-confirm{display:flex;align-items:stretch;min-height:46px;border:1px solid rgba(110,24,40,.35);background:var(--cream-l);animation:qc-in .25s cubic-bezier(.16,1,.3,1)}
+.qty-confirm button{background:none;border:0;padding:0 .8rem;font-family:var(--fb);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background var(--e),color var(--e)}
+.qc-oui{color:var(--bdx);font-weight:500}
+.qc-oui:hover{background:var(--bdx);color:var(--cream-l)}
+.qc-non{color:var(--gris);border-left:1px solid var(--cream-d)!important}
+.qc-non:hover{background:var(--cream-d);color:var(--charbon)}
+.qty-confirm button:focus-visible{outline:2px solid var(--bdx);outline-offset:-2px}
+@keyframes qc-in{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.qty-confirm{animation:none}}
+.prod-px-val{white-space:nowrap}
