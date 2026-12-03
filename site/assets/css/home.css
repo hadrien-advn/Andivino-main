@@ -539,18 +539,29 @@ nav:not(.scrolled):not(:has(.burger.open)) a:focus-visible,nav:not(.scrolled):no
 /* ── Coffret de Noël : un ruban bordeaux sous le hero, masqué quand l'offre est close ── */
 .noel-clos .noel-promo{display:none}
 .noel-band{background:var(--bdx);color:var(--cream-l)}
-.noel-band-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(1.2rem,3vw,2.6rem);max-width:1200px;margin:0 auto;padding:1.1rem var(--gut);text-decoration:none;color:inherit}
-.noel-band-img{width:76px;height:76px;object-fit:cover;box-shadow:0 0 0 1px rgba(196,164,74,.55)}
-.noel-band-txt{display:flex;flex-direction:column;gap:.2rem;min-width:0}
-.noel-band-t{font-family:var(--fd);font-style:italic;font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.1;color:#E6CF8E}
-.noel-band-p{font-size:.86rem;line-height:1.55;color:rgba(250,246,241,.9);text-wrap:pretty}
-.noel-band-go{position:relative;white-space:nowrap;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-l);padding:.4rem 0}
+.noel-band-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(2.5rem,5vw,5.5rem);max-width:1200px;margin:0 auto;padding:clamp(3.5rem,8vh,5.5rem) var(--gut)}
+.noel-band-fig{display:block;background:#F1EBE2}
+.noel-band-fig img{display:block;width:100%;height:auto}
+.noel-band-txt{min-width:0}
+.noel-band-k{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#E6CF8E}
+.noel-band-t{margin-top:1rem;font-family:var(--fd);font-weight:400;font-size:clamp(2.3rem,3.6vw,3.3rem);line-height:1.02;color:var(--cream-l)}
+.noel-band-off{margin-top:.55rem;font-family:var(--fd);font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.2;color:#E6CF8E}
+.noel-band-off em{font-style:italic}
+.noel-band-p{margin-top:1.1rem;max-width:42ch;font-size:.92rem;line-height:1.65;color:rgba(250,246,241,.86);text-wrap:pretty}
+.noel-band-prix{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem .9rem;margin-top:1.6rem;padding-top:1.3rem;border-top:1px solid rgba(230,207,142,.32);font-variant-numeric:lining-nums}
+.noel-band-prix s{font-family:var(--fd);font-size:1.35rem;color:rgba(250,246,241,.55);text-decoration-thickness:1px}
+.noel-band-prix strong{font-family:var(--fd);font-weight:400;font-size:2.5rem;line-height:1;color:var(--cream-l)}
+.noel-band-prix>span{font-size:.82rem;color:rgba(250,246,241,.7)}
+.noel-band-act{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;margin-top:1.7rem}
+.noel-band-btn{display:inline-block;padding:.95rem 1.7rem;background:var(--cream-l);color:var(--bdx);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:background-color var(--e),color var(--e)}
+.noel-band-btn:hover{background:#E6CF8E;color:var(--bdx-d)}
+.noel-band-go{position:relative;white-space:nowrap;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-l);text-decoration:none;padding:.4rem 0}
 .noel-band-go::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(230,207,142,.8);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1)}
-.noel-band-in:hover .noel-band-go::after{transform:scaleX(.4)}
-.noel-band-in:focus-visible{outline:2px solid #E6CF8E;outline-offset:-4px}
-@media(max-width:600px){
-  .noel-band-in{grid-template-columns:auto minmax(0,1fr);gap:.9rem 1rem;padding:1rem 1.2rem}
-  .noel-band-img{width:64px;height:64px;grid-row:span 2}
-  .noel-band-go{grid-column:2;justify-self:start;padding:.2rem 0}
-  .noel-band-p{font-size:.82rem}
+.noel-band-go:hover::after{transform:scaleX(.4)}
+.noel-band-btn:focus-visible,.noel-band-go:focus-visible{outline:2px solid #E6CF8E;outline-offset:4px}
+@media(max-width:860px){
+  .noel-band-in{grid-template-columns:minmax(0,1fr);gap:2rem;padding:3rem 1.2rem 3.4rem}
+  .noel-band-fig{margin:0 -1.2rem}
+  .noel-band-prix strong{font-size:2.2rem}
+}
 }

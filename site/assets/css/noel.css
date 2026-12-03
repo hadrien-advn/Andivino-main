@@ -23,7 +23,9 @@
 .nl-lead{margin-top:1.4rem;max-width:36ch;font-size:1rem;line-height:1.8;color:var(--gris);text-wrap:pretty}
 .nl-prix{display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem 1rem;margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid var(--cream-d)}
 .nl-prix strong{font-family:var(--fd);font-weight:400;font-size:2.6rem;line-height:1;color:var(--charbon);font-variant-numeric:lining-nums}
-.nl-prix span{font-size:.86rem;color:var(--gris)}
+.nl-prix>span{font-size:.86rem;color:var(--gris)}
+.nl-prix s{font-family:var(--fd);font-size:1.4rem;color:var(--gris);text-decoration-thickness:1px;font-variant-numeric:lining-nums}
+.nl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nl-acts{margin-top:1.6rem}
 .nl-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 2.2rem;background:var(--bdx);color:var(--cream-l);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background .3s ease}
 .nl-btn:hover{background:var(--bdx-d)}
