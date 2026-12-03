@@ -186,8 +186,8 @@ function updatePreorderUI(){
 var selectedLiv = null;
 // Meme grille que SHIPPING_TIERS et FREE_SHIPPING_ABOVE dans data/catalog.js (euros TTC).
 var SHIPPING_TIERS = {
-  'relais':   [{max:3,price:9},{max:6,price:12},{max:12,price:17},{max:Infinity,price:25}],
-  'domicile': [{max:3,price:12},{max:6,price:15},{max:12,price:20},{max:Infinity,price:30}]
+  'relais':   [{max:2,price:9},{max:6,price:16},{max:12,price:24},{max:Infinity,price:36}],
+  'domicile': [{max:2,price:16},{max:6,price:26},{max:12,price:38},{max:Infinity,price:56}]
 };
 var FREE_SHIPPING_ABOVE = 300;
 
@@ -251,9 +251,28 @@ document.querySelectorAll('.liv-opt').forEach(function(el){
   });
 });
 
+// Ce qu'il manque pour la livraison offerte, et « mêmes frais jusqu'à 6 bouteilles » de 3 à 5 (même mot que le
+// panier latéral, cart.js).
+function updateLivraisonMot(sub, nb) {
+  var el = document.getElementById('cartLivr');
+  if (!el) return;
+  if (!nb) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  if (sub > FREE_SHIPPING_ABOVE) { el.innerHTML = '<p class="livr-t livr-ok">La livraison vous est offerte.</p>'; return; }
+  var reste = FREE_SHIPPING_ABOVE - sub;
+  var fmt = (reste % 1 === 0 ? String(reste) : reste.toFixed(2).replace('.', ',')) + '\u00a0€';
+  var t = reste > 0
+    ? 'Livraison offerte au-delà de 300\u00a0€\u00a0: encore <strong>' + fmt + '</strong> pour les atteindre.'
+    : 'Livraison offerte au-delà de 300\u00a0€\u00a0: une bouteille de plus suffit.';
+  if (nb >= 3 && nb <= 5) t += ' Mêmes frais de port jusqu\u2019à 6\u00a0bouteilles.';
+  el.innerHTML = '<p class="livr-t">' + t + '</p><span class="livr-barre" aria-hidden="true"><span></span></span>';
+  el.querySelector('.livr-barre span').style.transform = 'scaleX(' + Math.min(1, sub / FREE_SHIPPING_ABOVE) + ')';
+}
+
 function updateGrandTotal() {
   var sub = cartSubtotal();
   var nb = nbBottlesInCart();
+  updateLivraisonMot(sub, nb);
   var ship = selectedLiv ? shippingCost(selectedLiv, nb) : null;
   var grandTotal = ship !== null ? sub + ship : sub;
 

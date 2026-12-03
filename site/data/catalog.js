@@ -36,19 +36,22 @@ const SHIPPING_MODES = Object.freeze({
 // Expedition en France metropolitaine (hors Corse), au depart de Paris. Tarifs TTC en centimes par
 // tranche de bouteilles. Expedition et remise en main propre sont offertes quand le panier (vins
 // seuls) depasse FREE_SHIPPING_ABOVE.
-// Meme grille dans assets/js/checkout.js et pages/legal-cgv.html.
+// Tranches calees sur les paliers de poids Mondial Relay pro (decembre 2026) : 1-2 bouteilles tiennent sous 4 kg,
+// 3-6 sous 10 kg, 7-12 sous 25 kg ; 13 et plus partent en deux colis. Meme frais de 3 a 6 bouteilles : la grille
+// pousse vers le carton de 6.
+// Meme grille dans assets/js/checkout.js, pages/legal-cgv.html et la page /livraisons du pilotage (tranches).
 const SHIPPING_TIERS = Object.freeze({
   relais: [
-    { max: 3, amount: 900 },
-    { max: 6, amount: 1200 },
-    { max: 12, amount: 1700 },
-    { max: Infinity, amount: 2500 }
+    { max: 2, amount: 900 },
+    { max: 6, amount: 1600 },
+    { max: 12, amount: 2400 },
+    { max: Infinity, amount: 3600 }
   ],
   domicile: [
-    { max: 3, amount: 1200 },
-    { max: 6, amount: 1500 },
-    { max: 12, amount: 2000 },
-    { max: Infinity, amount: 3000 }
+    { max: 2, amount: 1600 },
+    { max: 6, amount: 2600 },
+    { max: 12, amount: 3800 },
+    { max: Infinity, amount: 5600 }
   ]
 });
 const FREE_SHIPPING_ABOVE = 30000;

@@ -1,6 +1,6 @@
 // Modes de livraison annoncés à Google (balisage Product dans lib/product-page.js et flux Merchant Center
 // dans lib/merchant-feed.js), dérivés de la grille de data/catalog.js : tarif de la première tranche
-// (1 à 3 bouteilles). La gratuité au-delà de FREE_SHIPPING_ABOVE et les tranches suivantes se règlent
+// (1 à 2 bouteilles). La gratuité au-delà de FREE_SHIPPING_ABOVE et les tranches suivantes se règlent
 // dans les paramètres de livraison de Merchant Center. Délais : CGV art. 6 (main propre : « sous 7 jours »).
 const { SHIPPING_TIERS } = require('../data/catalog');
 

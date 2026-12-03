@@ -120,6 +120,7 @@
       '</div>' +
       '<footer class="cd-pied">' +
         '<p class="cd-total"><span>Sous-total</span><strong></strong></p>' +
+        '<div class="livr" aria-live="polite"></div>' +
         '<p class="cd-note">Livraison et paiement à l\'étape suivante.</p>' +
         '<a href="/commande" class="cd-go">Commander</a>' +
         '<button type="button" class="cd-suite" data-cd-fermer>Continuer mes achats</button>' +
@@ -170,6 +171,7 @@
     volet.classList.toggle('cd--vide', n === 0);
     volet.querySelector('.cd-nb').textContent = n ? n + (n > 1 ? ' bouteilles' : ' bouteille') : '';
     volet.querySelector('.cd-total strong').textContent = euros(total);
+    livraisonMot(volet.querySelector('.livr'), total, n);
     if (badge) { badge.textContent = n; badge.classList.toggle('on', n > 0); }
     fabN.textContent = n;
     fabN.classList.toggle('on', n > 0);
@@ -177,6 +179,28 @@
     bouton.setAttribute('aria-label', etiquette);
     fab.setAttribute('aria-label', etiquette);
     commander();
+  }
+
+  // Mot de livraison sous le sous-total : ce qu'il manque pour la livraison offerte (vins au-delà de 300 €, comme
+  // FREE_SHIPPING_ABOVE dans data/catalog.js), et, de 3 à 5 bouteilles, que les frais restent les mêmes jusqu'à 6
+  // (tranches de SHIPPING_TIERS). Même texte sur la page commande (checkout.js).
+  function livraisonMot(el, total, n) {
+    if (!el) return;
+    if (!n) { el.innerHTML = ''; el.hidden = true; return; }
+    el.hidden = false;
+    var SEUIL = 300;
+    if (total > SEUIL) {
+      el.innerHTML = '<p class="livr-t livr-ok">La livraison vous est offerte.</p>';
+      return;
+    }
+    var reste = SEUIL - total;
+    var t = reste > 0
+      ? 'Livraison offerte au-delà de 300&nbsp;€&nbsp;: encore <strong>' + euros(reste).replace(' ', '&nbsp;') + '</strong> pour les atteindre.'
+      : 'Livraison offerte au-delà de 300&nbsp;€&nbsp;: une bouteille de plus suffit.';
+    if (n >= 3 && n <= 5) t += ' Mêmes frais de port jusqu\'à 6&nbsp;bouteilles.';
+    el.innerHTML = '<p class="livr-t">' + t + '</p><span class="livr-barre" aria-hidden="true"><span data-livr="' + Math.min(100, Math.round(total / SEUIL * 100)) + '"></span></span>';
+    var b = el.querySelector('[data-livr]');
+    b.style.transform = 'scaleX(' + (Number(b.getAttribute('data-livr')) / 100) + ')';
   }
 
   // Boutons « Commander » (data-commander) : panier vide, la page des vins ; panier rempli, le paiement.
