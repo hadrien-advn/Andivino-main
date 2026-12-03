@@ -156,7 +156,7 @@ function faq() {
     ['Quel est le délai de livraison ?',
       `Sous 7 jours pour les cuvées disponibles.${pre.length ? ` Une commande qui contient une précommande est remise en une seule fois, à l'arrivée des bouteilles (prévue en ${esc(arrivee)})&nbsp;: nous vous contactons pour convenir de la date.` : ''}`],
     ['Livrez-vous en dehors de Paris et de la petite couronne ?',
-      "Oui, partout en France métropolitaine (hors Corse)&nbsp;: en point relais dès 10&nbsp;€, et la livraison est offerte au-delà de 300&nbsp;€ d'achat."],
+      "Oui, partout en France métropolitaine (hors Corse)&nbsp;: en point relais dès 12&nbsp;€, et la livraison est offerte au-delà de 300&nbsp;€ d'achat."],
     ['Peut-on goûter les vins avant de les acheter ?',
       next
         ? (next.complet

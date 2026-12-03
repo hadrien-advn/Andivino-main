@@ -212,7 +212,7 @@ function updatePreorderUI(){
 var selectedLiv = null;
 // Meme grille que SHIPPING_TIERS et FREE_SHIPPING_ABOVE dans data/catalog.js (euros TTC).
 var SHIPPING_TIERS = {
-  'relais':   [{max:2,price:10},{max:6,price:18},{max:12,price:28},{max:Infinity,price:50}]
+  'relais':   [{max:2,price:12},{max:6,price:20},{max:12,price:30},{max:Infinity,price:52}]
 };
 var FREE_SHIPPING_ABOVE = 300;
 
