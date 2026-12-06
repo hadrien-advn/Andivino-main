@@ -13,7 +13,7 @@ const DOMAINES = {
     lieu: 'Luján de Cuyo, Mendoza',
     schemaId: 'https://andivino.fr/#bodega-poesia',
     page: '/vins/bodega-poesia',
-    maj: '2026-12-02',
+    maj: '2026-12-06',
     degustationHtml: 'servi avec les deux autres cuvées de la Bodega Poesía lors de notre <a href="/degustation">dégustation de vins argentins à Paris</a>',
     seo: {
       title: 'Bodega Poesía, vins de Luján de Cuyo (Mendoza) | Andivino',

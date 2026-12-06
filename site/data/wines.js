@@ -164,7 +164,7 @@ const WINES = [
     scores: [],
     image: { src: '/assets/images/bout-cda.webp', width: 212, height: 900, alt: 'Bouteille de Clos des Andes 2017, Malbec argentin de Mendoza' },
     og: '/assets/images/og/clos-des-andes-2017.jpg',
-    maj: '2026-11-23',
+    maj: '2026-12-06',
     seo: {
       title: 'Clos des Andes 2017 — Malbec argentin de Mendoza | Andivino',
       description: 'Clos des Andes 2017, 100% Malbec de vieilles vignes franc de pied (1935) à Luján de Cuyo, Mendoza. Vendanges manuelles, élevage 12 mois en fût de chêne.',
