@@ -823,6 +823,15 @@ async function placesTaken(eventId, fresh = false) {
   return counts;
 }
 
+// Téléphone saisi sur le formulaire : 06 12 34 56 78 pour un numéro français, +XX… sinon ; null si invalide.
+function normalizePhone(value) {
+  let v = cleanText(value, 40).replace(/[\s.\-()]/g, '').replace(/^00/, '+');
+  if (!/^\+?\d{9,15}$/.test(v)) return null;
+  if (/^\+33\d{9}$/.test(v)) v = `0${v.slice(3)}`;
+  if (/^0\d{9}$/.test(v)) return v.replace(/(\d{2})(?=\d)/g, '$1 ');
+  return v.startsWith('+') ? v : null;
+}
+
 function participantsFromSession(session) {
   const count = Number(session.metadata?.places) || 0;
   const list = [];
@@ -852,6 +861,7 @@ async function sendTastingToCrm(session) {
       currency: session.currency,
       paidAt: new Date((session.created || Date.now() / 1000) * 1000).toISOString(),
       buyerEmail: session.customer_details?.email || session.customer_email || null,
+      buyerPhone: session.metadata?.tel || session.customer_details?.phone || null,
       participants: participantsFromSession(session)
     }),
     signal: AbortSignal.timeout(10000)
@@ -932,6 +942,11 @@ app.post('/api/degustation/checkout', paymentLimiter, async (req, res) => {
     if (invalid !== -1) {
       return res.status(400).json({ error: `Participant ${invalid + 1} : prénom, nom et email valides requis.`, participant: invalid });
     }
+    // Numéro de l'acheteur (participant 1), obligatoire : gardé dans Stripe, puis transmis au CRM.
+    const buyerPhone = normalizePhone(raw[0] && raw[0].tel);
+    if (!buyerPhone) {
+      return res.status(400).json({ error: 'Indiquez un numéro de téléphone valide. Exemple : 06 12 34 56 78', participant: 0 });
+    }
 
     const { paid, held } = await placesTaken(d.id, true);
     const unpaid = d.inscription.places - paid;
@@ -946,7 +961,7 @@ app.post('/api/degustation/checkout', paymentLimiter, async (req, res) => {
 
     // Case newsletter (décochée par défaut) : le consentement de l'acheteur (participant 1) seulement,
     // gardé dans Stripe comme trace et transmis au CRM une fois le paiement fait.
-    const metadata = { kind: 'degustation', event_id: d.id, places: String(participants.length), newsletter: body.newsletter === true ? 'oui' : 'non' };
+    const metadata = { kind: 'degustation', event_id: d.id, places: String(participants.length), newsletter: body.newsletter === true ? 'oui' : 'non', tel: buyerPhone };
     participants.forEach((p, i) => { metadata[`p${i + 1}`] = JSON.stringify([p.firstName, p.lastName, p.email]); });
 
     const session = await stripe.checkout.sessions.create({

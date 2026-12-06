@@ -5,6 +5,11 @@
   if (!form) return;
 
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  // Numéro de l'acheteur (obligatoire) : français (10 chiffres) ou international (+…), même règle que server.js.
+  function phoneOk(value) {
+    var v = value.replace(/[\s.\-()]/g, '').replace(/^00/, '+');
+    return /^0\d{9}$/.test(v) || /^\+\d{9,15}$/.test(v);
+  }
   var state = { price: 2500, total: 15, remaining: null, max: 6, qty: 1, publishableKey: null, open: true };
   var els = {
     participants: document.getElementById('participants'),
@@ -43,7 +48,8 @@
   function field(id, label, type, name, auto, max, placeholder) {
     return '<div class="form-group"><label for="' + id + '">' + label + ' *</label>' +
       '<input type="' + type + '" id="' + id + '" name="' + name + '" autocomplete="' + auto + '" maxlength="' + max + '" required' +
-      (placeholder ? ' placeholder="' + placeholder + '"' : '') + (type === 'email' ? ' inputmode="email" autocapitalize="off" spellcheck="false"' : '') + '>' +
+      (placeholder ? ' placeholder="' + placeholder + '"' : '') + (type === 'email' ? ' inputmode="email" autocapitalize="off" spellcheck="false"' : '') +
+      (type === 'tel' ? ' inputmode="tel"' : '') + '>' +
       '<p class="field-error" id="' + id + '-err" hidden></p>' +
       (type === 'email' ? '<p class="field-hint" id="' + id + '-hint" hidden></p>' : '') +
       '</div>';
@@ -57,7 +63,12 @@
         field(id + '-prenom', 'Prénom', 'text', 'prenom', me ? 'given-name' : 'off', 80) +
         field(id + '-nom', 'Nom', 'text', 'nom', me ? 'family-name' : 'off', 80) +
       '</div>' +
-      field(id + '-email', 'Email', 'email', 'email', me ? 'email' : 'off', 160, me ? 'vous@exemple.fr' : 'son.email@exemple.fr') +
+      (me
+        ? '<div class="form-row">' +
+            field(id + '-email', 'Email', 'email', 'email', 'email', 160, 'vous@exemple.fr') +
+            field(id + '-tel', 'Téléphone', 'tel', 'tel', 'tel', 30, '06 12 34 56 78') +
+          '</div>'
+        : field(id + '-email', 'Email', 'email', 'email', 'off', 160, 'son.email@exemple.fr')) +
     '</fieldset>';
   }
 
@@ -271,13 +282,18 @@
     var count = 0;
     var blocks = els.participants.querySelectorAll('.person');
     for (var i = 0; i < blocks.length; i++) {
-      var inputs = { prenom: blocks[i].querySelector('[name=prenom]'), nom: blocks[i].querySelector('[name=nom]'), email: blocks[i].querySelector('[name=email]') };
+      var inputs = { prenom: blocks[i].querySelector('[name=prenom]'), nom: blocks[i].querySelector('[name=nom]'), email: blocks[i].querySelector('[name=email]'), tel: blocks[i].querySelector('[name=tel]') };
       var p = { prenom: inputs.prenom.value.trim(), nom: inputs.nom.value.trim(), email: inputs.email.value.trim() };
       var checks = [
         [inputs.prenom, !p.prenom && 'Indiquez le prénom.'],
         [inputs.nom, !p.nom && 'Indiquez le nom.'],
         [inputs.email, !p.email ? 'Indiquez une adresse email.' : !EMAIL.test(p.email) && 'Cette adresse semble incomplète. Exemple : prenom@domaine.fr']
       ];
+      // Seul l'acheteur (premier bloc) donne son numéro.
+      if (inputs.tel) {
+        p.tel = inputs.tel.value.trim();
+        checks.push([inputs.tel, !p.tel ? 'Indiquez votre numéro de téléphone.' : !phoneOk(p.tel) && 'Ce numéro semble incomplet. Exemple : 06 12 34 56 78']);
+      }
       checks.forEach(function (c) {
         if (c[1]) { setError(c[0], c[1]); count++; if (!firstInvalid) firstInvalid = c[0]; }
         else clearError(c[0]);
