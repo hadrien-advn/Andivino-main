@@ -11,6 +11,17 @@ const moisArrivee = (iso) => { const [y, m] = iso.split('-').map(Number); return
 const MOTS = ['zéro', 'une', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze'];
 const mot = (n) => MOTS[n] || String(n);
 const listeFr = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} et ${a[a.length - 1]}` : a[0] || '');
+// « Bodega Poesía, Carmelo Patti et Gualtallary Wines à Mendoza, Humberto Canale en Patagonie » : région lue
+// dans data/wines.js (region « Mendoza », sinon l'appellation, ex. « Patagonie »).
+const domainesParRegion = (doms) => {
+  const regions = [];
+  for (const d of doms) {
+    const r = d.region === 'Mendoza' ? 'Mendoza' : d.appellation;
+    const g = regions.find((x) => x.r === r) || regions[regions.push({ r, noms: [] }) - 1];
+    g.noms.push(d.nom);
+  }
+  return regions.map((g) => `${listeFr(g.noms)} ${g.r === 'Patagonie' ? 'en' : 'à'} ${g.r}`).join(', ');
+};
 const sansBalises = (html) => html.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 
 // Nom affiché sur la carte, sans millésime ni nom de domaine (domaine et millésime sont écrits dessous).
@@ -150,7 +161,7 @@ function faq() {
   const quand = next ? `${new Date(`${next.date}T12:00:00+01:00`).getDate()} ${MOIS[new Date(`${next.date}T12:00:00+01:00`).getMonth()]} à ${next.heure}` : '';
   const qr = [
     ['Où acheter du vin argentin à Paris ?',
-      `Sur andivino.fr&nbsp;: nous importons en direct les vins de ${esc(listeFr(doms.map((d) => d.nom)))}, à Mendoza, et les livrons en main propre à Paris et en petite couronne. ${mot(achetables().length).replace(/^./, (c) => c.toUpperCase())} cuvées, de ${fine(prixTexte(Math.min(...prix)))} à ${fine(prixTexte(Math.max(...prix)))} la bouteille${pre.length ? `, dont ${mot(pre.length)} en précommande pour ${esc(arrivee)}` : ''}.`],
+      `Sur andivino.fr&nbsp;: nous importons en direct les vins de ${mot(doms.length)} domaines (${esc(domainesParRegion(doms))}) et les livrons en main propre à Paris et en petite couronne. ${mot(achetables().length).replace(/^./, (c) => c.toUpperCase())} cuvées, de ${fine(prixTexte(Math.min(...prix)))} à ${fine(prixTexte(Math.max(...prix)))} la bouteille${pre.length ? `, dont ${mot(pre.length)} en précommande pour ${esc(arrivee)}` : ''}.`],
     ['Combien coûte la livraison à Paris ?',
       "5&nbsp;€ par commande, dès une bouteille, à Paris (75) et en petite couronne (92, 93, 94). Offerte au-delà de 300&nbsp;€ d'achat."],
     ['Quel est le délai de livraison ?',

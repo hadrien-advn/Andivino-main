@@ -1,9 +1,9 @@
 // Gabarit des fiches produits (/vins/<domaine>/<cuvée>), rendu par le serveur depuis data/wines.js.
 // Une seule mise en page pour toutes les cuvées : modifier ce fichier modifie toutes les fiches.
 const { WINES, DOMAINES, STATUTS, SITE, wineUrl, cepagesTexte, prixTexte } = require('../data/wines');
-const { COFFRET } = require('../data/coffret');
+const { COFFRET, coffretOuvert } = require('../data/coffret');
 const { packshot } = require('./merchant-feed');
-const { SHIPPING_OPTIONS, EXCLUS } = require('./shipping-offers');
+const { SHIPPING_SERVICE_ID } = require('./shipping-offers');
 // Variantes -800 / -1200 d'une photo (si présentes dans assets/images) : le téléphone charge la petite.
 const fsImages = require('fs');
 const pathImages = require('path');
@@ -48,20 +48,8 @@ function jsonLd(w, d) {
     availability: s.schema,
     itemCondition: 'https://schema.org/NewCondition',
     seller: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Andivino', url: `${SITE}/` },
-    shippingDetails: [
-      ...SHIPPING_OPTIONS.map((o) => ({
-        '@type': 'OfferShippingDetails',
-        shippingRate: { '@type': 'MonetaryAmount', value: prixSchema(o.price), currency: 'EUR' },
-        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'FR', ...(o.prefixes ? { postalCodePrefix: o.prefixes } : {}) },
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 2, unitCode: 'DAY' },
-          transitTime: { '@type': 'QuantitativeValue', minValue: o.transit[0], maxValue: o.transit[1], unitCode: 'DAY' }
-        }
-      })),
-      // Ni Corse ni outre-mer.
-      { '@type': 'OfferShippingDetails', doesNotShip: true, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'FR', postalCodePrefix: EXCLUS } }
-    ],
+    // Grille relais et seuil de gratuité : politique de l'organisation (lib/shipping-offers.js), référencée par son @id.
+    shippingDetails: { '@type': 'OfferShippingDetails', hasShippingService: { '@id': SHIPPING_SERVICE_ID } },
     hasMerchantReturnPolicy: {
       '@type': 'MerchantReturnPolicy',
       applicableCountry: 'FR',
@@ -262,7 +250,8 @@ ${NAV}
         <p class="pdp-status pdp-status--${statusClass}">${esc(s.label)}</p>
       </div>
       ${buyBlock(w, s)}
-      ${COFFRET.achetes.includes(w.id) ? (() => { const autre = WINES.find((x) => x.id === COFFRET.achetes.find((id) => id !== w.id)); return `<p class="pdp-noel noel-promo"><span class="pdp-noel-t">Offert pour Noël</span> Avec ${autre.id === 'helene-2016' ? 'une Cuvée Hélène 2016' : 'une Poesía 2014'}, le Clos des Andes 2017 vous est offert, jusqu'au 12&nbsp;décembre. <a href="${COFFRET.page}">Le coffret de Noël</a></p>`; })() : ''}
+      ${coffretOuvert() && COFFRET.offert === w.id ? `<p class="pdp-noel noel-promo"><span class="pdp-noel-t">Offert pour Noël</span> Le ${esc(w.nomComplet)} est offert dans notre coffret, avec une Poesía 2014 et une Cuvée Hélène 2016, jusqu'au 12&nbsp;décembre. <a href="${COFFRET.page}">Le coffret de Noël</a></p>` : ''}
+      ${coffretOuvert() && COFFRET.achetes.includes(w.id) ? (() => { const autre = WINES.find((x) => x.id === COFFRET.achetes.find((id) => id !== w.id)); return `<p class="pdp-noel noel-promo"><span class="pdp-noel-t">Offert pour Noël</span> Avec ${autre.id === 'helene-2016' ? 'une Cuvée Hélène 2016' : 'une Poesía 2014'}, le Clos des Andes 2017 vous est offert, jusqu'au 12&nbsp;décembre. <a href="${COFFRET.page}">Le coffret de Noël</a></p>`; })() : ''}
 ${s.achetable ? `      <ul class="pdp-reassure">
         ${preorderNote}
         ${w.statut === 'precommande' ? `<li><strong>Livraison et retours</strong> Remise en main propre à <a href="/vin-argentin-paris">Paris et petite couronne</a>, ou expédition en France métropolitaine, dès l'arrivée des bouteilles. Retour possible sous 14 jours après la remise (bouteilles non ouvertes).</li>` : `<li><strong>Livraison et retours</strong> <span data-delivery-note>Remise en main propre sous 7 jours à <a href="/vin-argentin-paris">Paris et petite couronne</a>. Retour possible sous 14 jours (bouteilles non ouvertes). Pas d'expédition ailleurs pour l'instant : <a href="mailto:contact@andivino.fr">écrivez-nous</a>.</span></li>`}
@@ -489,6 +478,7 @@ ${enSelection ? '' : `
       ${aVenir.map((c) => `<li><span class="dm-avenir-nom">${esc(c.nom)} <span>${esc(c.millesime)}</span></span><span class="dm-avenir-cep">${fine(c.cepages)}</span><span class="dm-avenir-prix">${fine(prixTexte(c.prix))}</span></li>`).join('\n      ')}
     </ul>
     <p class="dm-note">Arrivée en France prévue en janvier 2027. Pour être prévenu de l'ouverture des commandes, <a href="/newsletter">inscrivez-vous à la newsletter</a>.</p>` : ''}
+    ${vins.some((w) => COFFRET.composition.some((c) => c.id === w.id)) ? '<!--coffret:lien:dm-note-->' : ''}
     <p class="dm-all"><a href="/vins-argentins">Toutes nos cuvées ${fleche}</a></p>
   </section>
 `}

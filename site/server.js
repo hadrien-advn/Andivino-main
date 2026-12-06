@@ -8,6 +8,7 @@ require('dotenv').config();
 
 const { PRODUCTS, buildOrder } = require('./data/catalog');
 const { COFFRET, coffretOuvert } = require('./data/coffret');
+const { shippingServiceScript } = require('./lib/shipping-offers');
 const { WINES, DOMAINES, SITE, wineUrl } = require('./data/wines');
 const indexnow = require('./lib/indexnow');
 const { renderProductPage, renderDomainPage, winesDataJs } = require('./lib/product-page');
@@ -251,6 +252,22 @@ function renderSiteDegustations(html) {
       : 'Pas de nouvelle date pour l\'instant&nbsp;: <a href="/newsletter">inscrivez-vous à la newsletter</a> pour être prévenu de la prochaine.');
 }
 
+// Repère <!--coffret:lien--> (ou <!--coffret:lien:classe-->) : une phrase vers le coffret de Noël tant que l'offre
+// court (data/coffret.js), rien ensuite. Le cache HTML est vidé chaque jour : le lien disparaît le lendemain de la fin.
+function renderCoffretLiens(html) {
+  if (!html.includes('<!--coffret:lien')) return html;
+  const ouvert = coffretOuvert();
+  const prixVin = (id) => (WINES.find((w) => w.id === id) || {}).prix || 0;
+  const total = COFFRET.composition.reduce((t, c) => t + prixVin(c.id), 0);
+  const nomVin = (id) => (WINES.find((w) => w.id === id) || {}).nomComplet || id;
+  const euros = (c) => `${(c / 100).toFixed(c % 100 ? 2 : 0).replace('.', ',')}&nbsp;€`;
+  const fin = new Date(COFFRET.fin);
+  const jour = `${fin.toLocaleDateString('fr-FR', { day: 'numeric', timeZone: 'Europe/Paris' })}&nbsp;${fin.toLocaleDateString('fr-FR', { month: 'long', timeZone: 'Europe/Paris' })}`;
+  const achetes = COFFRET.achetes.map(nomVin).map((n) => escHtml(n.replace(/^Poesía — /, '')));
+  const phrase = `Pour Noël, notre <a href="${COFFRET.page}">coffret de vins argentins</a> réunit ${achetes.join(' et ')}, avec le ${escHtml(nomVin(COFFRET.offert))} offert&nbsp;: ${euros(COFFRET.prix)} au lieu de ${euros(total)}, jusqu'au ${jour}.`;
+  return html.replace(/<!--coffret:lien(?::([a-z0-9 -]+))?-->/g, (m, cls) => (ouvert ? `<p class="${cls ? `${cls} ` : ''}noel-promo">${phrase}</p>` : ''));
+}
+
 // Le cache est vidé chaque jour (heure de Paris) : les dates à venir et passées changent avec le jour.
 let htmlCacheDay = '';
 const parisDay = () => new Date().toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' });
@@ -264,13 +281,18 @@ async function getHtmlWithVersion(fileName) {
   if (fileName.startsWith('vin:')) html = renderProductPage(WINES.find((w) => w.id === fileName.slice(4)));
   else if (fileName.startsWith('domaine:')) html = renderDomainPage(DOMAINES[fileName.slice(8)]);
   else html = await fs.readFile(page(fileName), 'utf8');
-  if (fileName === 'home.html') html = renderHomeChroniques(renderHomeVins(renderHomeDegustations(html)));
+  if (fileName === 'home.html') {
+    html = renderHomeChroniques(renderHomeVins(renderHomeDegustations(html)));
+    // Politique de livraison (grille relais, gratuité) rattachée à l'Organization de l'accueil.
+    html = html.replace('</head>', `${shippingServiceScript()}\n</head>`);
+  }
   if (fileName === 'vins-argentins.html') html = renderCatalogue(html);
   if (fileName === 'professionnels.html') html = renderPros(html);
   if (fileName === 'vin-argentin-paris.html') html = renderParis(html);
   if (['chronique-choisir-vin-argentin.html', 'chronique-torrontes-vin-blanc-argentin.html', 'chronique-malbec-argentin-garde-vieillissement.html'].includes(fileName)) html = renderChoisir(html);
   if (/^chronique-.+\.html$/.test(fileName)) html = renderChronicle(html);
   html = renderSiteDegustations(html);
+  html = renderCoffretLiens(html);
   // Panier latéral (assets/js/cart.js) sur toutes les pages qui ont le bandeau du site, sauf la page panier
   // elle-même et les retours de paiement.
   if (!['commande.html', 'payment-success.html', 'payment-cancel.html'].includes(fileName) && html.includes('class="nlinks"')) {

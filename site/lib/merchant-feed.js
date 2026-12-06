@@ -7,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const { WINES, DOMAINES, SITE, wineUrl, cepagesTexte } = require('../data/wines');
 const { SHIPPING_OPTIONS } = require('./shipping-offers');
+const { FREE_SHIPPING_ABOVE } = require('../data/catalog');
 
 const xml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
 const prix = (cents) => `${(cents / 100).toFixed(2)} EUR`;
@@ -52,6 +53,8 @@ function item(w) {
   // Un g:shipping par mode (data/catalog.js via lib/shipping-offers.js) ; main propre limitée à Paris et petite couronne.
   const ligne = (o, cp) => `      <g:shipping><g:country>FR</g:country>${cp ? `<g:postal_code>${cp}*</g:postal_code>` : ''}<g:service>${xml(o.service)}</g:service><g:price>${prix(o.price)}</g:price><g:min_transit_time>${o.transit[0]}</g:min_transit_time><g:max_transit_time>${o.transit[1]}</g:max_transit_time></g:shipping>`;
   const shipping = SHIPPING_OPTIONS.flatMap((o) => (o.prefixes ? o.prefixes.map((cp) => ligne(o, cp)) : [ligne(o, null)]));
+  // Livraison offerte au-delà de FREE_SHIPPING_ABOVE (data/catalog.js), attribut free_shipping_threshold.
+  shipping.push(`      <g:free_shipping_threshold><g:country>FR</g:country><g:price_threshold>${prix(FREE_SHIPPING_ABOVE)}</g:price_threshold></g:free_shipping_threshold>`);
   return `    <item>\n${lignes.map(([k, v]) => `      <${k}>${xml(v)}</${k}>`).join('\n')}\n${shipping.join('\n')}\n    </item>`;
 }
 
