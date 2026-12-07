@@ -543,19 +543,18 @@ const WINES = [
   }
 ,
 
-  // Humberto Canale (Patagonie) : les deux premières cuvées retenues. Prix fixés le 7 décembre 2026 (Riesling 27 €,
-  // Pinot Noir 34 €) ; millésime et date d'arrivée à venir (millesime: '', arrivee: null) ; faits repris de bodegahcanale.com (fiches des vins) et des étiquettes.
+  // Humberto Canale (Patagonie) : les deux premières cuvées retenues, en vente depuis le 8 décembre 2026
+  // (millésime 2024 d'après la liste de prix Viñals, Riesling 27 €, Pinot Noir 34 €) ; faits repris de bodegahcanale.com (fiches des vins) et des étiquettes.
   {
     id: 'hc-old-vineyard-riesling',
     slug: 'old-vineyard-riesling',
     domaine: 'humberto-canale',
     nom: 'Humberto Canale Old Vineyard Riesling',
-    millesime: '',
-    nomComplet: 'Humberto Canale Old Vineyard Riesling',
-    nomStripe: 'Humberto Canale Old Vineyard Riesling',
+    millesime: 2024,
+    nomComplet: 'Humberto Canale Old Vineyard Riesling 2024',
+    nomStripe: 'Humberto Canale Old Vineyard Riesling 2024',
     prix: 2700,
-    statut: 'a-venir',
-    arrivee: null,
+    statut: 'en-stock',
     couleur: 'Blanc',
     format: '75 cl',
     cepages: [{ nom: 'Riesling', part: 100 }],
@@ -597,12 +596,11 @@ const WINES = [
     slug: 'gran-reserva-pinot-noir',
     domaine: 'humberto-canale',
     nom: 'Humberto Canale Gran Reserva Pinot Noir',
-    millesime: '',
-    nomComplet: 'Humberto Canale Gran Reserva Pinot Noir',
-    nomStripe: 'Humberto Canale Gran Reserva Pinot Noir',
+    millesime: 2024,
+    nomComplet: 'Humberto Canale Gran Reserva Pinot Noir 2024',
+    nomStripe: 'Humberto Canale Gran Reserva Pinot Noir 2024',
     prix: 3400,
-    statut: 'a-venir',
-    arrivee: null,
+    statut: 'en-stock',
     couleur: 'Rouge',
     format: '75 cl',
     cepages: [{ nom: 'Pinot Noir', part: 100 }],
