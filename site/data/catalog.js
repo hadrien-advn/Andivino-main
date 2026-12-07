@@ -12,6 +12,8 @@ const PRODUCTS = Object.freeze(Object.fromEntries([...WINES
     // Précommande : payée à la commande, remise à l'arrivée des bouteilles (arrivee, AAAA-MM-JJ).
     preorder: w.statut === 'precommande',
     arrivee: w.statut === 'precommande' ? w.arrivee : null,
+    // Rupture de stock : commande acceptée, livrée après Noël (mention sur Stripe et dans le CRM).
+    rupture: w.statut === 'rupture',
     bottles: 1
   })]),
   // Coffret de Noël (data/coffret.js) : trois bouteilles pour le prix de deux, jusqu'à sa date de fin.
@@ -89,7 +91,7 @@ function buildOrder(cart, shipping, customer = {}) {
     const qty = Number(item.qty);
 
     if (!product) throw new Error('Produit inconnu.');
-    if (product.coffret && !coffretOuvert()) throw new Error("Le coffret de Noël n'est plus disponible : il était proposé jusqu'au 12 décembre.");
+    if (product.coffret && !coffretOuvert()) throw new Error("Le coffret de Noël n'est plus disponible.");
     if (!Number.isInteger(qty) || qty < 1 || qty > 36) {
       throw new Error('Quantite invalide.');
     }

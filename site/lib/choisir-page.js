@@ -32,6 +32,7 @@ function dispoTexte(w) {
     case 'a-venir': return w.arrivee ? `attendu en ${moisArrivee(w)}` : 'bientôt disponible';
     case 'precommande': return `en précommande, arrivée prévue en ${moisArrivee(w)}`;
     case 'bientot-epuise': return 'disponible en quantité limitée';
+    case 'rupture': return 'en rupture de stock, livré après Noël';
     case 'epuise': return 'épuisé';
     default: return 'disponible';
   }

@@ -45,7 +45,7 @@ function carte(w, i, { first = false } = {}) {
     ? `<img src="${esc(w.image.src)}" alt="${esc(w.image.alt)}" width="${w.image.width}" height="${w.image.height}"${first ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`
     : '';
   const pre = w.statut === 'precommande';
-  const flag = w.statut === 'bientot-epuise' ? `<span class="pv-flag">${esc(STATUTS[w.statut].label)}</span>` : '';
+  const flag = (w.statut === 'bientot-epuise' || w.statut === 'rupture') ? `<span class="pv-flag">${esc(STATUTS[w.statut].label)}</span>` : '';
   const nom = esc(w.nomComplet);
   return `<li class="pv-item" data-id="${esc(w.id)}" data-nom="${nom}" data-prix="${w.prix}"${pre ? ` data-arrivee="${esc(moisArrivee(w.arrivee))}"` : ''} style="--papier:url('/assets/images/papier/feuille-${(i % 4) + 1}.webp')">
           <a class="pv-visual" href="${url}" tabindex="-1" aria-hidden="true">${img}</a>

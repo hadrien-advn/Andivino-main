@@ -4,7 +4,7 @@
 const { WINES, DOMAINES, STATUTS, SITE, wineUrl } = require('../data/wines');
 
 const COLONNES = ['Producer', 'Wine', 'Vintage', 'Bottle size', 'Price', 'Currency', 'Availability', 'Region', 'Colour', 'Link'];
-const DISPO = { 'en-stock': 'In stock', 'bientot-epuise': 'In stock', precommande: 'Pre-order' };
+const DISPO = { 'en-stock': 'In stock', 'bientot-epuise': 'In stock', rupture: 'Back order', precommande: 'Pre-order' };
 const COULEUR = { Rouge: 'Red', Blanc: 'White', 'Rosé': 'Rosé' };
 const propre = (s) => String(s).replace(/[\t\r\n]+/g, ' ').replace(/ — /g, ' ').trim();
 

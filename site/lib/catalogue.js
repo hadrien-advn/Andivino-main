@@ -18,7 +18,7 @@ const nomCourt = (w) => {
 function flag(w) {
   if (w.statut === 'precommande') return `Précommande · ${moisArrivee(w.arrivee)}`;
   if (w.statut === 'a-venir') return w.arrivee ? `Arrivée prévue · ${moisArrivee(w.arrivee)}` : STATUTS[w.statut].label;
-  if (w.statut === 'bientot-epuise' || w.statut === 'epuise') return STATUTS[w.statut].label;
+  if (w.statut === 'bientot-epuise' || w.statut === 'rupture' || w.statut === 'epuise') return STATUTS[w.statut].label;
   return '';
 }
 

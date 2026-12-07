@@ -9,8 +9,6 @@
 .nl-h2{font-family:var(--fd);font-weight:300;font-size:clamp(2rem,3.4vw,2.9rem);line-height:1.1;color:var(--charbon);text-wrap:balance}
 .nl-h2 em,.nl-titre em{font-style:italic;color:var(--bdx)}
 .noel-clos .noel-promo{display:none}
-.nl-fin{display:none}
-.noel-clos .nl-fin{display:block}
 
 /* ── Le coffret ── */
 .nl-hero{padding-top:calc(var(--nav) + 2rem);padding-bottom:clamp(4rem,9vh,6.5rem)}

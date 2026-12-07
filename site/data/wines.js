@@ -7,7 +7,7 @@
 // Champs « html » : HTML de confiance écrit par nous (liens, &nbsp;), inséré tel quel dans la page.
 // Tous les autres textes sont échappés au rendu.
 //
-// statut : 'en-stock' | 'bientot-epuise' | 'precommande' (avec arrivee 'AAAA-MM-JJ') | 'epuise'
+// statut : 'en-stock' | 'bientot-epuise' | 'rupture' (commandable, livré plus tard, arrivee 'AAAA-MM-JJ' estimée) | 'precommande' (avec arrivee 'AAAA-MM-JJ') | 'epuise'
 
 const { DOMAINES } = require('./domaines');
 
@@ -92,7 +92,10 @@ const WINES = [
     nomComplet: 'Poesía — Cuvée Hélène 2016',
     nomStripe: 'Poesia - Cuvee Helene 2016',
     prix: 3600,
-    statut: 'bientot-epuise',
+    // Plus une bouteille en stock le 7 décembre 2026 : toujours commandable, livrée après Noël.
+    // arrivee : estimation, lue seulement par le flux Google Merchant (availability_date du « backorder »).
+    statut: 'rupture',
+    arrivee: '2026-12-28',
     couleur: 'Rouge',
     format: '75 cl',
     cepages: [{ nom: 'Malbec', part: 60 }, { nom: 'Cabernet Sauvignon', part: 40 }],
@@ -540,8 +543,8 @@ const WINES = [
   }
 ,
 
-  // Humberto Canale (Patagonie) : les deux premières cuvées retenues. Prix, millésime et date d'arrivée à venir
-  // (prix: null, millesime: '', arrivee: null) ; faits repris de bodegahcanale.com (fiches des vins) et des étiquettes.
+  // Humberto Canale (Patagonie) : les deux premières cuvées retenues. Prix fixés le 7 décembre 2026 (Riesling 27 €,
+  // Pinot Noir 34 €) ; millésime et date d'arrivée à venir (millesime: '', arrivee: null) ; faits repris de bodegahcanale.com (fiches des vins) et des étiquettes.
   {
     id: 'hc-old-vineyard-riesling',
     slug: 'old-vineyard-riesling',
@@ -550,7 +553,7 @@ const WINES = [
     millesime: '',
     nomComplet: 'Humberto Canale Old Vineyard Riesling',
     nomStripe: 'Humberto Canale Old Vineyard Riesling',
-    prix: null,
+    prix: 2700,
     statut: 'a-venir',
     arrivee: null,
     couleur: 'Blanc',
@@ -597,7 +600,7 @@ const WINES = [
     millesime: '',
     nomComplet: 'Humberto Canale Gran Reserva Pinot Noir',
     nomStripe: 'Humberto Canale Gran Reserva Pinot Noir',
-    prix: null,
+    prix: 3400,
     statut: 'a-venir',
     arrivee: null,
     couleur: 'Rouge',
@@ -689,6 +692,8 @@ const WINES = [
 const STATUTS = {
   'en-stock': { label: 'En stock', schema: 'https://schema.org/InStock', cta: 'Commander', achetable: true },
   'bientot-epuise': { label: 'Bientôt épuisé', schema: 'https://schema.org/LimitedAvailability', cta: 'Commander', achetable: true },
+  // Rupture de stock, commande acceptée, livraison après Noël (Cuvée Hélène 2016, décembre 2026).
+  rupture: { label: 'Livré après Noël', schema: 'https://schema.org/BackOrder', cta: 'Commander', achetable: true },
   precommande: { label: 'Précommande', schema: 'https://schema.org/PreOrder', cta: 'Précommander', achetable: true },
   epuise: { label: 'Épuisé', schema: 'https://schema.org/OutOfStock', cta: null, achetable: false },
   // Annoncée, pas encore en vente (novembre 2026 : pas de précommande hors Poesía, la livraison à l'arrivée étant trop compliquée).
@@ -714,7 +719,7 @@ for (const w of WINES) {
   }
   if (!DOMAINES[w.domaine]) throw new Error(`data/wines.js : domaine inconnu « ${w.domaine} » pour ${w.id}`);
   if (!STATUTS[w.statut]) throw new Error(`data/wines.js : statut inconnu « ${w.statut} » pour ${w.id}`);
-  if ((w.statut === 'precommande' || (w.statut === 'a-venir' && w.arrivee)) && !/^\d{4}-\d{2}-\d{2}$/.test(w.arrivee || '')) throw new Error(`data/wines.js : ${w.id} (${w.statut}) sans date d'arrivée (arrivee: 'AAAA-MM-JJ')`);
+  if ((w.statut === 'precommande' || w.statut === 'rupture' || (w.statut === 'a-venir' && w.arrivee)) && !/^\d{4}-\d{2}-\d{2}$/.test(w.arrivee || '')) throw new Error(`data/wines.js : ${w.id} (${w.statut}) sans date d'arrivée (arrivee: 'AAAA-MM-JJ')`);
   if (!(w.statut === 'a-venir' && w.prix == null) && (!Number.isInteger(w.prix) || w.prix <= 0)) throw new Error(`data/wines.js : prix invalide pour ${w.id} (en centimes)`);
 }
 if (new Set(WINES.map((w) => w.id)).size !== WINES.length) throw new Error('data/wines.js : id en double');

@@ -403,7 +403,7 @@ function orderFromPaymentIntent(event) {
     const product = PRODUCTS[item.id];
     return {
       productId: String(item.id || ''),
-      name: product ? `${product.name}${product.preorder ? ' (précommande)' : ''}` : String(item.id || ''),
+      name: product ? `${product.name}${product.preorder ? ' (précommande)' : product.rupture ? ' (rupture de stock, livré après Noël)' : ''}` : String(item.id || ''),
       quantity: Number(item.qty) || 0,
       unitAmount: product ? product.unitAmount : null
     };
@@ -597,7 +597,9 @@ function paymentIntentDescription(order) {
   const preorder = order.preorder
     ? ` (précommande : remise à l'arrivée des bouteilles en France, prévue le ${order.preorder.arrivee.split('-').reverse().join('/')})`
     : '';
-  return `Commande Andivino : ${wines}${preorder}`.slice(0, 1000);
+  const ruptures = order.lineItems.filter((item) => PRODUCTS[item.id].rupture).map((item) => PRODUCTS[item.id].label);
+  const rupture = ruptures.length ? ` (rupture de stock, livré après Noël : ${ruptures.join(', ')})` : '';
+  return `Commande Andivino : ${wines}${preorder}${rupture}`.slice(0, 1000);
 }
 
 // Coordonnees portees par le PaymentIntent : a la creation, puis si le client corrige un champ apres

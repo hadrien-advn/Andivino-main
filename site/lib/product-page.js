@@ -186,7 +186,7 @@ function renderProductPage(w) {
   const url = SITE + wineUrl(w);
   const lieu = `${d.appellation}, ${d.region}`;
   const sub = [`Vin ${w.couleur.toLowerCase()}`, cepagesTexte(w), w.format].filter(Boolean).join(' · ');
-  const statusClass = { 'en-stock': 'ok', 'bientot-epuise': 'low', precommande: 'pre', 'a-venir': 'pre', epuise: 'out' }[w.statut];
+  const statusClass = { 'en-stock': 'ok', 'bientot-epuise': 'low', rupture: 'low', precommande: 'pre', 'a-venir': 'pre', epuise: 'out' }[w.statut];
   const degust = (txt) => txt
     .replace('{degustation:e}', (d.degustationHtml || '').replace(/^servi /, 'servie '))
     .replace('{degustation}', d.degustationHtml || '');
@@ -195,7 +195,9 @@ function renderProductPage(w) {
   const crumbDomaine = d.page ? `<a href="${d.page}">${esc(d.nom)}</a>` : esc(d.nom);
   const preorderNote = w.statut === 'precommande'
     ? `<li><strong>Précommande</strong> Vos bouteilles vous sont remises dès leur arrivée en France, prévue en ${moisArrivee(w.arrivee)}.</li>`
-    : '';
+    : w.statut === 'rupture'
+      ? `<li><strong>Livré après Noël</strong> Cette cuvée est en rupture de stock. Vous pouvez la commander dès maintenant&nbsp;: elle vous sera livrée après Noël.</li>`
+      : '';
 
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -254,7 +256,7 @@ ${NAV}
       ${coffretOuvert() && COFFRET.achetes.includes(w.id) ? (() => { const autre = WINES.find((x) => x.id === COFFRET.achetes.find((id) => id !== w.id)); return `<p class="pdp-noel noel-promo"><span class="pdp-noel-t">Offert pour Noël</span> Avec ${autre.id === 'helene-2016' ? 'une Cuvée Hélène 2016' : 'une Poesía 2014'}, le Clos des Andes 2017 vous est offert, jusqu'au 12&nbsp;décembre. <a href="${COFFRET.page}">Le coffret de Noël</a></p>`; })() : ''}
 ${s.achetable ? `      <ul class="pdp-reassure">
         ${preorderNote}
-        ${w.statut === 'precommande' ? `<li><strong>Livraison et retours</strong> Remise en main propre à <a href="/vin-argentin-paris">Paris et petite couronne</a>, ou expédition en France métropolitaine, dès l'arrivée des bouteilles. Retour possible sous 14 jours après la remise (bouteilles non ouvertes).</li>` : `<li><strong>Livraison et retours</strong> <span data-delivery-note>Remise en main propre sous 7 jours à <a href="/vin-argentin-paris">Paris et petite couronne</a>. Retour possible sous 14 jours (bouteilles non ouvertes). Pas d'expédition ailleurs pour l'instant : <a href="mailto:contact@andivino.fr">écrivez-nous</a>.</span></li>`}
+        ${w.statut === 'rupture' ? `<li><strong>Livraison et retours</strong> Après Noël, dès le retour en stock&nbsp;: remise en main propre à <a href="/vin-argentin-paris">Paris et petite couronne</a>, ou expédition en point relais en France métropolitaine. Retour possible sous 14 jours après la remise (bouteilles non ouvertes).</li>` : w.statut === 'precommande' ? `<li><strong>Livraison et retours</strong> Remise en main propre à <a href="/vin-argentin-paris">Paris et petite couronne</a>, ou expédition en France métropolitaine, dès l'arrivée des bouteilles. Retour possible sous 14 jours après la remise (bouteilles non ouvertes).</li>` : `<li><strong>Livraison et retours</strong> <span data-delivery-note>Remise en main propre sous 7 jours à <a href="/vin-argentin-paris">Paris et petite couronne</a>. Retour possible sous 14 jours (bouteilles non ouvertes). Pas d'expédition ailleurs pour l'instant : <a href="mailto:contact@andivino.fr">écrivez-nous</a>.</span></li>`}
         <li><strong>Paiement sécurisé</strong> Par Stripe, confirmation immédiate par email. Vente réservée aux personnes majeures.</li>
       </ul>` : ''}
       <dl class="pdp-facts" aria-label="Fiche technique">

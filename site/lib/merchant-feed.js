@@ -13,7 +13,7 @@ const xml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const prix = (cents) => `${(cents / 100).toFixed(2)} EUR`;
 
 // statut du site → valeur Merchant Center
-const DISPO = { 'en-stock': 'in_stock', 'bientot-epuise': 'in_stock', precommande: 'preorder', epuise: 'out_of_stock', 'a-venir': 'out_of_stock' };
+const DISPO = { 'en-stock': 'in_stock', 'bientot-epuise': 'in_stock', rupture: 'backorder', precommande: 'preorder', epuise: 'out_of_stock', 'a-venir': 'out_of_stock' };
 const ASSETS = path.join(__dirname, '..', 'assets');
 
 // Packshot carré sur fond blanc (scripts/shopping-images.py) en premier, puis l'image OG et la photo de bouteille.
@@ -34,7 +34,7 @@ function item(w) {
     ['g:image_link', image],
     ...autres.slice(0, 10).map((src) => ['g:additional_image_link', src]),
     ['g:availability', DISPO[w.statut]],
-    ...(w.statut === 'precommande' ? [['g:availability_date', `${w.arrivee}T00:00:00+01:00`]] : []),
+    ...(w.statut === 'precommande' || w.statut === 'rupture' ? [['g:availability_date', `${w.arrivee}T00:00:00+01:00`]] : []),
     ['g:price', prix(w.prix)],
     ['g:condition', 'new'],
     ['g:brand', d.nom],
