@@ -6,7 +6,7 @@ const rateLimit = require('express-rate-limit');
 const Stripe = require('stripe');
 require('dotenv').config();
 
-const { PRODUCTS, buildOrder } = require('./data/catalog');
+const { PRODUCTS, buildOrder, promoFromCode } = require('./data/catalog');
 const { COFFRET, coffretOuvert } = require('./data/coffret');
 const { shippingServiceScript } = require('./lib/shipping-offers');
 const { WINES, DOMAINES, SITE, wineUrl } = require('./data/wines');
@@ -599,7 +599,8 @@ function paymentIntentDescription(order) {
     : '';
   const ruptures = order.lineItems.filter((item) => PRODUCTS[item.id].rupture).map((item) => PRODUCTS[item.id].label);
   const rupture = ruptures.length ? ` (rupture de stock, livré après Noël : ${ruptures.join(', ')})` : '';
-  return `Commande Andivino : ${wines}${preorder}${rupture}`.slice(0, 1000);
+  const promo = order.promo ? ` (code ${order.promo} : ${promoFromCode(order.promo).label.toLowerCase()})` : '';
+  return `Commande Andivino : ${wines}${preorder}${rupture}${promo}`.slice(0, 1000);
 }
 
 // Coordonnees portees par le PaymentIntent : a la creation, puis si le client corrige un champ apres
@@ -638,7 +639,9 @@ function paymentIntentCustomerFields(order, customer) {
       coffrets: order.coffrets ? String(order.coffrets) : '',
       // Chaîne vide = clé effacée : une commande qui ne contient plus de précommande perd la mention.
       preorder: order.preorder ? 'oui' : '',
-      preorder_arrival: order.preorder ? order.preorder.arrivee : ''
+      preorder_arrival: order.preorder ? order.preorder.arrivee : '',
+      // Code promo appliqué (chaîne vide = clé effacée).
+      promo_code: order.promo || ''
     },
     // Reprise dans la liste des paiements du Dashboard et sur le reçu Stripe envoyé au client.
     description: paymentIntentDescription(order)
@@ -652,7 +655,7 @@ app.post('/api/create-payment-intent', paymentLimiter, async (req, res) => {
     }
 
     const customer = normalizeCustomer(req.body.customer);
-    const order = buildOrder(req.body.cart, req.body.shipping, customer);
+    const order = buildOrder(req.body.cart, req.body.shipping, customer, req.body.promo);
     if (order.coffrets) {
       const restants = await coffretsRestants(true);
       if (restants !== null && order.coffrets > restants) {
@@ -689,6 +692,17 @@ app.post('/api/create-payment-intent', paymentLimiter, async (req, res) => {
 
 // Le client a modifie ses coordonnees apres la preparation du paiement : on met a jour le
 // PaymentIntent existant. Le panier et le mode de livraison, eux, imposent un nouveau paiement.
+// Vérifie un code promo saisi sur /commande, sans révéler la liste des codes.
+app.post('/api/promo', paymentLimiter, (req, res) => {
+  try {
+    const promo = promoFromCode(req.body && req.body.code);
+    if (!promo) return res.status(400).json({ error: 'Saisissez un code.' });
+    return res.json({ code: promo.code, label: promo.label, mainPropreOfferte: !!promo.mainPropreOfferte });
+  } catch (error) {
+    return res.status(404).json({ error: error.message });
+  }
+});
+
 app.post('/api/update-payment-intent', paymentLimiter, async (req, res) => {
   try {
     if (!stripe) {
@@ -706,7 +720,7 @@ app.post('/api/update-payment-intent', paymentLimiter, async (req, res) => {
     }
 
     const customer = normalizeCustomer(req.body.customer);
-    const order = buildOrder(req.body.cart, req.body.shipping, customer);
+    const order = buildOrder(req.body.cart, req.body.shipping, customer, req.body.promo);
     if (order.amount !== paymentIntent.amount || order.shippingMode !== paymentIntent.metadata.shipping_mode) {
       return res.status(409).json({ error: 'Votre commande a changé. Préparez à nouveau le paiement.' });
     }

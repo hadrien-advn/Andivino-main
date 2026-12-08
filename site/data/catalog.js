@@ -55,6 +55,21 @@ const SHIPPING_TIERS = Object.freeze({
 });
 const FREE_SHIPPING_ABOVE = 30000;
 
+// Codes promo de la page commande, vérifiés ici (le navigateur ne connaît pas la liste : /api/promo).
+// mainPropreOfferte : la remise en main propre (Paris et petite couronne) passe à 0 €. Créé le 8 décembre 2026.
+const PROMO_CODES = Object.freeze({
+  MAINPROPRE: Object.freeze({ code: 'MAINPROPRE', label: 'Remise en main propre offerte', mainPropreOfferte: true })
+});
+
+// Code saisi → code connu, null si vide ; erreur s'il est inconnu.
+function promoFromCode(raw) {
+  const code = String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+  if (!code) return null;
+  const promo = PROMO_CODES[code];
+  if (!promo) throw new Error('Ce code promo n\'existe pas.');
+  return promo;
+}
+
 function shippingAmount(mode, bottleCount, postalCode = '', subtotal = 0) {
   if (!Object.prototype.hasOwnProperty.call(SHIPPING_MODES, mode)) {
     throw new Error('Mode de livraison invalide.');
@@ -78,7 +93,8 @@ function shippingAmount(mode, bottleCount, postalCode = '', subtotal = 0) {
   return SHIPPING_TIERS[mode].find((tier) => bottleCount <= tier.max).amount;
 }
 
-function buildOrder(cart, shipping, customer = {}) {
+function buildOrder(cart, shipping, customer = {}, promoCode = '') {
+  const promo = promoFromCode(promoCode);
   if (!Array.isArray(cart) || cart.length === 0) {
     throw new Error('Le panier est vide.');
   }
@@ -115,7 +131,9 @@ function buildOrder(cart, shipping, customer = {}) {
   const bottleCount = lineItems.reduce((sum, item) => sum + item.qty * (PRODUCTS[item.id].bottles || 1), 0);
   const coffrets = lineItems.filter((item) => PRODUCTS[item.id].coffret).reduce((sum, item) => sum + item.qty, 0);
   const subtotal = lineItems.reduce((sum, item) => sum + item.amount, 0);
-  const shippingTotal = shippingAmount(shipping, bottleCount, customer.cp, subtotal);
+  // Le tarif est toujours calculé : il vérifie aussi le code postal, même quand un code promo l'annule.
+  const shippingBase = shippingAmount(shipping, bottleCount, customer.cp, subtotal);
+  const shippingTotal = promo && promo.mainPropreOfferte && shipping === 'main-propre' ? 0 : shippingBase;
   const amount = subtotal + shippingTotal;
 
   if (amount < 50) {
@@ -132,7 +150,8 @@ function buildOrder(cart, shipping, customer = {}) {
     bottleCount,
     coffrets,
     lineItems,
-    preorder
+    preorder,
+    promo: promo ? promo.code : null
   };
 }
 
@@ -141,5 +160,6 @@ module.exports = {
   SHIPPING_MODES,
   SHIPPING_TIERS,
   FREE_SHIPPING_ABOVE,
+  promoFromCode,
   buildOrder
 };

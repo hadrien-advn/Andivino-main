@@ -79,6 +79,17 @@
 
       </div>
       <p class="liv-note">Livraison offerte au-delà de 300&nbsp;€ d'achat, quel que soit le mode. Hors Corse et outre-mer&nbsp;: <a href="mailto:contact@andivino.fr">écrivez-nous</a>.</p>
+      <!-- Code promo, vérifié par le serveur (/api/promo, data/catalog.js PROMO_CODES). -->
+      <form class="promo" id="promoForm" novalidate>
+        <div class="form-group">
+          <label for="f-promo">Code promo</label>
+          <div class="promo-row">
+            <input type="text" id="f-promo" name="promo" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <button type="submit" class="promo-btn" id="promoBtn">Appliquer</button>
+          </div>
+        </div>
+        <p class="promo-msg" id="promoMsg" aria-live="polite" hidden></p>
+      </form>
     </div>
 
     <div class="form-section" id="formSection">

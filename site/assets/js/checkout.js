@@ -220,6 +220,8 @@ function updatePreorderUI(){
 
 // ── LIVRAISON ──
 var selectedLiv = null;
+// Code promo validé par le serveur (/api/promo) : { code, label, mainPropreOfferte }, ou null.
+var promoCode = null;
 // Meme grille que SHIPPING_TIERS et FREE_SHIPPING_ABOVE dans data/catalog.js (euros TTC).
 var SHIPPING_TIERS = {
   'relais':   [{max:2,price:12},{max:6,price:20},{max:12,price:30},{max:Infinity,price:52}]
@@ -237,7 +239,7 @@ function cartSubtotal() {
 // Tarif livraison selon le mode, le nombre de bouteilles et le montant des vins
 function shippingCost(mode, nbBottles) {
   if (cartSubtotal() > FREE_SHIPPING_ABOVE) return 0;
-  if (mode === 'main-propre') return 5;
+  if (mode === 'main-propre') return promoCode && promoCode.mainPropreOfferte ? 0 : 5;
   var t = SHIPPING_TIERS[mode];
   if (!t) return 0;
   for (var i = 0; i < t.length; i++) {
@@ -274,6 +276,7 @@ function selectLiv(el) {
   el.classList.add('selected');
   el.setAttribute('aria-checked','true');
   selectedLiv = el.getAttribute('data-mode');
+  promoMessage();
   updateAddressFields();
   updateGrandTotal();
   resetPaymentElement();
@@ -325,6 +328,35 @@ function updateGrandTotal() {
   if (sumEl) sumEl.textContent = nb + (nb > 1 ? ' bouteilles' : ' bouteille') + ' · Livraison ' + (ship === null ? 'à choisir' : (ship === 0 ? 'gratuite' : fmtShip(ship)));
   if (sumTotal) sumTotal.textContent = (ship !== null ? grandTotal : sub).toFixed(2).replace('.',',') + ' €';
 }
+
+// ── CODE PROMO ──
+function promoMessage(){
+  var msg=document.getElementById('promoMsg');
+  if(!msg||!promoCode)return;
+  msg.className='promo-msg ok';msg.hidden=false;
+  msg.textContent='Code '+promoCode.code+' : '+promoCode.label.toLowerCase()+(promoCode.mainPropreOfferte&&selectedLiv&&selectedLiv!=='main-propre'?' (choisissez la remise en main propre, à Paris et en petite couronne).':'.');
+}
+(function(){
+  var form=document.getElementById('promoForm');
+  if(!form)return;
+  var input=document.getElementById('f-promo');
+  var msg=document.getElementById('promoMsg');
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    var code=input.value.trim();
+    var avant=promoCode;
+    if(!code){promoCode=null;msg.hidden=true;}
+    else{
+      try{
+        var res=await fetch(apiUrl('/api/promo'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code})});
+        var data=await res.json();
+        if(!res.ok)throw new Error(data.error||'Code invalide.');
+        promoCode=data;input.value=data.code;promoMessage();
+      }catch(err){promoCode=null;msg.className='promo-msg err';msg.hidden=false;msg.textContent=err.message||'Code invalide.';}
+    }
+    if(JSON.stringify(avant)!==JSON.stringify(promoCode)){updateShippingPrices();updateGrandTotal();resetPaymentElement();}
+  });
+})();
 
 // ── COORDONNÉES ──
 var IDF_CP = /^(75|92|93|94)\d{3}$/;
@@ -526,7 +558,8 @@ async function preparePayment() {
     body: JSON.stringify({
       cart: cart,
       shipping: selectedLiv,
-      customer: customer
+      customer: customer,
+      promo: promoCode ? promoCode.code : ''
     })
   });
   var data = await res.json();
@@ -568,7 +601,7 @@ async function syncCustomer() {
   var res = await fetch(apiUrl('/api/update-payment-intent'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ clientSecret: clientSecret, cart: getCart(), shipping: selectedLiv, customer: customer })
+    body: JSON.stringify({ clientSecret: clientSecret, cart: getCart(), shipping: selectedLiv, customer: customer, promo: promoCode ? promoCode.code : '' })
   });
   var data = await res.json();
   if (res.status === 409) {
