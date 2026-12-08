@@ -562,7 +562,7 @@ const WINES = [
     scores: [],
     image: { src: '/assets/images/bout-hc-old-vineyard-riesling.webp', width: 221, height: 753, alt: 'Bouteille de Humberto Canale Old Vineyard Riesling, vin blanc de Patagonie issu de vignes de 1937' },
     og: '/assets/images/og/hc-old-vineyard-riesling.jpg',
-    maj: '2026-12-02',
+    maj: '2026-12-08',
     seo: {
       title: 'Old Vineyard Riesling, Humberto Canale (Patagonie) | Andivino',
       description: "Old Vineyard Riesling de Humberto Canale : Riesling de la Finca La Morita, plantée en 1937, la plus vieille de Patagonie. Agrumes, pêche blanche.",
@@ -576,7 +576,7 @@ const WINES = [
       ['Parcelle', 'Finca La Morita, plantée en 1937'],
       ['Garde', '4 ans']
     ],
-    leadHtml: "<strong>Old Vineyard Riesling</strong> est un vin blanc de Humberto Canale, la plus ancienne bodega de Patagonie&nbsp;: 100&nbsp;% Riesling de la Finca La Morita, plantée en 1937 à General Roca, la plus vieille vigne de Riesling de Patagonie. Il se garde 4 ans. Bientôt disponible chez Andivino.",
+    leadHtml: "<strong>Old Vineyard Riesling</strong> est un vin blanc de Humberto Canale, la plus ancienne bodega de Patagonie&nbsp;: 100&nbsp;% Riesling de la Finca La Morita, plantée en 1937 à General Roca, la plus vieille vigne de Riesling de Patagonie. Il se garde 4 ans.",
     notesHtml: "Robe jaune aux reflets verts et acier. Le nez mêle les agrumes, une touche tropicale et la pêche blanche, sur un fond minéral. La bouche, fraîche et fruitée, s'appuie sur une acidité élégante et une minéralité marquée.",
     fiche: [
       ['Origine', 'Humberto Canale, General Roca, Haut-Valle du Río Negro – Patagonie, Argentine', true],
@@ -609,7 +609,7 @@ const WINES = [
     scores: [],
     image: { src: '/assets/images/bout-hc-gran-reserva-pinot-noir.webp', width: 222, height: 772, alt: 'Bouteille de Humberto Canale Pinot Noir, vin rouge de Patagonie' },
     og: '/assets/images/og/hc-gran-reserva-pinot-noir.jpg',
-    maj: '2026-12-02',
+    maj: '2026-12-08',
     seo: {
       title: 'Gran Reserva Pinot Noir, Humberto Canale | Andivino',
       description: "Gran Reserva Pinot Noir de Humberto Canale : Pinot Noir de vignes de plus de 35 ans en Patagonie, 12 mois en barriques. Fruits, épices, vanille.",
@@ -624,7 +624,7 @@ const WINES = [
       ['Élevage', '12 mois en barriques neuves de chêne français et américain'],
       ['Garde', '6 ans']
     ],
-    leadHtml: "<strong>Gran Reserva Pinot Noir</strong> est un vin rouge de Humberto Canale, la plus ancienne bodega de Patagonie&nbsp;: 100&nbsp;% Pinot Noir de vignes de plus de 35 ans à General Roca, élevé 12 mois en barriques neuves de chêne français et américain. Il se garde 6 ans. Bientôt disponible chez Andivino.",
+    leadHtml: "<strong>Gran Reserva Pinot Noir</strong> est un vin rouge de Humberto Canale, la plus ancienne bodega de Patagonie&nbsp;: 100&nbsp;% Pinot Noir de vignes de plus de 35 ans à General Roca, élevé 12 mois en barriques neuves de chêne français et américain. Il se garde 6 ans.",
     notesHtml: "Robe rubis intense. Le nez est fruité et épicé. En bouche, un corps moyen et une texture veloutée, des notes de vanille, de tabac et de noix, et une longue finale.",
     fiche: [
       ['Origine', 'Humberto Canale, General Roca, Haut-Valle du Río Negro – Patagonie, Argentine', true],
