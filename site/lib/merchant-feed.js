@@ -2,7 +2,7 @@
 // Généré depuis data/wines.js : ajouter ou modifier une cuvée met le flux à jour au redémarrage.
 // Spécification : https://support.google.com/merchants/answer/7052112
 // Les frais et délais reprennent ceux du balisage Product (lib/product-page.js) et de data/catalog.js :
-// main propre à Paris et petite couronne, point relais en France métropolitaine (lib/shipping-offers.js).
+// point relais en France métropolitaine (lib/shipping-offers.js), livraison offerte au-delà de 300 €.
 const fs = require('fs');
 const path = require('path');
 const { WINES, DOMAINES, SITE, wineUrl, cepagesTexte } = require('../data/wines');
@@ -50,9 +50,10 @@ function item(w) {
     ['g:min_handling_time', '0'],
     ['g:max_handling_time', '2']
   ];
-  // Un g:shipping par mode (data/catalog.js via lib/shipping-offers.js) ; main propre limitée à Paris et petite couronne.
+  // Avec free_shipping_threshold, Google veut un seul mode de livraison par pays dans g:shipping : seul le point relais
+  // (France métropolitaine) est déclaré. La remise en main propre (Paris et petite couronne) reste sur le site.
   const ligne = (o, cp) => `      <g:shipping><g:country>FR</g:country>${cp ? `<g:postal_code>${cp}*</g:postal_code>` : ''}<g:service>${xml(o.service)}</g:service><g:price>${prix(o.price)}</g:price><g:min_transit_time>${o.transit[0]}</g:min_transit_time><g:max_transit_time>${o.transit[1]}</g:max_transit_time></g:shipping>`;
-  const shipping = SHIPPING_OPTIONS.flatMap((o) => (o.prefixes ? o.prefixes.map((cp) => ligne(o, cp)) : [ligne(o, null)]));
+  const shipping = SHIPPING_OPTIONS.filter((o) => o.id === 'relais').map((o) => ligne(o, null));
   // Livraison offerte au-delà de FREE_SHIPPING_ABOVE (data/catalog.js), attribut free_shipping_threshold.
   shipping.push(`      <g:free_shipping_threshold><g:country>FR</g:country><g:price_threshold>${prix(FREE_SHIPPING_ABOVE)}</g:price_threshold></g:free_shipping_threshold>`);
   return `    <item>\n${lignes.map(([k, v]) => `      <${k}>${xml(v)}</${k}>`).join('\n')}\n${shipping.join('\n')}\n    </item>`;

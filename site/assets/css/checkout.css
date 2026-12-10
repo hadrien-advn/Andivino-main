@@ -285,3 +285,7 @@ a.back-link:hover{color:var(--charbon)}
 @keyframes qc-in{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.qty-confirm{animation:none}}
 .prod-px-val{white-space:nowrap}
+
+/* Mention datée sous le point relais (« Livraison après Noël ») : visible quand le mode est choisi. */
+.liv-noel{display:none;margin-top:.55rem;font-size:.8rem;font-weight:500;color:var(--bdx)}
+.liv-opt.selected .liv-noel{display:block}

@@ -282,6 +282,8 @@ function selectLiv(el) {
   resetPaymentElement();
 }
 updatePreorderUI();
+// Mentions datées sous un mode de livraison (« Livraison après Noël ») : retirées passé leur date.
+document.querySelectorAll('[data-jusqua]').forEach(function(el){ if (Date.now() > Date.parse(el.getAttribute('data-jusqua'))) el.remove(); });
 document.querySelectorAll('.liv-opt').forEach(function(el){
   el.addEventListener('click', function(){ selectLiv(el); });
   el.addEventListener('keydown', function(e){
